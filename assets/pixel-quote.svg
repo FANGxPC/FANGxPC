@@ -1,64 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 122" width="100%" shape-rendering="crispEdges">
   <style>
-    .hdr { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #a371f7; }
-    .q-text { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6edf3; }
-    .author { font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #58a6ff; }
-    .eye { animation: blinkEye 2.6s steps(1, end) infinite; }
-    .tri { animation: bounce 1s steps(2, end) infinite; }
-    @keyframes blinkEye { 0%, 88%, 100% { opacity: 1; } 90%, 96% { opacity: 0.15; } }
-    @keyframes bounce { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(3px); } }
+    .hdr { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #a99bc9; }
+    .q-text { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #d8dee9; }
+    .author { font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #7ca7c8; }
   </style>
 
   <!-- Stepped Pixel RPG Dialogue Frame -->
-  <rect x="8" y="0" width="804" height="122" fill="#30363d"/>
-  <rect x="0" y="8" width="820" height="106" fill="#30363d"/>
-  <rect x="8" y="4" width="804" height="114" fill="#161b22"/>
-  <rect x="4" y="8" width="812" height="106" fill="#161b22"/>
-  <rect x="12" y="12" width="796" height="98" fill="#0d1117"/>
+  <rect x="8" y="0" width="804" height="122" fill="#28313d"/>
+  <rect x="0" y="8" width="820" height="106" fill="#28313d"/>
+  <rect x="8" y="4" width="804" height="114" fill="#171e27"/>
+  <rect x="4" y="8" width="812" height="106" fill="#171e27"/>
+  <rect x="12" y="12" width="796" height="98" fill="#11161d"/>
 
   <!-- Corner Pixel Rivets -->
-  <rect x="16" y="16" width="6" height="6" fill="#a371f7"/>
-  <rect x="798" y="16" width="6" height="6" fill="#a371f7"/>
-  <rect x="16" y="100" width="6" height="6" fill="#58a6ff"/>
-  <rect x="798" y="100" width="6" height="6" fill="#58a6ff"/>
+  <rect x="16" y="16" width="6" height="6" fill="#a99bc9"/>
+  <rect x="798" y="16" width="6" height="6" fill="#a99bc9"/>
+  <rect x="16" y="100" width="6" height="6" fill="#7ca7c8"/>
+  <rect x="798" y="100" width="6" height="6" fill="#7ca7c8"/>
 
-  <!-- Left Pixel Open Tome / Grimoire Portrait (no robot/space theme) -->
-  <rect x="26" y="24" width="74" height="74" fill="#30363d"/>
-  <rect x="28" y="26" width="70" height="70" fill="#161b22"/>
+  <!-- Left Pixel Open Tome / Journal Portrait -->
+  <rect x="26" y="24" width="74" height="74" fill="#28313d"/>
+  <rect x="28" y="26" width="70" height="70" fill="#171e27"/>
   <g transform="translate(37, 37)">
     <!-- Book Cover -->
-    <rect x="2" y="10" width="48" height="32" fill="#a371f7"/>
-    <rect x="4" y="6" width="21" height="32" fill="#e6edf3"/>
-    <rect x="27" y="6" width="21" height="32" fill="#c9d1d9"/>
-    <rect x="25" y="8" width="2" height="32" fill="#6e40c9"/>
+    <rect x="2" y="10" width="48" height="32" fill="#7f6e9e"/>
+    <rect x="4" y="6" width="21" height="32" fill="#e5e9f0"/>
+    <rect x="27" y="6" width="21" height="32" fill="#d0d7e2"/>
+    <rect x="25" y="8" width="2" height="32" fill="#5c4f78"/>
     <!-- Pixel Text Lines on Pages -->
-    <rect x="7" y="12" width="14" height="3" fill="#58a6ff"/>
-    <rect x="7" y="18" width="12" height="3" fill="#8b949e"/>
-    <rect x="7" y="24" width="14" height="3" fill="#8b949e"/>
-    <rect x="30" y="12" width="14" height="3" fill="#f778ba"/>
-    <rect x="30" y="18" width="12" height="3" fill="#8b949e"/>
-    <rect x="30" y="24" width="14" height="3" fill="#3fb950"/>
-    <!-- Glowing Bookmark Spark -->
-    <rect x="23" y="0" width="6" height="4" fill="#f2cc60" class="eye"/>
+    <rect x="7" y="12" width="14" height="3" fill="#7ca7c8"/>
+    <rect x="7" y="18" width="12" height="3" fill="#8c98a8"/>
+    <rect x="7" y="24" width="14" height="3" fill="#8c98a8"/>
+    <rect x="30" y="12" width="14" height="3" fill="#c97b74"/>
+    <rect x="30" y="18" width="12" height="3" fill="#8c98a8"/>
+    <rect x="30" y="24" width="14" height="3" fill="#7fb685"/>
+    <!-- Warm Bookmark Tab -->
+    <rect x="23" y="0" width="6" height="5" fill="#d4a373"/>
   </g>
 
   <!-- Dialogue Header -->
   <text x="116" y="30" class="hdr">WISDOM_LOG.MD // DAILY BYTE</text>
-  <rect x="116" y="35" width="676" height="1" fill="#21262d"/>
+  <rect x="116" y="35" width="676" height="1" fill="#28313d"/>
 
   <!-- Pixel Open Quote Sprite -->
-  <rect x="114" y="46" width="4" height="8" fill="#f778ba"/>
-  <rect x="120" y="46" width="4" height="8" fill="#f778ba"/>
+  <rect x="114" y="46" width="4" height="8" fill="#d4a373"/>
+  <rect x="120" y="46" width="4" height="8" fill="#d4a373"/>
 
-  <text x="128" y="54" class="q-text">A display connected to a digital computer gives us a chance to gain familiarity</text><text x="128" y="71" class="q-text">with concepts not realizable in the physical world. It is a looking glass into a</text><text x="128" y="88" class="q-text">mathematical wonderland.</text>
+  <text x="128" y="54" class="q-text">The purpose of software engineering is to control complexity, not to create it.</text>
 
-  <!-- Author & Bouncing Next Triangle (outer translate, inner CSS animation) -->
-  <text x="768" y="102" text-anchor="end" class="author">- Ivan Sutherland</text>
+  <!-- Author & Calm Marker -->
+  <text x="768" y="102" text-anchor="end" class="author">- Pamela Zave</text>
   <g transform="translate(778, 92)">
-    <g class="tri">
-      <rect x="0" y="0" width="10" height="3" fill="#3fb950"/>
-      <rect x="2" y="3" width="6" height="3" fill="#3fb950"/>
-      <rect x="4" y="6" width="2" height="2" fill="#3fb950"/>
-    </g>
+    <rect x="0" y="0" width="10" height="3" fill="#7fb685"/>
+    <rect x="2" y="3" width="6" height="3" fill="#7fb685"/>
+    <rect x="4" y="6" width="2" height="2" fill="#7fb685"/>
   </g>
 </svg>

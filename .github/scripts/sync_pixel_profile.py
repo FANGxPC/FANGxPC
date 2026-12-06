@@ -67,14 +67,14 @@ DEFAULT_PIN_FALLBACK = [
 ]
 
 LANG_COLORS = {
-    "Python": "#58a6ff",
-    "TypeScript": "#a371f7",
-    "JavaScript": "#f2cc60",
-    "HTML": "#f778ba",
-    "CSS": "#d2a8ff",
-    "C++": "#f34b7d",
-    "C": "#8b949e",
-    "Java": "#ff7b72",
+    "Python": "#6c9bc2",
+    "TypeScript": "#9b8ec4",
+    "JavaScript": "#cfa861",
+    "HTML": "#c98276",
+    "CSS": "#a99bc9",
+    "C++": "#c47a89",
+    "C": "#8c98a8",
+    "Java": "#c98468",
 }
 
 FONT_5X7 = {
@@ -383,7 +383,7 @@ def generate_pixel_greeting() -> str:
     x_cursor = 14
     y_top = 10
     rects = []
-    # Color segments: "HEY! " cyan, "I'M " purple, "MD SADIQUE IMAM" crisp white/pink highlight
+    # Calm lofi palette: "HEY! " mist blue, "I'M " warm sand, "MD SADIQUE IMAM" soft cloud white
     for idx, ch in enumerate(text):
         if ch == " ":
             x_cursor += 3 * px
@@ -392,11 +392,11 @@ def generate_pixel_greeting() -> str:
         if not glyph:
             continue
         if idx < 4:
-            color = "#58a6ff"
+            color = "#7ca7c8"
         elif idx < 8:
-            color = "#a371f7"
+            color = "#d4a373"
         else:
-            color = "#e6edf3"
+            color = "#d8dee9"
         for r, row in enumerate(glyph):
             for c, bit in enumerate(row):
                 if bit == "1":
@@ -409,16 +409,11 @@ def generate_pixel_greeting() -> str:
     width = cursor_x + 28
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 48" width="{width}" height="48" shape-rendering="crispEdges">
   <style>
-    .cur {{ animation: blink 1s steps(1, end) infinite; }}
-    .sp1 {{ animation: tw 1.8s steps(2, end) infinite; }}
-    .sp2 {{ animation: tw 1.8s steps(2, end) 0.9s infinite; }}
-    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-    @keyframes tw {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.2; }} }}
+    .cur {{ animation: breathe 2.4s ease-in-out infinite; }}
+    @keyframes breathe {{ 0%, 100% {{ opacity: 0.9; }} 50% {{ opacity: 0.25; }} }}
   </style>
-  <rect x="2" y="4" width="4" height="4" fill="#f778ba" class="sp1"/>
-  <rect x="{width - 10}" y="6" width="4" height="4" fill="#3fb950" class="sp2"/>
   {"".join(rects)}
-  <rect x="{cursor_x}" y="{y_top}" width="10" height="{7 * px}" fill="#3fb950" class="cur"/>
+  <rect x="{cursor_x}" y="{y_top}" width="10" height="{7 * px}" fill="#7fb685" class="cur"/>
 </svg>
 '''
 
@@ -426,7 +421,7 @@ def generate_pixel_greeting() -> str:
 def generate_pin_svg(repo: dict) -> str:
     name = repo["name"]
     lang = repo["language"]
-    accent = LANG_COLORS.get(lang, "#3fb950")
+    accent = LANG_COLORS.get(lang, "#7fb685")
     desc = " ".join((repo.get("description") or "").split())
 
     disp_name = name if len(name) <= 50 else name[:47] + "..."
@@ -445,24 +440,22 @@ def generate_pin_svg(repo: dict) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {h}" width="100%" shape-rendering="crispEdges">
   <style>
     .repo-name {{ font-family: 'Courier New', Courier, monospace; font-size: 16px; font-weight: 700; }}
-    .desc {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 600; fill: #d0d7de; }}
-    .meta {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #8b949e; }}
-    .arrow {{ animation: nudge 1.4s steps(2, end) infinite; }}
-    @keyframes nudge {{ 0%, 100% {{ transform: translateX(0px); }} 50% {{ transform: translateX(2px); }} }}
+    .desc {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 600; fill: #c2cad6; }}
+    .meta {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #8c98a8; }}
   </style>
 
   <!-- Stepped Pixel Horizontal Tile -->
-  <rect x="6" y="0" width="808" height="{h}" fill="#30363d"/>
-  <rect x="0" y="6" width="820" height="{h - 12}" fill="#30363d"/>
-  <rect x="4" y="4" width="812" height="{h - 8}" fill="#0d1117"/>
+  <rect x="6" y="0" width="808" height="{h}" fill="#28313d"/>
+  <rect x="0" y="6" width="820" height="{h - 12}" fill="#28313d"/>
+  <rect x="4" y="4" width="812" height="{h - 8}" fill="#11161d"/>
   <rect x="4" y="4" width="6" height="{h - 8}" fill="{accent}"/>
 
   <!-- Pixel Cartridge / Repo Icon -->
   <g transform="translate(18, 17)">
-    <rect x="0" y="0" width="18" height="18" fill="#161b22"/>
+    <rect x="0" y="0" width="18" height="18" fill="#171e27"/>
     <rect x="2" y="2" width="14" height="10" fill="{accent}"/>
-    <rect x="6" y="5" width="6" height="5" fill="#0d1117"/>
-    <rect x="3" y="14" width="12" height="2" fill="#8b949e"/>
+    <rect x="6" y="5" width="6" height="5" fill="#11161d"/>
+    <rect x="3" y="14" width="12" height="2" fill="#8c98a8"/>
   </g>
 
   <!-- Repo Title -->
@@ -470,28 +463,26 @@ def generate_pin_svg(repo: dict) -> str:
 
   <!-- Right-Aligned Pixel Telemetry -->
   <rect x="574" y="21" width="9" height="9" fill="{accent}"/>
-  <text x="590" y="30" class="meta" style="fill: #e6edf3;">{escape(lang)}</text>
+  <text x="590" y="30" class="meta" style="fill: #d8dee9;">{escape(lang)}</text>
 
-  <rect x="692" y="21" width="9" height="9" fill="#f2cc60"/>
-  <rect x="694" y="23" width="5" height="5" fill="#fff8c5"/>
+  <rect x="692" y="21" width="9" height="9" fill="#d4a373"/>
+  <rect x="694" y="23" width="5" height="5" fill="#ede0d4"/>
   <text x="708" y="30" class="meta">{repo["stars"]}</text>
 
-  <rect x="742" y="21" width="3" height="9" fill="#a371f7"/>
-  <rect x="748" y="21" width="3" height="6" fill="#a371f7"/>
-  <rect x="745" y="24" width="3" height="2" fill="#a371f7"/>
+  <rect x="742" y="21" width="3" height="9" fill="#a99bc9"/>
+  <rect x="748" y="21" width="3" height="6" fill="#a99bc9"/>
+  <rect x="745" y="24" width="3" height="2" fill="#a99bc9"/>
   <text x="756" y="30" class="meta">{repo["forks"]}</text>
 
-  <!-- Pixel Open Arrow (outer translate, inner CSS animation) -->
+  <!-- Pixel Open Arrow -->
   <g transform="translate(792, 20)">
-    <g class="arrow">
-      <rect x="0" y="0" width="3" height="10" fill="#58a6ff"/>
-      <rect x="3" y="2" width="3" height="6" fill="#58a6ff"/>
-      <rect x="6" y="4" width="3" height="2" fill="#58a6ff"/>
-    </g>
+    <rect x="0" y="0" width="3" height="10" fill="#7ca7c8"/>
+    <rect x="3" y="2" width="3" height="6" fill="#7ca7c8"/>
+    <rect x="6" y="4" width="3" height="2" fill="#7ca7c8"/>
   </g>
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
-  <rect x="48" y="39" width="756" height="1" fill="#161b22"/>
+  <rect x="48" y="39" width="756" height="1" fill="#171e27"/>
   {"".join(desc_svg)}
 </svg>
 '''
@@ -501,11 +492,11 @@ def generate_heatmap_svg(cal: dict) -> str:
     weeks = cal.get("weeks", [])[-53:]
     total = cal.get("totalContributions", 0)
     palette = {
-        "NONE": "#161b22",
-        "FIRST_QUARTILE": "#0e4429",
-        "SECOND_QUARTILE": "#006d32",
-        "THIRD_QUARTILE": "#26a641",
-        "FOURTH_QUARTILE": "#39d353",
+        "NONE": "#161c24",
+        "FIRST_QUARTILE": "#223d31",
+        "SECOND_QUARTILE": "#325e49",
+        "THIRD_QUARTILE": "#4d8868",
+        "FOURTH_QUARTILE": "#7fb685",
     }
     months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
     cell = 11
@@ -527,33 +518,30 @@ def generate_heatmap_svg(cal: dict) -> str:
         for di, day in enumerate(days):
             y = start_y + di * (cell + gap)
             lvl = day.get("contributionLevel", "NONE")
-            color = palette.get(lvl, "#161b22")
-            cls = ' class="peak"' if lvl == "FOURTH_QUARTILE" else ""
-            cells_svg.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{color}"{cls}/>')
+            color = palette.get(lvl, "#161c24")
+            cells_svg.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{color}"/>')
 
     width = 820
     height = 192
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" shape-rendering="crispEdges">
   <style>
     .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; }}
-    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #8b949e; }}
-    .peak {{ animation: pulse 2.2s steps(2, end) infinite; }}
-    @keyframes pulse {{ 0%, 100% {{ fill: #39d353; }} 50% {{ fill: #7ee787; }} }}
+    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #8c98a8; }}
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="8" y="0" width="804" height="{height}" fill="#30363d"/>
-  <rect x="0" y="8" width="{width}" height="{height - 16}" fill="#30363d"/>
-  <rect x="8" y="4" width="804" height="{height - 8}" fill="#161b22"/>
-  <rect x="4" y="8" width="{width - 8}" height="{height - 16}" fill="#161b22"/>
-  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0d1117"/>
+  <rect x="8" y="0" width="804" height="{height}" fill="#28313d"/>
+  <rect x="0" y="8" width="{width}" height="{height - 16}" fill="#28313d"/>
+  <rect x="8" y="4" width="804" height="{height - 8}" fill="#171e27"/>
+  <rect x="4" y="8" width="{width - 8}" height="{height - 16}" fill="#171e27"/>
+  <rect x="12" y="12" width="796" height="{height - 24}" fill="#11161d"/>
 
   <!-- Title Strip -->
-  <rect x="12" y="12" width="796" height="24" fill="#161b22"/>
-  <rect x="12" y="36" width="796" height="2" fill="#30363d"/>
-  <rect x="24" y="19" width="10" height="10" fill="#39d353"/>
-  <text x="44" y="28" class="hdr" fill="#3fb950">CONTRIBUTION_MATRIX.DAT</text>
-  <text x="794" y="28" text-anchor="end" class="hdr" fill="#c9d1d9">{total} CONTRIBUTIONS (LAST 12M)</text>
+  <rect x="12" y="12" width="796" height="24" fill="#171e27"/>
+  <rect x="12" y="36" width="796" height="2" fill="#28313d"/>
+  <rect x="24" y="19" width="10" height="10" fill="#7fb685"/>
+  <text x="44" y="28" class="hdr" fill="#7fb685">CONTRIBUTION_MATRIX.DAT</text>
+  <text x="794" y="28" text-anchor="end" class="hdr" fill="#d8dee9">{total} CONTRIBUTIONS (LAST 12M)</text>
 
   <!-- Day Labels -->
   <text x="18" y="81" class="lbl">MON</text>
@@ -565,11 +553,11 @@ def generate_heatmap_svg(cal: dict) -> str:
 
   <!-- Legend -->
   <text x="652" y="172" class="lbl">LESS</text>
-  <rect x="684" y="163" width="10" height="10" fill="#161b22"/>
-  <rect x="698" y="163" width="10" height="10" fill="#0e4429"/>
-  <rect x="712" y="163" width="10" height="10" fill="#006d32"/>
-  <rect x="726" y="163" width="10" height="10" fill="#26a641"/>
-  <rect x="740" y="163" width="10" height="10" fill="#39d353"/>
+  <rect x="684" y="163" width="10" height="10" fill="#161c24"/>
+  <rect x="698" y="163" width="10" height="10" fill="#223d31"/>
+  <rect x="712" y="163" width="10" height="10" fill="#325e49"/>
+  <rect x="726" y="163" width="10" height="10" fill="#4d8868"/>
+  <rect x="740" y="163" width="10" height="10" fill="#7fb685"/>
   <text x="756" y="172" class="lbl">MORE</text>
 </svg>
 '''
@@ -712,66 +700,60 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
     height = 122
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {height}" width="100%" shape-rendering="crispEdges">
   <style>
-    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #a371f7; }}
-    .q-text {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6edf3; }}
-    .author {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #58a6ff; }}
-    .eye {{ animation: blinkEye 2.6s steps(1, end) infinite; }}
-    .tri {{ animation: bounce 1s steps(2, end) infinite; }}
-    @keyframes blinkEye {{ 0%, 88%, 100% {{ opacity: 1; }} 90%, 96% {{ opacity: 0.15; }} }}
-    @keyframes bounce {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(3px); }} }}
+    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #a99bc9; }}
+    .q-text {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #d8dee9; }}
+    .author {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #7ca7c8; }}
   </style>
 
   <!-- Stepped Pixel RPG Dialogue Frame -->
-  <rect x="8" y="0" width="804" height="{height}" fill="#30363d"/>
-  <rect x="0" y="8" width="820" height="{height - 16}" fill="#30363d"/>
-  <rect x="8" y="4" width="804" height="{height - 8}" fill="#161b22"/>
-  <rect x="4" y="8" width="812" height="{height - 16}" fill="#161b22"/>
-  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0d1117"/>
+  <rect x="8" y="0" width="804" height="{height}" fill="#28313d"/>
+  <rect x="0" y="8" width="820" height="{height - 16}" fill="#28313d"/>
+  <rect x="8" y="4" width="804" height="{height - 8}" fill="#171e27"/>
+  <rect x="4" y="8" width="812" height="{height - 16}" fill="#171e27"/>
+  <rect x="12" y="12" width="796" height="{height - 24}" fill="#11161d"/>
 
   <!-- Corner Pixel Rivets -->
-  <rect x="16" y="16" width="6" height="6" fill="#a371f7"/>
-  <rect x="798" y="16" width="6" height="6" fill="#a371f7"/>
-  <rect x="16" y="{height - 22}" width="6" height="6" fill="#58a6ff"/>
-  <rect x="798" y="{height - 22}" width="6" height="6" fill="#58a6ff"/>
+  <rect x="16" y="16" width="6" height="6" fill="#a99bc9"/>
+  <rect x="798" y="16" width="6" height="6" fill="#a99bc9"/>
+  <rect x="16" y="{height - 22}" width="6" height="6" fill="#7ca7c8"/>
+  <rect x="798" y="{height - 22}" width="6" height="6" fill="#7ca7c8"/>
 
-  <!-- Left Pixel Open Tome / Grimoire Portrait (no robot/space theme) -->
-  <rect x="26" y="24" width="74" height="74" fill="#30363d"/>
-  <rect x="28" y="26" width="70" height="70" fill="#161b22"/>
+  <!-- Left Pixel Open Tome / Journal Portrait -->
+  <rect x="26" y="24" width="74" height="74" fill="#28313d"/>
+  <rect x="28" y="26" width="70" height="70" fill="#171e27"/>
   <g transform="translate(37, 37)">
     <!-- Book Cover -->
-    <rect x="2" y="10" width="48" height="32" fill="#a371f7"/>
-    <rect x="4" y="6" width="21" height="32" fill="#e6edf3"/>
-    <rect x="27" y="6" width="21" height="32" fill="#c9d1d9"/>
-    <rect x="25" y="8" width="2" height="32" fill="#6e40c9"/>
+    <rect x="2" y="10" width="48" height="32" fill="#7f6e9e"/>
+    <rect x="4" y="6" width="21" height="32" fill="#e5e9f0"/>
+    <rect x="27" y="6" width="21" height="32" fill="#d0d7e2"/>
+    <rect x="25" y="8" width="2" height="32" fill="#5c4f78"/>
     <!-- Pixel Text Lines on Pages -->
-    <rect x="7" y="12" width="14" height="3" fill="#58a6ff"/>
-    <rect x="7" y="18" width="12" height="3" fill="#8b949e"/>
-    <rect x="7" y="24" width="14" height="3" fill="#8b949e"/>
-    <rect x="30" y="12" width="14" height="3" fill="#f778ba"/>
-    <rect x="30" y="18" width="12" height="3" fill="#8b949e"/>
-    <rect x="30" y="24" width="14" height="3" fill="#3fb950"/>
-    <!-- Glowing Bookmark Spark -->
-    <rect x="23" y="0" width="6" height="4" fill="#f2cc60" class="eye"/>
+    <rect x="7" y="12" width="14" height="3" fill="#7ca7c8"/>
+    <rect x="7" y="18" width="12" height="3" fill="#8c98a8"/>
+    <rect x="7" y="24" width="14" height="3" fill="#8c98a8"/>
+    <rect x="30" y="12" width="14" height="3" fill="#c97b74"/>
+    <rect x="30" y="18" width="12" height="3" fill="#8c98a8"/>
+    <rect x="30" y="24" width="14" height="3" fill="#7fb685"/>
+    <!-- Warm Bookmark Tab -->
+    <rect x="23" y="0" width="6" height="5" fill="#d4a373"/>
   </g>
 
   <!-- Dialogue Header -->
   <text x="116" y="30" class="hdr">WISDOM_LOG.MD // DAILY BYTE</text>
-  <rect x="116" y="35" width="676" height="1" fill="#21262d"/>
+  <rect x="116" y="35" width="676" height="1" fill="#28313d"/>
 
   <!-- Pixel Open Quote Sprite -->
-  <rect x="114" y="46" width="4" height="8" fill="#f778ba"/>
-  <rect x="120" y="46" width="4" height="8" fill="#f778ba"/>
+  <rect x="114" y="46" width="4" height="8" fill="#d4a373"/>
+  <rect x="120" y="46" width="4" height="8" fill="#d4a373"/>
 
   {"".join(line_svgs)}
 
-  <!-- Author & Bouncing Next Triangle (outer translate, inner CSS animation) -->
+  <!-- Author & Calm Marker -->
   <text x="768" y="102" text-anchor="end" class="author">- {escape(author)}</text>
   <g transform="translate(778, 92)">
-    <g class="tri">
-      <rect x="0" y="0" width="10" height="3" fill="#3fb950"/>
-      <rect x="2" y="3" width="6" height="3" fill="#3fb950"/>
-      <rect x="4" y="6" width="2" height="2" fill="#3fb950"/>
-    </g>
+    <rect x="0" y="0" width="10" height="3" fill="#7fb685"/>
+    <rect x="2" y="3" width="6" height="3" fill="#7fb685"/>
+    <rect x="4" y="6" width="2" height="2" fill="#7fb685"/>
   </g>
 </svg>
 '''
@@ -933,15 +915,10 @@ def generate_pixel_heading_svg(title: str, accent: str, icon_key: str) -> str:
 
     bar_w = min(cx + 4, 420)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 32" width="100%" shape-rendering="crispEdges">
-  <style>
-    .dot {{ animation: gl 2s steps(2, end) infinite; }}
-    @keyframes gl {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
-  </style>
   {"".join(icon_rects)}
   {"".join(text_rects)}
-  <rect x="0" y="27" width="820" height="2" fill="#21262d"/>
+  <rect x="0" y="27" width="820" height="2" fill="#28313d"/>
   <rect x="0" y="27" width="{bar_w}" height="2" fill="{accent}"/>
-  <rect x="812" y="25" width="6" height="6" fill="{accent}" class="dot"/>
 </svg>
 '''
 
@@ -975,7 +952,7 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
             for c, bit in enumerate(row):
                 if bit == "1":
                     text_rects.append(
-                        f'<rect x="{cx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#e6edf3"/>'
+                        f'<rect x="{cx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#d8dee9"/>'
                     )
         cx += 5 * px + 1
 
@@ -994,7 +971,7 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
                 for c, bit in enumerate(row):
                     if bit == "1":
                         text_rects.append(
-                            f'<rect x="{rx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#ffffff"/>'
+                            f'<rect x="{rx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#f0f4f8"/>'
                         )
             rx += 5 * px + 1
         total_w = rx + 6
@@ -1009,8 +986,8 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
   <rect x="2" y="0" width="{total_w - 4}" height="28" fill="{accent}"/>
   <rect x="0" y="2" width="{total_w}" height="24" fill="{accent}"/>
   <rect x="2" y="2" width="{icon_box_w - 2}" height="24" fill="{accent}"/>
-  <rect x="{icon_box_w}" y="2" width="{total_w - icon_box_w - 2}" height="24" fill="#161b22"/>
-  <rect x="{icon_box_w}" y="24" width="{shadow_w}" height="2" fill="#0d1117"/>
+  <rect x="{icon_box_w}" y="2" width="{total_w - icon_box_w - 2}" height="24" fill="#171e27"/>
+  <rect x="{icon_box_w}" y="24" width="{shadow_w}" height="2" fill="#11161d"/>
   {extra_bg}
   {"".join(icon_rects)}
   {"".join(text_rects)}
@@ -1148,48 +1125,46 @@ def generate_github_addon_svg(cal: dict, extra: dict) -> str:
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 196" width="100%" shape-rendering="crispEdges">
   <style>
-    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #58a6ff; }}
-    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #8b949e; }}
-    .val {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6edf3; }}
-    .dot {{ animation: gl 2s steps(2, end) infinite; }}
-    @keyframes gl {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #7ca7c8; }}
+    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #8c98a8; }}
+    .val {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #d8dee9; }}
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="4" y="0" width="392" height="196" fill="#30363d"/>
-  <rect x="0" y="4" width="400" height="188" fill="#30363d"/>
-  <rect x="4" y="4" width="392" height="188" fill="#0d1117"/>
+  <rect x="4" y="0" width="392" height="196" fill="#28313d"/>
+  <rect x="0" y="4" width="400" height="188" fill="#28313d"/>
+  <rect x="4" y="4" width="392" height="188" fill="#11161d"/>
 
   <!-- Header -->
-  <rect x="4" y="4" width="392" height="26" fill="#161b22"/>
-  <rect x="4" y="30" width="392" height="2" fill="#30363d"/>
-  <rect x="14" y="12" width="10" height="10" fill="#3fb950" class="dot"/>
+  <rect x="4" y="4" width="392" height="26" fill="#171e27"/>
+  <rect x="4" y="30" width="392" height="2" fill="#28313d"/>
+  <rect x="14" y="12" width="10" height="10" fill="#7fb685"/>
   <text x="32" y="21" class="hdr">GITHUB ACTIVITY SUMMARY</text>
-  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #a371f7; font-size: 11px;">ALL-TIME</text>
+  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #a99bc9; font-size: 11px;">ALL-TIME</text>
 
   <!-- Key-Value Stat Rows -->
   <text x="18" y="54" class="lbl">All-Time Contributions</text>
-  <text x="382" y="54" text-anchor="end" class="val" style="fill: #3fb950;">{total_contri}</text>
-  <rect x="18" y="62" width="364" height="1" fill="#161b22"/>
+  <text x="382" y="54" text-anchor="end" class="val" style="fill: #7fb685;">{total_contri}</text>
+  <rect x="18" y="62" width="364" height="1" fill="#171e27"/>
 
   <text x="18" y="80" class="lbl">Public Repositories</text>
-  <text x="382" y="80" text-anchor="end" class="val" style="fill: #58a6ff;">{extra.get("repos", 0)}</text>
-  <rect x="18" y="88" width="364" height="1" fill="#161b22"/>
+  <text x="382" y="80" text-anchor="end" class="val" style="fill: #7ca7c8;">{extra.get("repos", 0)}</text>
+  <rect x="18" y="88" width="364" height="1" fill="#171e27"/>
 
   <text x="18" y="106" class="lbl">Active Coding Days</text>
-  <text x="382" y="106" text-anchor="end" class="val" style="fill: #a371f7;">{active_days}</text>
-  <rect x="18" y="114" width="364" height="1" fill="#161b22"/>
+  <text x="382" y="106" text-anchor="end" class="val" style="fill: #a99bc9;">{active_days}</text>
+  <rect x="18" y="114" width="364" height="1" fill="#171e27"/>
 
   <text x="18" y="132" class="lbl">Longest Streak / Peak Day</text>
-  <text x="382" y="132" text-anchor="end" class="val" style="fill: #f778ba;">{longest_streak}d / {peak_day} commits</text>
-  <rect x="18" y="140" width="364" height="1" fill="#161b22"/>
+  <text x="382" y="132" text-anchor="end" class="val" style="fill: #c97b74;">{longest_streak}d / {peak_day} commits</text>
+  <rect x="18" y="140" width="364" height="1" fill="#171e27"/>
 
   <text x="18" y="158" class="lbl">Total Forks / Followers</text>
-  <text x="382" y="158" text-anchor="end" class="val" style="fill: #f2cc60;">{extra.get("forks", 0)} / {extra.get("followers", 0)}</text>
-  <rect x="18" y="166" width="364" height="1" fill="#161b22"/>
+  <text x="382" y="158" text-anchor="end" class="val" style="fill: #d4a373;">{extra.get("forks", 0)} / {extra.get("followers", 0)}</text>
+  <rect x="18" y="166" width="364" height="1" fill="#171e27"/>
 
   <text x="18" y="182" class="lbl">Primary Stack</text>
-  <text x="382" y="182" text-anchor="end" class="val" style="fill: #79c0ff; font-size: 11px;">{escape(lang_str)}</text>
+  <text x="382" y="182" text-anchor="end" class="val" style="fill: #98b4ce; font-size: 11px;">{escape(lang_str)}</text>
 </svg>
 '''
 
@@ -1270,14 +1245,14 @@ def main() -> None:
 
     views_count = fetch_komarev_views()
     with open(os.path.join(ASSETS_DIR, "btn-views.svg"), "w", encoding="utf-8") as f:
-        f.write(generate_pixel_button_svg("VIEWS", "#7c3aed", "views", "#ffffff", views_count))
+        f.write(generate_pixel_button_svg("VIEWS", "#7d6b9e", "views", "#f0f4f8", views_count))
 
     buttons = [
-        ("btn-leetcode.svg", "LEETCODE", "#FFA116", "leetcode", "#0d1117"),
-        ("btn-portfolio.svg", "PORTFOLIO", "#00B4D8", "portfolio", "#0d1117"),
-        ("btn-resume.svg", "RESUME", "#2EA043", "resume", "#ffffff"),
-        ("btn-linkedin.svg", "LINKEDIN", "#0A66C2", "linkedin", "#ffffff"),
-        ("btn-email.svg", "EMAIL", "#EA4335", "email", "#ffffff"),
+        ("btn-leetcode.svg", "LEETCODE", "#d49a45", "leetcode", "#11161d"),
+        ("btn-portfolio.svg", "PORTFOLIO", "#5a9aa8", "portfolio", "#11161d"),
+        ("btn-resume.svg", "RESUME", "#5f9a6e", "resume", "#f0f4f8"),
+        ("btn-linkedin.svg", "LINKEDIN", "#4b79a8", "linkedin", "#f0f4f8"),
+        ("btn-email.svg", "EMAIL", "#b86464", "email", "#f0f4f8"),
     ]
     for fname, lbl, clr, ikey, fg in buttons:
         with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:
@@ -1287,10 +1262,10 @@ def main() -> None:
         f.write(generate_github_addon_svg(cal, extra))
 
     headings = [
-        ("heading-tech.svg", "TECH STACK", "#a371f7", "tech"),
-        ("heading-pins.svg", "PINNED REPOSITORIES", "#ff7b72", "pins"),
-        ("heading-heatmap.svg", "CONTRIBUTION HEATMAP", "#3fb950", "heatmap"),
-        ("heading-stats.svg", "GITHUB & LEETCODE STATS", "#58a6ff", "stats"),
+        ("heading-tech.svg", "TECH STACK", "#a99bc9", "tech"),
+        ("heading-pins.svg", "PINNED REPOSITORIES", "#c97b74", "pins"),
+        ("heading-heatmap.svg", "CONTRIBUTION HEATMAP", "#7fb685", "heatmap"),
+        ("heading-stats.svg", "GITHUB & LEETCODE STATS", "#7ca7c8", "stats"),
     ]
     for fname, htitle, hclr, hkey in headings:
         with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:

@@ -1,24 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 206" width="100%" shape-rendering="crispEdges">
   <style>
-    .bg-screen { fill: #0d1117; }
-    .frame-outer { fill: #30363d; }
-    .frame-inner { fill: #161b22; }
-    .title { font-family: 'Courier New', Courier, monospace; font-size: 16px; font-weight: 700; fill: #58a6ff; letter-spacing: 1px; }
-    .subtitle { font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #a371f7; letter-spacing: 1px; }
-    .label { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #8b949e; }
-    .val { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6edf3; }
+    .bg-screen { fill: #11161d; }
+    .frame-outer { fill: #28313d; }
+    .frame-inner { fill: #171e27; }
+    .title { font-family: 'Courier New', Courier, monospace; font-size: 16px; font-weight: 700; fill: #d8dee9; letter-spacing: 1px; }
+    .subtitle { font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #8c98a8; letter-spacing: 1px; }
+    .label { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #8c98a8; }
+    .val { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #d8dee9; }
 
-    .cursor { animation: blink 1s steps(1, end) infinite; }
-    .steam-1 { animation: steam 2s steps(3, end) infinite; }
-    .steam-2 { animation: steam 2s steps(3, end) 0.7s infinite; }
-    .node-pulse { animation: glow 1.8s steps(2, end) infinite; }
+    .cursor { animation: breathe 2.2s ease-in-out infinite; }
+    .steam-1 { animation: steam 3.2s ease-in-out infinite; }
+    .steam-2 { animation: steam 3.2s ease-in-out 1.4s infinite; }
 
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes steam { 0% { opacity: 0.2; transform: translateY(2px); } 50% { opacity: 1; } 100% { opacity: 0.1; transform: translateY(-4px); } }
-    @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes breathe { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.25; } }
+    @keyframes steam { 0% { opacity: 0.15; transform: translateY(2px); } 50% { opacity: 0.65; } 100% { opacity: 0.1; transform: translateY(-4px); } }
   </style>
 
-  <!-- Stepped Pixel Window Frame -->
+  <!-- Stepped Pixel Window Frame (Soft Slate) -->
   <rect x="8" y="0" width="804" height="206" class="frame-outer"/>
   <rect x="0" y="8" width="820" height="190" class="frame-outer"/>
   <rect x="8" y="4" width="804" height="198" class="frame-inner"/>
@@ -26,77 +24,77 @@
   <rect x="12" y="12" width="796" height="182" class="bg-screen"/>
 
   <!-- Top Terminal Bar -->
-  <rect x="12" y="12" width="796" height="26" fill="#161b22"/>
-  <rect x="12" y="38" width="796" height="2" fill="#30363d"/>
-  <rect x="24" y="20" width="10" height="10" fill="#f778ba"/>
-  <rect x="40" y="20" width="10" height="10" fill="#f2cc60"/>
-  <rect x="56" y="20" width="10" height="10" fill="#3fb950"/>
+  <rect x="12" y="12" width="796" height="26" fill="#171e27"/>
+  <rect x="12" y="38" width="796" height="2" fill="#28313d"/>
+  <rect x="24" y="20" width="10" height="10" fill="#c97b74"/>
+  <rect x="40" y="20" width="10" height="10" fill="#d4a373"/>
+  <rect x="56" y="20" width="10" height="10" fill="#7fb685"/>
   <text x="80" y="29" class="subtitle">fangxpc@genai: ~/profile.sh</text>
 
-  <!-- Left Pixel Workstation Stage -->
-  <rect x="24" y="50" width="176" height="134" fill="#161b22"/>
-  <rect x="24" y="50" width="176" height="4" fill="#30363d"/>
-  <rect x="24" y="180" width="176" height="4" fill="#30363d"/>
-  <rect x="24" y="50" width="4" height="134" fill="#30363d"/>
-  <rect x="196" y="50" width="4" height="134" fill="#30363d"/>
-  <rect x="28" y="54" width="168" height="126" fill="#0b0f14"/>
+  <!-- Left Cozy Desk Stage -->
+  <rect x="24" y="50" width="176" height="134" fill="#171e27"/>
+  <rect x="24" y="50" width="176" height="4" fill="#28313d"/>
+  <rect x="24" y="180" width="176" height="4" fill="#28313d"/>
+  <rect x="24" y="50" width="4" height="134" fill="#28313d"/>
+  <rect x="196" y="50" width="4" height="134" fill="#28313d"/>
+  <rect x="28" y="54" width="168" height="126" fill="#0e1319"/>
 
-  <!-- Pixel Desk & Retro Workstation -->
+  <!-- Cozy Pixel Desk & Workstation -->
   <g transform="translate(38, 48)">
-    <!-- Desk Surface -->
-    <rect x="0" y="114" width="148" height="8" fill="#30363d"/>
-    <rect x="4" y="122" width="140" height="4" fill="#21262d"/>
+    <!-- Warm Wooden Desk Surface -->
+    <rect x="0" y="114" width="148" height="8" fill="#5c4738"/>
+    <rect x="4" y="122" width="140" height="4" fill="#3e3026"/>
 
     <!-- Retro Pixel Monitor -->
-    <rect x="14" y="18" width="102" height="72" fill="#30363d"/>
-    <rect x="18" y="22" width="94" height="64" fill="#161b22"/>
-    <rect x="24" y="28" width="82" height="50" fill="#0d1117"/>
+    <rect x="14" y="18" width="102" height="72" fill="#323d4d"/>
+    <rect x="18" y="22" width="94" height="64" fill="#1c242f"/>
+    <rect x="24" y="28" width="82" height="50" fill="#11161d"/>
     <!-- Monitor Stand -->
-    <rect x="56" y="90" width="18" height="10" fill="#484f58"/>
-    <rect x="44" y="100" width="42" height="6" fill="#30363d"/>
+    <rect x="56" y="90" width="18" height="10" fill="#3c4859"/>
+    <rect x="44" y="100" width="42" height="6" fill="#28313d"/>
     <!-- Keyboard -->
-    <rect x="18" y="108" width="84" height="6" fill="#484f58"/>
-    <rect x="22" y="108" width="12" height="3" fill="#8b949e"/>
-    <rect x="38" y="108" width="28" height="3" fill="#8b949e"/>
-    <rect x="70" y="108" width="16" height="3" fill="#8b949e"/>
+    <rect x="18" y="108" width="84" height="6" fill="#3c4859"/>
+    <rect x="22" y="108" width="12" height="3" fill="#6b7a8f"/>
+    <rect x="38" y="108" width="28" height="3" fill="#6b7a8f"/>
+    <rect x="70" y="108" width="16" height="3" fill="#6b7a8f"/>
 
-    <!-- Pixel Neural Graph & Code Lines Inside Screen -->
-    <rect x="28" y="34" width="28" height="4" fill="#a371f7"/>
-    <rect x="28" y="43" width="40" height="4" fill="#58a6ff"/>
-    <rect x="34" y="52" width="32" height="4" fill="#3fb950"/>
-    <rect x="28" y="61" width="22" height="4" fill="#f778ba"/>
-    <rect x="54" y="61" width="6" height="4" fill="#3fb950" class="cursor"/>
+    <!-- Calm Lofi Code Lines Inside Screen -->
+    <rect x="28" y="34" width="28" height="4" fill="#a99bc9"/>
+    <rect x="28" y="43" width="40" height="4" fill="#7ca7c8"/>
+    <rect x="34" y="52" width="32" height="4" fill="#7fb685"/>
+    <rect x="28" y="61" width="22" height="4" fill="#d4a373"/>
+    <rect x="54" y="61" width="6" height="4" fill="#7fb685" class="cursor"/>
 
-    <!-- Mini Neural Core on Screen Right -->
-    <rect x="78" y="34" width="6" height="6" fill="#f778ba" class="node-pulse"/>
-    <rect x="94" y="44" width="6" height="6" fill="#58a6ff"/>
-    <rect x="78" y="56" width="6" height="6" fill="#3fb950" class="node-pulse"/>
-    <rect x="84" y="37" width="10" height="2" fill="#30363d"/>
-    <rect x="84" y="58" width="10" height="2" fill="#30363d"/>
+    <!-- Subtle Pixel Plant / Graph on Screen Right -->
+    <rect x="78" y="34" width="6" height="6" fill="#d4a373"/>
+    <rect x="94" y="44" width="6" height="6" fill="#7ca7c8"/>
+    <rect x="78" y="56" width="6" height="6" fill="#7fb685"/>
+    <rect x="84" y="37" width="10" height="2" fill="#28313d"/>
+    <rect x="84" y="58" width="10" height="2" fill="#28313d"/>
 
-    <!-- Pixel Steaming Coffee Mug -->
-    <rect x="122" y="94" width="18" height="20" fill="#d2a8ff"/>
-    <rect x="124" y="96" width="14" height="4" fill="#6e40c9"/>
-    <rect x="140" y="98" width="5" height="10" fill="#a371f7"/>
-    <rect x="122" y="110" width="18" height="4" fill="#8957e5"/>
-    <!-- Animated Pixel Steam -->
+    <!-- Warm Ceramic Coffee Mug -->
+    <rect x="122" y="94" width="18" height="20" fill="#d4a373"/>
+    <rect x="124" y="96" width="14" height="4" fill="#6e4e37"/>
+    <rect x="140" y="98" width="5" height="10" fill="#b8895a"/>
+    <rect x="122" y="110" width="18" height="4" fill="#b8895a"/>
+    <!-- Gentle Pixel Steam -->
     <g class="steam-1">
-      <rect x="126" y="82" width="3" height="6" fill="#8b949e"/>
-      <rect x="128" y="76" width="3" height="4" fill="#8b949e"/>
+      <rect x="126" y="82" width="3" height="6" fill="#7f8c9c"/>
+      <rect x="128" y="76" width="3" height="4" fill="#7f8c9c"/>
     </g>
     <g class="steam-2">
-      <rect x="133" y="84" width="3" height="5" fill="#c9d1d9"/>
-      <rect x="135" y="78" width="3" height="4" fill="#c9d1d9"/>
+      <rect x="133" y="84" width="3" height="5" fill="#9aa7b8"/>
+      <rect x="135" y="78" width="3" height="4" fill="#9aa7b8"/>
     </g>
   </g>
 
-  <!-- Right Panel: Clean GenAI Profile Info -->
+  <!-- Right Panel: Calm GenAI Profile Info -->
   <text x="224" y="80" class="title">MD SADIQUE IMAM  //  @FANGxPC</text>
-  <rect x="530" y="68" width="10" height="14" fill="#3fb950" class="cursor"/>
-  <rect x="224" y="94" width="564" height="2" fill="#21262d"/>
+  <rect x="530" y="68" width="10" height="14" fill="#7fb685" class="cursor"/>
+  <rect x="224" y="94" width="564" height="2" fill="#1e2630"/>
 
   <text x="224" y="124" class="label">ROLE :</text>
-  <text x="290" y="124" class="val">Generative AI &amp; Multi-Agent Systems Engineer</text>
+  <text x="290" y="124" class="val" style="fill: #7ca7c8;">Generative AI &amp; Multi-Agent Systems Engineer</text>
 
   <text x="224" y="152" class="label">EDU  :</text>
   <text x="290" y="152" class="val">Int. M.Tech CSE @ VIT Vellore</text>
