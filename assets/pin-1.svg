@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 144" width="100%" shape-rendering="crispEdges">
+  <style>
+    .repo-name { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; }
+    .badge-txt { font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #8b949e; }
+    .desc { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 600; fill: #c9d1d9; }
+    .meta { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }
+  </style>
+  <!-- Stepped Pixel Card Frame -->
+  <rect x="4" y="0" width="392" height="144" fill="#30363d"/>
+  <rect x="0" y="4" width="400" height="136" fill="#30363d"/>
+  <rect x="4" y="4" width="392" height="136" fill="#0d1117"/>
+  <rect x="4" y="4" width="4" height="136" fill="#58a6ff"/>
+
+  <!-- Pixel Repo Icon -->
+  <g transform="translate(16, 19)">
+    <rect x="0" y="0" width="14" height="14" fill="#21262d"/>
+    <rect x="2" y="2" width="10" height="8" fill="#58a6ff"/>
+    <rect x="4" y="4" width="6" height="4" fill="#0d1117"/>
+    <rect x="2" y="11" width="10" height="2" fill="#8b949e"/>
+  </g>
+
+  <!-- PUBLIC Pixel Tag -->
+  <rect x="334" y="16" width="52" height="16" fill="#161b22"/>
+  <rect x="334" y="16" width="52" height="1" fill="#30363d"/>
+  <rect x="334" y="31" width="52" height="1" fill="#30363d"/>
+  <text x="360" y="27" text-anchor="middle" class="badge-txt">PUBLIC</text>
+
+  <text x="38" y="30" class="repo-name" fill="#58a6ff">autonomous-rnd-system</text>
+  <text x="18" y="52" class="desc">An autonomous multi-agent system that transforms</text><text x="18" y="68" class="desc">a single high-level idea into a fully structured</text><text x="18" y="84" class="desc">R&amp;D workflow—handling research, planning,...</text>
+
+  <!-- Bottom Meta Strip -->
+  <rect x="16" y="112" width="368" height="1" fill="#21262d"/>
+  <rect x="18" y="122" width="8" height="8" fill="#58a6ff"/>
+  <text x="32" y="130" class="meta" style="fill: #e6edf3;">Python</text>
+
+  <!-- Pixel Star -->
+  <rect x="148" y="122" width="8" height="8" fill="#f2cc60"/>
+  <rect x="150" y="124" width="4" height="4" fill="#fff8c5"/>
+  <text x="162" y="130" class="meta">0</text>
+
+  <!-- Pixel Fork -->
+  <rect x="206" y="122" width="3" height="8" fill="#a371f7"/>
+  <rect x="212" y="122" width="3" height="5" fill="#a371f7"/>
+  <rect x="209" y="125" width="3" height="2" fill="#a371f7"/>
+  <text x="222" y="130" class="meta">1</text>
+
+  <!-- Subtle CRT Scanlines -->
+  <g opacity="0.06">
+    <rect x="8" y="16" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="32" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="48" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="64" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="80" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="96" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="112" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="128" width="388" height="1" fill="#ffffff"/>
+  </g>
+</svg>

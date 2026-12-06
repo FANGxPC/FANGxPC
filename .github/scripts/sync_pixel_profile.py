@@ -1,0 +1,460 @@
+#!/usr/bin/env python3
+"""Generate 8-bit pixel-art SVGs for greeting, pinned repos, and contribution heatmap."""
+
+import json
+import os
+import re
+import textwrap
+import urllib.request
+from xml.sax.saxutils import escape
+
+USERNAME = os.environ.get("GITHUB_USERNAME", "FANGxPC")
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ASSETS_DIR = os.path.join(REPO_ROOT, "assets")
+README_PATH = os.path.join(REPO_ROOT, "README.md")
+
+DEFAULT_PINS = [
+    "autonomous-rnd-system",
+    "RakshaOS",
+    "BioLoop-AI_Vision_Waste_To_Energy_Decision_System",
+    "paripari",
+    "edge-hand-sign",
+    "munzir-early-warning-system",
+]
+
+LANG_COLORS = {
+    "Python": "#58a6ff",
+    "TypeScript": "#a371f7",
+    "JavaScript": "#f2cc60",
+    "HTML": "#f778ba",
+    "CSS": "#d2a8ff",
+    "C++": "#f34b7d",
+    "C": "#8b949e",
+    "Java": "#ff7b72",
+}
+
+FONT_5X7 = {
+    "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+    "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+    "D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+    "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+    "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+    "G": ["01111", "10000", "10000", "10111", "10001", "10001", "01111"],
+    "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "I": ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
+    "J": ["00111", "00010", "00010", "00010", "10010", "10010", "01100"],
+    "K": ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+    "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+    "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+    "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+    "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "P": ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+    "Q": ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
+    "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+    "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+    "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "V": ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+    "W": ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+    "X": ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
+    "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+    "Z": ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+    "!": ["00100", "00100", "00100", "00100", "00100", "00000", "00100"],
+    "'": ["00100", "00100", "01000", "00000", "00000", "00000", "00000"],
+    ",": ["00000", "00000", "00000", "00000", "00100", "00100", "01000"],
+}
+
+
+def http_json(url: str, data: bytes | None = None, headers: dict | None = None) -> dict:
+    req = urllib.request.Request(url, data=data, headers=headers or {"User-Agent": "FANGxPC-PixelSync"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_github_data() -> tuple[list[dict], dict]:
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        query = """
+        query($login: String!) {
+          user(login: $login) {
+            pinnedItems(first: 6, types: REPOSITORY) {
+              nodes {
+                ... on Repository {
+                  name
+                  description
+                  url
+                  stargazerCount
+                  forkCount
+                  primaryLanguage { name color }
+                }
+              }
+            }
+            contributionsCollection {
+              contributionCalendar {
+                totalContributions
+                weeks {
+                  contributionDays {
+                    date
+                    contributionCount
+                    contributionLevel
+                  }
+                }
+              }
+            }
+          }
+        }
+        """
+        payload = json.dumps({"query": query, "variables": {"login": USERNAME}}).encode("utf-8")
+        res = http_json(
+            "https://api.github.com/graphql",
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "FANGxPC-PixelSync",
+            },
+        )
+        user = res["data"]["user"]
+        pins = []
+        for node in user["pinnedItems"]["nodes"]:
+            lang = (node.get("primaryLanguage") or {}).get("name") or "Code"
+            pins.append(
+                {
+                    "name": node["name"],
+                    "description": node.get("description") or "No description provided.",
+                    "url": node["url"],
+                    "stars": node.get("stargazerCount", 0),
+                    "forks": node.get("forkCount", 0),
+                    "language": lang,
+                }
+            )
+        cal = user["contributionsCollection"]["contributionCalendar"]
+        return pins, cal
+
+    # Public REST fallback (for local runs without GITHUB_TOKEN)
+    pins = []
+    for repo_name in DEFAULT_PINS:
+        try:
+            d = http_json(f"https://api.github.com/repos/{USERNAME}/{repo_name}")
+            pins.append(
+                {
+                    "name": d["name"],
+                    "description": d.get("description") or "No description provided.",
+                    "url": d["html_url"],
+                    "stars": d.get("stargazers_count", 0),
+                    "forks": d.get("forks_count", 0),
+                    "language": d.get("language") or "Code",
+                }
+            )
+        except Exception:
+            pins.append(
+                {
+                    "name": repo_name,
+                    "description": "Pinned repository on GitHub.",
+                    "url": f"https://github.com/{USERNAME}/{repo_name}",
+                    "stars": 0,
+                    "forks": 0,
+                    "language": "Python",
+                }
+            )
+
+    raw_cal = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}?y=last")
+    days = raw_cal.get("contributions", [])
+    total = raw_cal.get("total", {}).get("lastYear", sum(d.get("count", 0) for d in days))
+    level_map = {
+        0: "NONE",
+        1: "FIRST_QUARTILE",
+        2: "SECOND_QUARTILE",
+        3: "THIRD_QUARTILE",
+        4: "FOURTH_QUARTILE",
+    }
+    weeks = []
+    for i in range(0, len(days), 7):
+        chunk = days[i : i + 7]
+        weeks.append(
+            {
+                "contributionDays": [
+                    {
+                        "date": d["date"],
+                        "contributionCount": d["count"],
+                        "contributionLevel": level_map.get(d["level"], "NONE"),
+                    }
+                    for d in chunk
+                ]
+            }
+        )
+    cal = {"totalContributions": total, "weeks": weeks}
+    return pins, cal
+
+
+def generate_pixel_greeting() -> str:
+    text = "HEY! I'M MD SADIQUE IMAM"
+    px = 4
+    x_cursor = 14
+    y_top = 10
+    rects = []
+    # Color segments: "HEY! " cyan, "I'M " purple, "MD SADIQUE IMAM" crisp white/pink highlight
+    for idx, ch in enumerate(text):
+        if ch == " ":
+            x_cursor += 3 * px
+            continue
+        glyph = FONT_5X7.get(ch)
+        if not glyph:
+            continue
+        if idx < 4:
+            color = "#58a6ff"
+        elif idx < 8:
+            color = "#a371f7"
+        else:
+            color = "#e6edf3"
+        for r, row in enumerate(glyph):
+            for c, bit in enumerate(row):
+                if bit == "1":
+                    rects.append(
+                        f'<rect x="{x_cursor + c * px}" y="{y_top + r * px}" width="{px}" height="{px}" fill="{color}"/>'
+                    )
+        x_cursor += 6 * px
+
+    cursor_x = x_cursor + 2
+    width = cursor_x + 28
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 48" width="{width}" height="48" shape-rendering="crispEdges">
+  <style>
+    .cur {{ animation: blink 1s steps(1, end) infinite; }}
+    .sp1 {{ animation: tw 1.8s steps(2, end) infinite; }}
+    .sp2 {{ animation: tw 1.8s steps(2, end) 0.9s infinite; }}
+    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    @keyframes tw {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.2; }} }}
+  </style>
+  <rect x="2" y="4" width="4" height="4" fill="#f778ba" class="sp1"/>
+  <rect x="{width - 10}" y="6" width="4" height="4" fill="#3fb950" class="sp2"/>
+  {"".join(rects)}
+  <rect x="{cursor_x}" y="{y_top}" width="10" height="{7 * px}" fill="#3fb950" class="cur"/>
+</svg>
+'''
+
+
+def generate_pin_svg(repo: dict) -> str:
+    name = repo["name"]
+    lang = repo["language"]
+    accent = LANG_COLORS.get(lang, "#3fb950")
+    desc = " ".join((repo.get("description") or "").split())
+
+    # Wrap repo name if unusually long
+    name_lines = textwrap.wrap(name, width=30)[:2]
+    if len(name_lines) == 2 and len(name) > 58:
+        name_lines[1] = name_lines[1][:27] + "..."
+
+    desc_max_lines = 2 if len(name_lines) == 2 else 3
+    desc_lines = textwrap.wrap(desc, width=48)
+    if len(desc_lines) > desc_max_lines:
+        desc_lines = desc_lines[:desc_max_lines]
+        desc_lines[-1] = desc_lines[-1][:45].rstrip() + "..."
+
+    name_svg = []
+    ny = 30
+    for nl in name_lines:
+        name_svg.append(f'<text x="38" y="{ny}" class="repo-name" fill="{accent}">{escape(nl)}</text>')
+        ny += 16
+
+    dy = ny + 6
+    desc_svg = []
+    for dl in desc_lines:
+        desc_svg.append(f'<text x="18" y="{dy}" class="desc">{escape(dl)}</text>')
+        dy += 16
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 144" width="100%" shape-rendering="crispEdges">
+  <style>
+    .repo-name {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; }}
+    .badge-txt {{ font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #8b949e; }}
+    .desc {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 600; fill: #c9d1d9; }}
+    .meta {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
+  </style>
+  <!-- Stepped Pixel Card Frame -->
+  <rect x="4" y="0" width="392" height="144" fill="#30363d"/>
+  <rect x="0" y="4" width="400" height="136" fill="#30363d"/>
+  <rect x="4" y="4" width="392" height="136" fill="#0d1117"/>
+  <rect x="4" y="4" width="4" height="136" fill="{accent}"/>
+
+  <!-- Pixel Repo Icon -->
+  <g transform="translate(16, 19)">
+    <rect x="0" y="0" width="14" height="14" fill="#21262d"/>
+    <rect x="2" y="2" width="10" height="8" fill="{accent}"/>
+    <rect x="4" y="4" width="6" height="4" fill="#0d1117"/>
+    <rect x="2" y="11" width="10" height="2" fill="#8b949e"/>
+  </g>
+
+  <!-- PUBLIC Pixel Tag -->
+  <rect x="334" y="16" width="52" height="16" fill="#161b22"/>
+  <rect x="334" y="16" width="52" height="1" fill="#30363d"/>
+  <rect x="334" y="31" width="52" height="1" fill="#30363d"/>
+  <text x="360" y="27" text-anchor="middle" class="badge-txt">PUBLIC</text>
+
+  {"".join(name_svg)}
+  {"".join(desc_svg)}
+
+  <!-- Bottom Meta Strip -->
+  <rect x="16" y="112" width="368" height="1" fill="#21262d"/>
+  <rect x="18" y="122" width="8" height="8" fill="{accent}"/>
+  <text x="32" y="130" class="meta" style="fill: #e6edf3;">{escape(lang)}</text>
+
+  <!-- Pixel Star -->
+  <rect x="148" y="122" width="8" height="8" fill="#f2cc60"/>
+  <rect x="150" y="124" width="4" height="4" fill="#fff8c5"/>
+  <text x="162" y="130" class="meta">{repo["stars"]}</text>
+
+  <!-- Pixel Fork -->
+  <rect x="206" y="122" width="3" height="8" fill="#a371f7"/>
+  <rect x="212" y="122" width="3" height="5" fill="#a371f7"/>
+  <rect x="209" y="125" width="3" height="2" fill="#a371f7"/>
+  <text x="222" y="130" class="meta">{repo["forks"]}</text>
+
+  <!-- Subtle CRT Scanlines -->
+  <g opacity="0.06">
+    <rect x="8" y="16" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="32" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="48" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="64" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="80" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="96" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="112" width="388" height="1" fill="#ffffff"/>
+    <rect x="8" y="128" width="388" height="1" fill="#ffffff"/>
+  </g>
+</svg>
+'''
+
+
+def generate_heatmap_svg(cal: dict) -> str:
+    weeks = cal.get("weeks", [])[-53:]
+    total = cal.get("totalContributions", 0)
+    palette = {
+        "NONE": "#161b22",
+        "FIRST_QUARTILE": "#0e4429",
+        "SECOND_QUARTILE": "#006d32",
+        "THIRD_QUARTILE": "#26a641",
+        "FOURTH_QUARTILE": "#39d353",
+    }
+    months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+    cell = 11
+    gap = 3
+    start_x = 38
+    start_y = 60
+
+    cells_svg = []
+    month_labels = []
+    last_month = None
+    for wi, week in enumerate(weeks):
+        x = start_x + wi * (cell + gap)
+        days = week.get("contributionDays", [])
+        if days:
+            m = int(days[0]["date"].split("-")[1]) - 1
+            if m != last_month and wi < len(weeks) - 1:
+                month_labels.append(f'<text x="{x}" y="52" class="lbl">{months[m]}</text>')
+                last_month = m
+        for di, day in enumerate(days):
+            y = start_y + di * (cell + gap)
+            lvl = day.get("contributionLevel", "NONE")
+            color = palette.get(lvl, "#161b22")
+            cls = ' class="peak"' if lvl == "FOURTH_QUARTILE" else ""
+            cells_svg.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{color}"{cls}/>')
+
+    width = 820
+    height = 192
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" shape-rendering="crispEdges">
+  <style>
+    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; }}
+    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #8b949e; }}
+    .peak {{ animation: pulse 2.2s steps(2, end) infinite; }}
+    @keyframes pulse {{ 0%, 100% {{ fill: #39d353; }} 50% {{ fill: #7ee787; }} }}
+  </style>
+
+  <!-- Stepped Pixel Frame -->
+  <rect x="8" y="0" width="804" height="{height}" fill="#30363d"/>
+  <rect x="0" y="8" width="{width}" height="{height - 16}" fill="#30363d"/>
+  <rect x="8" y="4" width="804" height="{height - 8}" fill="#161b22"/>
+  <rect x="4" y="8" width="{width - 8}" height="{height - 16}" fill="#161b22"/>
+  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0d1117"/>
+
+  <!-- Title Strip -->
+  <rect x="12" y="12" width="796" height="24" fill="#161b22"/>
+  <rect x="12" y="36" width="796" height="2" fill="#30363d"/>
+  <rect x="24" y="19" width="10" height="10" fill="#39d353"/>
+  <text x="44" y="28" class="hdr" fill="#3fb950">CONTRIBUTION_MATRIX.DAT</text>
+  <text x="794" y="28" text-anchor="end" class="hdr" fill="#c9d1d9">{total} CONTRIBUTIONS (LAST 12M)</text>
+
+  <!-- Day Labels -->
+  <text x="18" y="81" class="lbl">MON</text>
+  <text x="18" y="109" class="lbl">WED</text>
+  <text x="18" y="137" class="lbl">FRI</text>
+
+  {"".join(month_labels)}
+  {"".join(cells_svg)}
+
+  <!-- Legend -->
+  <text x="652" y="172" class="lbl">LESS</text>
+  <rect x="684" y="163" width="10" height="10" fill="#161b22"/>
+  <rect x="698" y="163" width="10" height="10" fill="#0e4429"/>
+  <rect x="712" y="163" width="10" height="10" fill="#006d32"/>
+  <rect x="726" y="163" width="10" height="10" fill="#26a641"/>
+  <rect x="740" y="163" width="10" height="10" fill="#39d353"/>
+  <text x="756" y="172" class="lbl">MORE</text>
+</svg>
+'''
+
+
+def update_readme_pins(pins: list[dict]) -> None:
+    if not os.path.exists(README_PATH):
+        return
+    with open(README_PATH, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    rows = []
+    for i in range(0, len(pins), 2):
+        cells = []
+        for j in range(2):
+            idx = i + j
+            if idx < len(pins):
+                repo = pins[idx]
+                cells.append(
+                    f'    <td width="50%">\n'
+                    f'      <a href="{escape(repo["url"])}">\n'
+                    f'        <img src="./assets/pin-{idx + 1}.svg" alt="{escape(repo["name"])}" width="100%" />\n'
+                    f'      </a>\n'
+                    f'    </td>'
+                )
+            else:
+                cells.append('    <td width="50%"></td>')
+        rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
+
+    block = "<!-- PINNED_REPOS:START -->\n<table>\n" + "\n".join(rows) + "\n</table>\n<!-- PINNED_REPOS:END -->"
+    updated = re.sub(
+        r"<!-- PINNED_REPOS:START -->.*?<!-- PINNED_REPOS:END -->",
+        block,
+        content,
+        flags=re.DOTALL,
+    )
+    if updated != content:
+        with open(README_PATH, "w", encoding="utf-8") as f:
+            f.write(updated)
+
+
+def main() -> None:
+    os.makedirs(ASSETS_DIR, exist_ok=True)
+    pins, cal = fetch_github_data()
+
+    with open(os.path.join(ASSETS_DIR, "pixel-greeting.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_pixel_greeting())
+
+    for idx, repo in enumerate(pins[:6], start=1):
+        with open(os.path.join(ASSETS_DIR, f"pin-{idx}.svg"), "w", encoding="utf-8") as f:
+            f.write(generate_pin_svg(repo))
+
+    with open(os.path.join(ASSETS_DIR, "pixel-heatmap.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_heatmap_svg(cal))
+
+    update_readme_pins(pins[:6])
+    print(f"Generated pixel-greeting.svg, {len(pins[:6])} pin SVGs, and pixel-heatmap.svg ({cal.get('totalContributions', 0)} contributions)")
+
+
+if __name__ == "__main__":
+    main()

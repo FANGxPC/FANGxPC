@@ -1,4 +1,7 @@
-<h1 align="center">Hey <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="30px" width="30px"> I'm Md Sadique Imam</h1>
+<h1 align="center">
+  <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="36px" width="36px" alt="Dev" />
+  <img src="./assets/pixel-greeting.svg" height="40px" alt="Hey! I'm Md Sadique Imam" />
+</h1>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Silkscreen&size=16&duration=2800&pause=1000&color=58A6FF&center=true&vCenter=true&width=720&lines=Generative+AI+%26+Multi-Agent+Systems+Engineer;Google+ADK+%E2%80%A2+MCP+%E2%80%A2+RAG+%E2%80%A2+LLMs+%26+Vision;Int.+M.Tech+CSE+%40+VIT+Vellore+(9.09+CGPA)" alt="Typing Animation" />
@@ -36,7 +39,58 @@
   <img src="./assets/pixel-divider.svg" alt="divider" width="100%" />
 </p>
 
-## 🕹️ Pixel Telemetry & LeetCode
+## 📌 Pinned Repositories
+
+<!-- PINNED_REPOS:START -->
+<table>
+  <tr>
+    <td width="50%">
+      <a href="https://github.com/FANGxPC/autonomous-rnd-system">
+        <img src="./assets/pin-1.svg" alt="autonomous-rnd-system" width="100%" />
+      </a>
+    </td>
+    <td width="50%">
+      <a href="https://github.com/FANGxPC/RakshaOS">
+        <img src="./assets/pin-2.svg" alt="RakshaOS" width="100%" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="https://github.com/FANGxPC/BioLoop-AI_Vision_Waste_To_Energy_Decision_System">
+        <img src="./assets/pin-3.svg" alt="BioLoop-AI_Vision_Waste_To_Energy_Decision_System" width="100%" />
+      </a>
+    </td>
+    <td width="50%">
+      <a href="https://github.com/FANGxPC/paripari">
+        <img src="./assets/pin-4.svg" alt="paripari" width="100%" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="https://github.com/FANGxPC/edge-hand-sign">
+        <img src="./assets/pin-5.svg" alt="edge-hand-sign" width="100%" />
+      </a>
+    </td>
+    <td width="50%">
+      <a href="https://github.com/FANGxPC/munzir-early-warning-system">
+        <img src="./assets/pin-6.svg" alt="munzir-early-warning-system" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
+<!-- PINNED_REPOS:END -->
+
+<p align="center">
+  <img src="./assets/pixel-divider.svg" alt="divider" width="100%" />
+</p>
+
+## 🕹️ Pixel Telemetry, Heatmap & LeetCode
+
+<p align="center">
+  <img src="./assets/pixel-heatmap.svg" alt="FANGxPC Pixel Art Contribution Heatmap" width="100%" />
+</p>
 
 <p align="center">
   <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true" alt="FANGxPC Pixel Stats" width="49%" />
@@ -51,7 +105,7 @@
 </p>
 
 <details>
-  <summary>🏆 <b>Open Extended Telemetry: Activity Graph, Trophies &amp; Snake</b></summary>
+  <summary>🏆 <b>Open Extended Telemetry: Summary Graph, Trophies &amp; Snake</b></summary>
   <br/>
   <p align="center">
     <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=FANGxPC&theme=tokyonight" alt="FANGxPC Activity Summary" width="100%" />
@@ -69,6 +123,12 @@
   </p>
   -->
 </details>
+
+<p align="center">
+  <a href="https://github.com/piyushsuthar/github-readme-quotes">
+    <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dynamic Dev Quote" />
+  </a>
+</p>
 
 <p align="center">
   <img src="./assets/pixel-footer.svg" alt="Press Start Pixel Footer" width="100%" />
