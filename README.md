@@ -11,6 +11,7 @@
   <img src="https://komarev.com/ghpvc/?username=FANGxPC&label=VIEWS&color=7c3aed&style=for-the-badge" alt="Profile Views" />
   <a href="https://leetcode.com/u/FANGxPC/"><img src="./assets/btn-leetcode.svg" alt="LeetCode" /></a>
   <a href="https://fangxpc.github.io"><img src="./assets/btn-portfolio.svg" alt="Portfolio" /></a>
+  <a href="https://fangxpc.github.io/Md_Sadique_Imam_CV.pdf"><img src="./assets/btn-resume.svg" alt="Resume" /></a>
   <a href="https://www.linkedin.com/in/md-sadique-imam"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" /></a>
   <a href="mailto:mdsadiqueimam006@gmail.com"><img src="./assets/btn-email.svg" alt="Email" /></a>
 </p>
@@ -40,6 +41,14 @@
 </p>
 
 ## 📌 Pinned Repositories
+
+<!-- PULSE:START -->
+<p align="center">
+  <a href="https://github.com/FANGxPC/lecture-summarizer">
+    <img src="./assets/pixel-pulse.svg" alt="Latest Push Pulse" width="100%" />
+  </a>
+</p>
+<!-- PULSE:END -->
 
 <!-- PINNED_REPOS:START -->
 <p align="center">
@@ -82,6 +91,10 @@
 
 <p align="center">
   <img src="./assets/pixel-heatmap.svg" alt="FANGxPC Pixel Art Contribution Heatmap" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/pixel-langs.svg" alt="FANGxPC Pixel Language Composition" width="100%" />
 </p>
 
 <table>

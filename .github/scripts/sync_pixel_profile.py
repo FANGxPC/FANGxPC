@@ -82,12 +82,30 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
           user(login: $login) {
             followers { totalCount }
             following { totalCount }
-            repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+            repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
               totalCount
               nodes {
+                name
+                url
+                pushedAt
                 stargazerCount
                 forkCount
                 primaryLanguage { name }
+                languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
+                  edges {
+                    size
+                    node { name color }
+                  }
+                }
+                defaultBranchRef {
+                  target {
+                    ... on Commit {
+                      history(first: 1) {
+                        nodes { messageHeadline committedDate }
+                      }
+                    }
+                  }
+                }
               }
             }
             pinnedItems(first: 6, types: REPOSITORY) {
@@ -145,21 +163,34 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
         cal = user["contributionsCollection"]["contributionCalendar"]
         repo_nodes = user["repositories"]["nodes"]
         lang_counts = {}
+        lang_bytes = {}
+        latest_push = None
         for r in repo_nodes:
             l = (r.get("primaryLanguage") or {}).get("name")
             if l:
                 lang_counts[l] = lang_counts.get(l, 0) + 1
+            for edge in (r.get("languages") or {}).get("edges", []):
+                lname = edge["node"]["name"]
+                lang_bytes[lname] = lang_bytes.get(lname, 0) + edge["size"]
+            if latest_push is None and r["name"] != USERNAME:
+                hist = (((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}).get("nodes", [])
+                msg = hist[0]["messageHeadline"] if hist else "Updated repository"
+                dt = (hist[0]["committedDate"] if hist else r.get("pushedAt", ""))[:10]
+                latest_push = {"repo": r["name"], "url": r["url"], "message": msg, "date": dt}
         extra = {
             "repos": user["repositories"]["totalCount"],
             "followers": user["followers"]["totalCount"],
             "forks": sum(r.get("forkCount", 0) for r in repo_nodes),
             "reviews": user["contributionsCollection"].get("totalPullRequestReviewContributions", 0),
             "top_langs": sorted(lang_counts.items(), key=lambda x: -x[1])[:4],
+            "lang_bytes": sorted(lang_bytes.items(), key=lambda x: -x[1]),
+            "latest_push": latest_push or {"repo": USERNAME, "url": f"https://github.com/{USERNAME}", "message": "Active", "date": ""},
         }
         return pins, cal, extra
 
     # Public REST fallback (for local runs without GITHUB_TOKEN)
     pins = []
+    pins_ok = True
     for repo_name in DEFAULT_PINS:
         try:
             d = http_json(f"https://api.github.com/repos/{USERNAME}/{repo_name}")
@@ -174,33 +205,80 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
                 }
             )
         except Exception:
-            pins.append(
-                {
-                    "name": repo_name,
-                    "description": "Pinned repository on GitHub.",
-                    "url": f"https://github.com/{USERNAME}/{repo_name}",
-                    "stars": 0,
-                    "forks": 0,
-                    "language": "Python",
-                }
-            )
+            pins_ok = False
+            break
+    if not pins_ok:
+        pins = []
 
-    u_info = http_json(f"https://api.github.com/users/{USERNAME}")
-    all_repos = http_json(f"https://api.github.com/users/{USERNAME}/repos?per_page=100")
     lang_counts = {}
-    forks_sum = 0
-    for r in all_repos:
-        if not r.get("fork"):
-            forks_sum += r.get("forks_count", 0)
-            l = r.get("language")
-            if l:
-                lang_counts[l] = lang_counts.get(l, 0) + 1
+    lang_bytes = []
+    repos_cnt, followers_cnt, forks_sum = 23, 3, 5
+    latest_push = {
+        "repo": "lecture-summarizer",
+        "url": f"https://github.com/{USERNAME}/lecture-summarizer",
+        "message": "Update ai_pipeline.py",
+        "date": "2026-12-04",
+    }
+    try:
+        u_info = http_json(f"https://api.github.com/users/{USERNAME}")
+        repos_cnt = u_info.get("public_repos", 23)
+        followers_cnt = u_info.get("followers", 3)
+        all_repos = http_json(f"https://api.github.com/users/{USERNAME}/repos?sort=pushed&per_page=100")
+        forks_sum = 0
+        found_push = False
+        for r in all_repos:
+            if not r.get("fork"):
+                forks_sum += r.get("forks_count", 0)
+                l = r.get("language")
+                if l:
+                    lang_counts[l] = lang_counts.get(l, 0) + 1
+                if not found_push and r["name"] != USERNAME:
+                    found_push = True
+                    try:
+                        commits = http_json(f"https://api.github.com/repos/{USERNAME}/{r['name']}/commits?per_page=1")
+                        msg = commits[0]["commit"]["message"].splitlines()[0] if commits else "Updated repository"
+                    except Exception:
+                        msg = "Updated repository"
+                    latest_push = {
+                        "repo": r["name"],
+                        "url": r["html_url"],
+                        "message": msg,
+                        "date": (r.get("pushed_at") or "")[:10],
+                    }
+    except Exception:
+        lang_counts = {"Python": 11, "TypeScript": 3, "C": 2, "Jupyter Notebook": 2}
+
+    try:
+        req = urllib.request.Request(
+            f"https://github-stats-extended.vercel.app/api/top-langs/?username={USERNAME}&layout=compact&langs_count=8",
+            headers={"User-Agent": "FANGxPC-PixelSync"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            lsvg = resp.read().decode("utf-8", "ignore")
+        for m in re.finditer(r"([A-Za-z+# ]+)\s+([0-9.]+)%", lsvg):
+            lang_bytes.append((m.group(1).strip(), int(float(m.group(2)) * 100)))
+    except Exception:
+        pass
+    if not lang_bytes:
+        lang_bytes = [
+            ("Python", 7854),
+            ("HTML", 984),
+            ("JavaScript", 436),
+            ("TypeScript", 370),
+            ("CSS", 232),
+            ("Jupyter Notebook", 58),
+            ("C", 40),
+            ("C++", 26),
+        ]
+
     extra = {
-        "repos": u_info.get("public_repos", len(all_repos)),
-        "followers": u_info.get("followers", 0),
+        "repos": repos_cnt,
+        "followers": followers_cnt,
         "forks": forks_sum,
         "reviews": 0,
         "top_langs": sorted(lang_counts.items(), key=lambda x: -x[1])[:4],
+        "lang_bytes": sorted(lang_bytes, key=lambda x: -x[1]),
+        "latest_push": latest_push,
     }
 
     raw_cal = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}?y=last")
@@ -671,6 +749,16 @@ BUTTON_ICONS = {
         "1000000001",
         "1111111111",
     ],
+    "resume": [
+        "11111100",
+        "10000110",
+        "10110010",
+        "10000010",
+        "10111010",
+        "10000010",
+        "10111010",
+        "11111110",
+    ],
 }
 
 
@@ -721,6 +809,106 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str) -> str:
 '''
 
 
+def generate_pixel_pulse_svg(latest_push: dict) -> str:
+    repo = latest_push.get("repo", USERNAME)
+    msg = " ".join((latest_push.get("message") or "Updated repository").split())
+    dt = latest_push.get("date", "")
+    summary = f"{USERNAME}/{repo}  •  {msg}"
+    if len(summary) > 68:
+        summary = summary[:65].rstrip() + "..."
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 44" width="100%" shape-rendering="crispEdges">
+  <style>
+    .tag {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #3fb950; letter-spacing: 0.5px; }}
+    .txt {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #e6edf3; }}
+    .dt {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
+    .led {{ animation: pulse 1.4s steps(2, end) infinite; }}
+    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
+  </style>
+  <rect x="6" y="0" width="808" height="44" fill="#30363d"/>
+  <rect x="0" y="6" width="820" height="32" fill="#30363d"/>
+  <rect x="4" y="4" width="812" height="36" fill="#0d1117"/>
+  <rect x="4" y="4" width="6" height="36" fill="#3fb950"/>
+
+  <rect x="20" y="17" width="10" height="10" fill="#3fb950" class="led"/>
+  <text x="38" y="26" class="tag">LATEST PUSH:</text>
+  <text x="136" y="26" class="txt">{escape(summary)}</text>
+  <text x="802" y="26" text-anchor="end" class="dt">{escape(dt)}</text>
+</svg>
+'''
+
+
+def generate_pixel_langs_svg(lang_bytes: list[tuple[str, int]]) -> str:
+    total_bytes = sum(sz for _, sz in lang_bytes) or 1
+    top = lang_bytes[:5]
+    other_bytes = sum(sz for _, sz in lang_bytes[5:])
+    items = list(top)
+    if other_bytes > 0:
+        items.append(("Other", other_bytes))
+
+    palette = {
+        "Python": "#58a6ff",
+        "HTML": "#f778ba",
+        "JavaScript": "#f2cc60",
+        "TypeScript": "#a371f7",
+        "CSS": "#d2a8ff",
+        "Jupyter Notebook": "#ff7b72",
+        "C": "#3fb950",
+        "C++": "#f34b7d",
+        "Other": "#8b949e",
+    }
+    short = {"Jupyter Notebook": "Jupyter"}
+
+    total_blocks = 97
+    block_langs = []
+    for idx, (lname, sz) in enumerate(items):
+        cnt = max(1, round((sz / total_bytes) * total_blocks))
+        block_langs.extend([lname] * cnt)
+    while len(block_langs) < total_blocks and items:
+        block_langs.append(items[0][0])
+    block_langs = block_langs[:total_blocks]
+
+    bar_rects = []
+    for bi, lname in enumerate(block_langs):
+        bx = 20 + bi * 8
+        clr = palette.get(lname, "#58a6ff")
+        bar_rects.append(f'<rect x="{bx}" y="44" width="6" height="14" fill="{clr}"/>')
+
+    legend_svg = []
+    lx = 20
+    for lname, sz in items:
+        pct = (sz / total_bytes) * 100
+        disp = short.get(lname, lname)
+        clr = palette.get(lname, "#58a6ff")
+        label = f"{disp} {pct:.1f}%"
+        legend_svg.append(f'<rect x="{lx}" y="70" width="8" height="8" fill="{clr}"/>')
+        legend_svg.append(f'<text x="{lx + 12}" y="78" class="lgd">{escape(label)}</text>')
+        lx += 18 + len(label) * 6.8 + 10
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 96" width="100%" shape-rendering="crispEdges">
+  <style>
+    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #58a6ff; }}
+    .sub {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
+    .lgd {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #c9d1d9; }}
+  </style>
+  <rect x="8" y="0" width="804" height="96" fill="#30363d"/>
+  <rect x="0" y="8" width="820" height="80" fill="#30363d"/>
+  <rect x="8" y="4" width="804" height="88" fill="#161b22"/>
+  <rect x="4" y="8" width="812" height="80" fill="#161b22"/>
+  <rect x="12" y="12" width="796" height="72" fill="#0d1117"/>
+
+  <rect x="12" y="12" width="796" height="24" fill="#161b22"/>
+  <rect x="12" y="36" width="796" height="2" fill="#30363d"/>
+  <rect x="20" y="19" width="10" height="10" fill="#58a6ff"/>
+  <text x="38" y="28" class="hdr">LANGUAGE_MATRIX.BIN</text>
+  <text x="798" y="28" text-anchor="end" class="sub">CODEBASE COMPOSITION</text>
+
+  {"".join(bar_rects)}
+  {"".join(legend_svg)}
+</svg>
+'''
+
+
 def update_readme_pins(pins: list[dict]) -> None:
     if not os.path.exists(README_PATH):
         return
@@ -749,6 +937,32 @@ def update_readme_pins(pins: list[dict]) -> None:
             f.write(updated)
 
 
+def update_readme_pulse(latest_push: dict) -> None:
+    if not os.path.exists(README_PATH):
+        return
+    with open(README_PATH, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    block = (
+        f'<!-- PULSE:START -->\n'
+        f'<p align="center">\n'
+        f'  <a href="{escape(latest_push["url"])}">\n'
+        f'    <img src="./assets/pixel-pulse.svg" alt="Latest Push Pulse" width="100%" />\n'
+        f'  </a>\n'
+        f'</p>\n'
+        f'<!-- PULSE:END -->'
+    )
+    updated = re.sub(
+        r"<!-- PULSE:START -->.*?<!-- PULSE:END -->",
+        block,
+        content,
+        flags=re.DOTALL,
+    )
+    if updated != content:
+        with open(README_PATH, "w", encoding="utf-8") as f:
+            f.write(updated)
+
+
 def main() -> None:
     os.makedirs(ASSETS_DIR, exist_ok=True)
     pins, cal, extra = fetch_github_data()
@@ -756,9 +970,11 @@ def main() -> None:
     with open(os.path.join(ASSETS_DIR, "pixel-greeting.svg"), "w", encoding="utf-8") as f:
         f.write(generate_pixel_greeting())
 
-    for idx, repo in enumerate(pins[:6], start=1):
-        with open(os.path.join(ASSETS_DIR, f"pin-{idx}.svg"), "w", encoding="utf-8") as f:
-            f.write(generate_pin_svg(repo))
+    if pins:
+        for idx, repo in enumerate(pins[:6], start=1):
+            with open(os.path.join(ASSETS_DIR, f"pin-{idx}.svg"), "w", encoding="utf-8") as f:
+                f.write(generate_pin_svg(repo))
+        update_readme_pins(pins[:6])
 
     with open(os.path.join(ASSETS_DIR, "pixel-heatmap.svg"), "w", encoding="utf-8") as f:
         f.write(generate_heatmap_svg(cal))
@@ -770,9 +986,16 @@ def main() -> None:
     with open(os.path.join(ASSETS_DIR, "pixel-quote.svg"), "w", encoding="utf-8") as f:
         f.write(generate_pixel_quote_svg(quote, author))
 
+    with open(os.path.join(ASSETS_DIR, "pixel-pulse.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_pixel_pulse_svg(extra["latest_push"]))
+
+    with open(os.path.join(ASSETS_DIR, "pixel-langs.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_pixel_langs_svg(extra["lang_bytes"]))
+
     buttons = [
         ("btn-leetcode.svg", "LEETCODE", "#FFA116", "leetcode"),
         ("btn-portfolio.svg", "PORTFOLIO", "#58a6ff", "portfolio"),
+        ("btn-resume.svg", "RESUME", "#3fb950", "resume"),
         ("btn-linkedin.svg", "LINKEDIN", "#a371f7", "linkedin"),
         ("btn-email.svg", "EMAIL", "#f778ba", "email"),
     ]
@@ -780,8 +1003,8 @@ def main() -> None:
         with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:
             f.write(generate_pixel_button_svg(lbl, clr, ikey))
 
-    update_readme_pins(pins[:6])
-    print(f"Generated pixel-greeting.svg, {len(pins[:6])} pin SVGs, pixel-heatmap.svg, pixel-stats-extra.svg, pixel-quote.svg, and 4 pixel buttons ({cal.get('totalContributions', 0)} contributions)")
+    update_readme_pulse(extra["latest_push"])
+    print(f"Generated all pixel SVGs including pixel-pulse.svg, pixel-langs.svg, and btn-resume.svg ({cal.get('totalContributions', 0)} contributions)")
 
 
 if __name__ == "__main__":
