@@ -4,7 +4,7 @@
 </h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Silkscreen&size=16&duration=2800&pause=1000&color=58A6FF&center=true&vCenter=true&width=720&lines=Generative+AI+%26+Multi-Agent+Systems+Engineer;Google+ADK+%E2%80%A2+MCP+%E2%80%A2+RAG+%E2%80%A2+LLMs+%26+Vision;Int.+M.Tech+CSE+%40+VIT+Vellore+(9.09+CGPA)" alt="Typing Animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Silkscreen&size=16&duration=2800&pause=1000&color=58A6FF&center=true&vCenter=true&width=720&lines=Generative+AI+%26+Multi-Agent+Systems+Engineer;Google+ADK+%E2%80%A2+MCP+%E2%80%A2+RAG+%E2%80%A2+LLMs+%26+Vision;Int.+M.Tech+CSE+%40+VIT+Vellore" alt="Typing Animation" />
 </p>
 
 <p align="center">
