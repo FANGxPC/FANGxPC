@@ -1,70 +1,57 @@
+<h1 align="center">Hey <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="30px" width="30px"> I'm Md Sadique Imam</h1>
+
+<img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
+
+## 📌 About Me
+- 💡 <em>✏️ A sentence about you and what you do.</em>
+
+## 📊 GitHub Stats & Trophies
+<p align="center">
+  <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=fangxpc"><img src="https://www.gitskins.com/api/section/stats?username=fangxpc&theme=github-dark&mode=dark" alt="fangxpc's GitHub Stats" width="49%" /></a>
+  <img src="https://streak-stats.demolab.com/?user=fangxpc&theme=nightowl&hide_border=true&cache_seconds=86400" alt="fangxpc's GitHub Streak" width="49%" />
+</p>
+
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/stack?username=fangxpc&theme=github-dark&mode=dark" alt="Top Languages" />
+</p>
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/stats?username=fangxpc&theme=github-dark&mode=dark" alt="Md Sadique Imam's GitHub Trophies" />
+</p>
+<p align="center">
+  <img height="280em" src="https://www.gitskins.com/api/section/heatmap?username=fangxpc&theme=github-dark&mode=dark" alt="fangxpc's Activity Graph" />
+</p>
+
+## 🛠️ Languages & Tools
+
+> ## Programming Languages
+<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" alt="PHP" width="48" height="48" style="margin: 4px;" /></p>
+
+> ## Frontend
+<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="48" height="48" style="margin: 4px;" /> <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="Next.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="Tailwind CSS" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain.svg" alt="Bootstrap" width="48" height="48" style="margin: 4px;" /></p>
+
+> ## Backend
+<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg" alt="Express.js" width="48" height="48" style="margin: 4px;" /></p>
+
+> ## Database
+<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" alt="Redis" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/sqlite/sqlite-icon.svg" alt="SQLite" width="48" height="48" style="margin: 4px;" /></p>
+
+> ## DevOps & Cloud
+<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="Kubernetes" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="AWS" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="Google Cloud" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="Azure" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/jenkins/jenkins-icon.svg" alt="Jenkins" width="48" height="48" style="margin: 4px;" /></p>
+
+> ## Tools
+<p align="center"><img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" alt="VS Code" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="Figma" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="Postman" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/webpack/webpack-original.svg" alt="Webpack" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/vitejsdev/vitejsdev-icon.svg" alt="Vite" width="48" height="48" style="margin: 4px;" /></p>
+
+## 🔗 Connect with Me
+<p align="center"><a href="https://www.linkedin.com/in/your-handle" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" alt="LinkedIN" width="40" height="40" style="margin: 0 8px;"/></a> <a href="mailto:you@example.com" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/Gmail.svg" alt="Gmail" width="40" height="40" style="margin: 0 8px;"/></a></p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/heatmap?username=fangxpc&theme=github-dark&mode=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=fangxpc&theme=github-dark&mode=dark" />
+  <img alt="github-snake" src="https://www.gitskins.com/api/section/heatmap?username=fangxpc&theme=github-dark&mode=dark" />
+</picture>
+
 <div align="center">
-
-<h1>Hey , I'm Sadique FANGxPC</h1>
-
-<h4>GenAI Engineer</h4>
+  <!---->
 </div>
 
-> Just a Dev...
-
-<img src="https://icons-samuel.netlify.app/work.png" width="20" style="vertical-align: middle; image-rendering: pixelated;"> Currently working at **Currently 3rd Year Student**
-
-<img src="https://icons-samuel.netlify.app/learning.png" width="20" style="vertical-align: middle; image-rendering: pixelated;"> Learning **GenAI | LeetCode/DSA | Linux | Comuunication**
-
-<img src="https://icons-samuel.netlify.app/collab.png" width="20" style="vertical-align: middle; image-rendering: pixelated;"> Looking to collaborate on **Hackathon | Something Cool**
-
-<img src="undefined" width="20" style="vertical-align: middle; image-rendering: pixelated;"> Featured project: **Munzir | R&D AI Agentic System**
-
-<img src="undefined" width="20" style="vertical-align: middle; image-rendering: pixelated;"> In my free time **Movies | Touch Grass | Hang Out W Friends**
-
-<p align="center">
-  <br />
-  <strong>My Stack & Tools</strong>
-  <br /><br />
-  <img src="https://icons-samuel.netlify.app/linux.png" alt="Linux" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/python.png" alt="Python" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/cplusplus.png" alt="C++" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/c.png" alt="C" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/sql.png" alt="SQL" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/bashscript.png" alt="Bash Script" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/html5.png" alt="HTML5" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/nodejs.png" alt="Node.js" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/react.png" alt="React" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/angular.png" alt="Angular" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/fastapi.png" alt="FastAPI" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/postgresql.png" alt="PostgreSQL" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/mysql.png" alt="MySQL" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/mongodb.png" alt="MongoDB" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/supabase.webp" alt="Supabase" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/googlecloud.png" alt="Google Cloud" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/aws.png" alt="AWS" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/docker.png" alt="Docker" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/nginx.png" alt="Nginx" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/visualstudiocode.png" alt="VS Code" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/git.png" alt="Git" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/github.png" alt="GitHub" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/openia.png" alt="OpenAI" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/anthropic.png" alt="Anthropic" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/gemini.png" alt="Gemini" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/deepseek.png" alt="DeepSeek" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/cursorai.png" alt="Cursor AI" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/huggingface.png" alt="Hugging Face" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/ollama.png" alt="Ollama" width="50" style="image-rendering: pixelated; margin: 5px;" />
-  <img src="https://icons-samuel.netlify.app/claudecode.png" alt="Claude Code" width="50" style="image-rendering: pixelated; margin: 5px;" />
-</p>
-
-<p align="center">
-  <br />
-  <strong>Contact me</strong>
-  <br /><br />
-  <a href="https://fangxpc.github.io/"><img src="https://icons-samuel.netlify.app/web.png" width="35" style="image-rendering: pixelated; margin: 5px;"></a>
-  <a href="https://www.linkedin.com/in/md-sadique-imam/"><img src="https://icons-samuel.netlify.app/linkedin.png" width="35" style="image-rendering: pixelated; margin: 5px;"></a>
-</p>
-
-<p align="center">
-  <br />
-  <strong>My Statistics</strong>
-  <br /><br />
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=FANGxPC&theme=tokyonight&hide_border=true&title_color=2f81f7&icon_color=2f81f7&bg_color=0d1117" alt="Streak" height="170" />
-</p>
-
+<p align="center"><sub>Md Sadique Imam · <a href="https://www.gitskins.com/readme-generator?template=community-creative-dev-rt3x">creative dev</a> template by <a href="https://www.gitskins.com/creators/himanshu201031">@himanshu201031</a> · generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=fangxpc">GitSkins</a></sub></p>
