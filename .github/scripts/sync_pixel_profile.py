@@ -860,7 +860,7 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
     px = 2
     icon_rows = BUTTON_ICONS[icon_key]
     icon_w = len(icon_rows[0]) * px
-    icon_pad_x = 9
+    icon_pad_x = 7
     icon_box_w = icon_pad_x * 2 + icon_w
 
     icon_rects = []
@@ -872,7 +872,7 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
                     f'<rect x="{icon_pad_x + c * px}" y="{iy + r * px}" width="{px}" height="{px}" fill="{icon_fg}"/>'
                 )
 
-    text_x = icon_box_w + 9
+    text_x = icon_box_w + 7
     text_y = (28 - 7 * px) // 2
     text_rects = []
     cx = text_x
@@ -887,13 +887,14 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
                     text_rects.append(
                         f'<rect x="{cx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#e6edf3"/>'
                     )
-        cx += 6 * px
+        cx += 5 * px + 1
 
     extra_bg = ""
+    shadow_w = 0
     if right_text:
         cx += 4
         rbox_x = cx
-        rx = cx + 8
+        rx = cx + 6
         for ch in right_text.upper():
             glyph = FONT_5X7.get(ch)
             if not glyph:
@@ -905,11 +906,13 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
                         text_rects.append(
                             f'<rect x="{rx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#ffffff"/>'
                         )
-            rx += 6 * px
-        total_w = rx + 8
+            rx += 5 * px + 1
+        total_w = rx + 6
+        shadow_w = rbox_x - icon_box_w
         extra_bg = f'<rect x="{rbox_x}" y="2" width="{total_w - rbox_x - 2}" height="24" fill="{accent}"/>'
     else:
-        total_w = cx + 9
+        total_w = cx + 6
+        shadow_w = total_w - icon_box_w - 2
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} 28" width="{total_w}" height="28" shape-rendering="crispEdges">
   <!-- Stepped 8-bit Pixel Button Frame -->
@@ -917,8 +920,8 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
   <rect x="0" y="2" width="{total_w}" height="24" fill="{accent}"/>
   <rect x="2" y="2" width="{icon_box_w - 2}" height="24" fill="{accent}"/>
   <rect x="{icon_box_w}" y="2" width="{total_w - icon_box_w - 2}" height="24" fill="#161b22"/>
+  <rect x="{icon_box_w}" y="24" width="{shadow_w}" height="2" fill="#0d1117"/>
   {extra_bg}
-  <rect x="{icon_box_w}" y="24" width="{total_w - icon_box_w - 2}" height="2" fill="#0d1117"/>
   {"".join(icon_rects)}
   {"".join(text_rects)}
 </svg>

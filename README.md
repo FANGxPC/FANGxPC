@@ -4,12 +4,12 @@
 </h1>
 
 <p align="center">
-  <img src="./assets/btn-views.svg" alt="Profile Views" /><img src="https://komarev.com/ghpvc/?username=FANGxPC&style=pixel" alt="" />
-  <a href="https://leetcode.com/u/FANGxPC/"><img src="./assets/btn-leetcode.svg" alt="LeetCode" /></a>
-  <a href="https://fangxpc.github.io"><img src="./assets/btn-portfolio.svg" alt="Portfolio" /></a>
-  <a href="https://fangxpc.github.io/Md_Sadique_Imam_CV.pdf"><img src="./assets/btn-resume.svg" alt="Resume" /></a>
-  <a href="https://www.linkedin.com/in/md-sadique-imam"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" /></a>
-  <a href="mailto:mdsadiqueimam006@gmail.com"><img src="./assets/btn-email.svg" alt="Email" /></a>
+  <img src="./assets/btn-views.svg" height="24" alt="Profile Views" /><img src="https://komarev.com/ghpvc/?username=FANGxPC&style=pixel" alt="" />
+  <a href="https://leetcode.com/u/FANGxPC/"><img src="./assets/btn-leetcode.svg" height="24" alt="LeetCode" /></a>
+  <a href="https://fangxpc.github.io"><img src="./assets/btn-portfolio.svg" height="24" alt="Portfolio" /></a>
+  <a href="https://fangxpc.github.io/Md_Sadique_Imam_CV.pdf"><img src="./assets/btn-resume.svg" height="24" alt="Resume" /></a>
+  <a href="https://www.linkedin.com/in/md-sadique-imam"><img src="./assets/btn-linkedin.svg" height="24" alt="LinkedIn" /></a>
+  <a href="mailto:mdsadiqueimam006@gmail.com"><img src="./assets/btn-email.svg" height="24" alt="Email" /></a>
 </p>
 
 <p align="center">
