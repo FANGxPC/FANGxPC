@@ -1,44 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 78" width="100%" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 96" width="100%" shape-rendering="crispEdges">
   <style>
-    .repo-name { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; }
-    .desc { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 600; fill: #c9d1d9; }
-    .meta { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }
+    .repo-name { font-family: 'Courier New', Courier, monospace; font-size: 16px; font-weight: 700; }
+    .desc { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 600; fill: #d0d7de; }
+    .meta { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #8b949e; }
     .arrow { animation: nudge 1.4s steps(2, end) infinite; }
     @keyframes nudge { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(2px); } }
   </style>
 
   <!-- Stepped Pixel Horizontal Tile -->
-  <rect x="6" y="0" width="808" height="78" fill="#30363d"/>
-  <rect x="0" y="6" width="820" height="66" fill="#30363d"/>
-  <rect x="4" y="4" width="812" height="70" fill="#0d1117"/>
-  <rect x="4" y="4" width="6" height="70" fill="#a371f7"/>
+  <rect x="6" y="0" width="808" height="96" fill="#30363d"/>
+  <rect x="0" y="6" width="820" height="84" fill="#30363d"/>
+  <rect x="4" y="4" width="812" height="88" fill="#0d1117"/>
+  <rect x="4" y="4" width="6" height="88" fill="#a371f7"/>
 
   <!-- Pixel Cartridge / Repo Icon -->
-  <g transform="translate(18, 16)">
-    <rect x="0" y="0" width="16" height="16" fill="#161b22"/>
-    <rect x="2" y="2" width="12" height="9" fill="#a371f7"/>
-    <rect x="5" y="4" width="6" height="5" fill="#0d1117"/>
-    <rect x="3" y="13" width="10" height="2" fill="#8b949e"/>
+  <g transform="translate(18, 17)">
+    <rect x="0" y="0" width="18" height="18" fill="#161b22"/>
+    <rect x="2" y="2" width="14" height="10" fill="#a371f7"/>
+    <rect x="6" y="5" width="6" height="5" fill="#0d1117"/>
+    <rect x="3" y="14" width="12" height="2" fill="#8b949e"/>
   </g>
 
   <!-- Repo Title -->
-  <text x="44" y="28" class="repo-name" fill="#a371f7">paripari</text>
+  <text x="48" y="31" class="repo-name" fill="#a371f7">paripari</text>
 
   <!-- Right-Aligned Pixel Telemetry -->
-  <rect x="580" y="19" width="8" height="8" fill="#a371f7"/>
-  <text x="594" y="27" class="meta" style="fill: #e6edf3;">TypeScript</text>
+  <rect x="574" y="21" width="9" height="9" fill="#a371f7"/>
+  <text x="590" y="30" class="meta" style="fill: #e6edf3;">TypeScript</text>
 
-  <rect x="692" y="19" width="8" height="8" fill="#f2cc60"/>
-  <rect x="694" y="21" width="4" height="4" fill="#fff8c5"/>
-  <text x="706" y="27" class="meta">0</text>
+  <rect x="692" y="21" width="9" height="9" fill="#f2cc60"/>
+  <rect x="694" y="23" width="5" height="5" fill="#fff8c5"/>
+  <text x="708" y="30" class="meta">0</text>
 
-  <rect x="740" y="19" width="3" height="8" fill="#a371f7"/>
-  <rect x="746" y="19" width="3" height="5" fill="#a371f7"/>
-  <rect x="743" y="22" width="3" height="2" fill="#a371f7"/>
-  <text x="754" y="27" class="meta">0</text>
+  <rect x="742" y="21" width="3" height="9" fill="#a371f7"/>
+  <rect x="748" y="21" width="3" height="6" fill="#a371f7"/>
+  <rect x="745" y="24" width="3" height="2" fill="#a371f7"/>
+  <text x="756" y="30" class="meta">0</text>
 
   <!-- Pixel Open Arrow (outer translate, inner CSS animation) -->
-  <g transform="translate(792, 18)">
+  <g transform="translate(792, 20)">
     <g class="arrow">
       <rect x="0" y="0" width="3" height="10" fill="#58a6ff"/>
       <rect x="3" y="2" width="3" height="6" fill="#58a6ff"/>
@@ -47,6 +47,6 @@
   </g>
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
-  <rect x="44" y="34" width="760" height="1" fill="#161b22"/>
-  <text x="44" y="48" class="desc">An AI-powered, repository-aware coding copilot that leverages Paritok Compression to understand entire</text><text x="44" y="64" class="desc">codebases, navigate large repositories intelligently, and generate precise bug fixes at a fraction of the...</text>
+  <rect x="48" y="39" width="756" height="1" fill="#161b22"/>
+  <text x="48" y="58" class="desc">An AI-powered, repository-aware coding copilot that leverages Paritok Compression to</text><text x="48" y="77" class="desc">understand entire codebases, navigate large repositories intelligently, and generate prec...</text>
 </svg>

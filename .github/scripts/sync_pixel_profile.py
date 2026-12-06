@@ -15,13 +15,55 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ASSETS_DIR = os.path.join(REPO_ROOT, "assets")
 README_PATH = os.path.join(REPO_ROOT, "README.md")
 
-DEFAULT_PINS = [
-    "autonomous-rnd-system",
-    "RakshaOS",
-    "BioLoop-AI_Vision_Waste_To_Energy_Decision_System",
-    "paripari",
-    "edge-hand-sign",
-    "munzir-early-warning-system",
+DEFAULT_PIN_FALLBACK = [
+    {
+        "name": "autonomous-rnd-system",
+        "description": "An autonomous multi-agent system that transforms a single high-level idea into a fully structured R&D workflow—handling research, planning, scheduling, and workspace setup.",
+        "url": f"https://github.com/{USERNAME}/autonomous-rnd-system",
+        "stars": 0,
+        "forks": 1,
+        "language": "Python",
+    },
+    {
+        "name": "RakshaOS",
+        "description": "RakshaOS intercepts suspicious digital inputs (messages, screenshots, QR codes) and passes them through an AI reasoning pipeline to determine risk.",
+        "url": f"https://github.com/{USERNAME}/RakshaOS",
+        "stars": 0,
+        "forks": 0,
+        "language": "HTML",
+    },
+    {
+        "name": "BioLoop-AI_Vision_Waste_To_Energy_Decision_System",
+        "description": "Yantra hackathon Project",
+        "url": f"https://github.com/{USERNAME}/BioLoop-AI_Vision_Waste_To_Energy_Decision_System",
+        "stars": 0,
+        "forks": 0,
+        "language": "Python",
+    },
+    {
+        "name": "paripari",
+        "description": "An AI-powered, repository-aware coding copilot that leverages Paritok Compression to understand entire codebases, navigate large repositories intelligently, and generate precise bug fixes at a fraction of the cost.",
+        "url": f"https://github.com/{USERNAME}/paripari",
+        "stars": 0,
+        "forks": 0,
+        "language": "TypeScript",
+    },
+    {
+        "name": "edge-hand-sign",
+        "description": "Real-time conversational sign language translation pipeline running fully on-device for absolute privacy.",
+        "url": f"https://github.com/{USERNAME}/edge-hand-sign",
+        "stars": 0,
+        "forks": 0,
+        "language": "Python",
+    },
+    {
+        "name": "munzir-early-warning-system",
+        "description": "An exposure-aware, privacy-preserving early warning system fusing environmental telemetry and syndromic data for automated public health and workforce safety decisions.",
+        "url": f"https://github.com/{USERNAME}/munzir-early-warning-system",
+        "stars": 0,
+        "forks": 0,
+        "language": "Python",
+    },
 ]
 
 LANG_COLORS = {
@@ -208,9 +250,9 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
     # Public REST fallback (for local runs without GITHUB_TOKEN)
     pins = []
     pins_ok = True
-    for repo_name in DEFAULT_PINS:
+    for item in DEFAULT_PIN_FALLBACK:
         try:
-            d = http_json(f"https://api.github.com/repos/{USERNAME}/{repo_name}")
+            d = http_json(f"https://api.github.com/repos/{USERNAME}/{item['name']}")
             pins.append(
                 {
                     "name": d["name"],
@@ -225,7 +267,7 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
             pins_ok = False
             break
     if not pins_ok:
-        pins = []
+        pins = list(DEFAULT_PIN_FALLBACK)
 
     lang_counts = {}
     lang_bytes = []
@@ -386,24 +428,24 @@ def generate_pin_svg(repo: dict) -> str:
     accent = LANG_COLORS.get(lang, "#3fb950")
     desc = " ".join((repo.get("description") or "").split())
 
-    disp_name = name if len(name) <= 52 else name[:49] + "..."
-    desc_lines = textwrap.wrap(desc, width=108)
+    disp_name = name if len(name) <= 50 else name[:47] + "..."
+    desc_lines = textwrap.wrap(desc, width=92)
     if len(desc_lines) > 2:
         desc_lines = desc_lines[:2]
-        desc_lines[-1] = desc_lines[-1][:105].rstrip() + "..."
+        desc_lines[-1] = desc_lines[-1][:89].rstrip() + "..."
 
-    dy = 48 if len(desc_lines) == 2 else 55
+    dy = 58 if len(desc_lines) == 2 else 66
     desc_svg = []
     for dl in desc_lines:
-        desc_svg.append(f'<text x="44" y="{dy}" class="desc">{escape(dl)}</text>')
-        dy += 16
+        desc_svg.append(f'<text x="48" y="{dy}" class="desc">{escape(dl)}</text>')
+        dy += 19
 
-    h = 78
+    h = 96
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {h}" width="100%" shape-rendering="crispEdges">
   <style>
-    .repo-name {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; }}
-    .desc {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 600; fill: #c9d1d9; }}
-    .meta {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
+    .repo-name {{ font-family: 'Courier New', Courier, monospace; font-size: 16px; font-weight: 700; }}
+    .desc {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 600; fill: #d0d7de; }}
+    .meta {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #8b949e; }}
     .arrow {{ animation: nudge 1.4s steps(2, end) infinite; }}
     @keyframes nudge {{ 0%, 100% {{ transform: translateX(0px); }} 50% {{ transform: translateX(2px); }} }}
   </style>
@@ -415,31 +457,31 @@ def generate_pin_svg(repo: dict) -> str:
   <rect x="4" y="4" width="6" height="{h - 8}" fill="{accent}"/>
 
   <!-- Pixel Cartridge / Repo Icon -->
-  <g transform="translate(18, 16)">
-    <rect x="0" y="0" width="16" height="16" fill="#161b22"/>
-    <rect x="2" y="2" width="12" height="9" fill="{accent}"/>
-    <rect x="5" y="4" width="6" height="5" fill="#0d1117"/>
-    <rect x="3" y="13" width="10" height="2" fill="#8b949e"/>
+  <g transform="translate(18, 17)">
+    <rect x="0" y="0" width="18" height="18" fill="#161b22"/>
+    <rect x="2" y="2" width="14" height="10" fill="{accent}"/>
+    <rect x="6" y="5" width="6" height="5" fill="#0d1117"/>
+    <rect x="3" y="14" width="12" height="2" fill="#8b949e"/>
   </g>
 
   <!-- Repo Title -->
-  <text x="44" y="28" class="repo-name" fill="{accent}">{escape(disp_name)}</text>
+  <text x="48" y="31" class="repo-name" fill="{accent}">{escape(disp_name)}</text>
 
   <!-- Right-Aligned Pixel Telemetry -->
-  <rect x="580" y="19" width="8" height="8" fill="{accent}"/>
-  <text x="594" y="27" class="meta" style="fill: #e6edf3;">{escape(lang)}</text>
+  <rect x="574" y="21" width="9" height="9" fill="{accent}"/>
+  <text x="590" y="30" class="meta" style="fill: #e6edf3;">{escape(lang)}</text>
 
-  <rect x="692" y="19" width="8" height="8" fill="#f2cc60"/>
-  <rect x="694" y="21" width="4" height="4" fill="#fff8c5"/>
-  <text x="706" y="27" class="meta">{repo["stars"]}</text>
+  <rect x="692" y="21" width="9" height="9" fill="#f2cc60"/>
+  <rect x="694" y="23" width="5" height="5" fill="#fff8c5"/>
+  <text x="708" y="30" class="meta">{repo["stars"]}</text>
 
-  <rect x="740" y="19" width="3" height="8" fill="#a371f7"/>
-  <rect x="746" y="19" width="3" height="5" fill="#a371f7"/>
-  <rect x="743" y="22" width="3" height="2" fill="#a371f7"/>
-  <text x="754" y="27" class="meta">{repo["forks"]}</text>
+  <rect x="742" y="21" width="3" height="9" fill="#a371f7"/>
+  <rect x="748" y="21" width="3" height="6" fill="#a371f7"/>
+  <rect x="745" y="24" width="3" height="2" fill="#a371f7"/>
+  <text x="756" y="30" class="meta">{repo["forks"]}</text>
 
   <!-- Pixel Open Arrow (outer translate, inner CSS animation) -->
-  <g transform="translate(792, 18)">
+  <g transform="translate(792, 20)">
     <g class="arrow">
       <rect x="0" y="0" width="3" height="10" fill="#58a6ff"/>
       <rect x="3" y="2" width="3" height="6" fill="#58a6ff"/>
@@ -448,7 +490,7 @@ def generate_pin_svg(repo: dict) -> str:
   </g>
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
-  <rect x="44" y="34" width="760" height="1" fill="#161b22"/>
+  <rect x="48" y="39" width="756" height="1" fill="#161b22"/>
   {"".join(desc_svg)}
 </svg>
 '''
