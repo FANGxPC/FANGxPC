@@ -65,6 +65,16 @@ FONT_5X7 = {
     "!": ["00100", "00100", "00100", "00100", "00100", "00000", "00100"],
     "'": ["00100", "00100", "01000", "00000", "00000", "00000", "00000"],
     ",": ["00000", "00000", "00000", "00000", "00100", "00100", "01000"],
+    "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+    "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+    "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+    "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+    "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+    "6": ["00110", "01000", "10000", "11110", "10001", "10001", "01110"],
+    "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+    "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+    "9": ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
 }
 
 
@@ -725,6 +735,16 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
 
 
 BUTTON_ICONS = {
+    "views": [
+        "0001111000",
+        "0110000110",
+        "1000110001",
+        "1001111001",
+        "1001111001",
+        "1000110001",
+        "0110000110",
+        "0001111000",
+    ],
     "leetcode": [
         "0000110000",
         "0001001000",
@@ -736,14 +756,14 @@ BUTTON_ICONS = {
         "0000111100",
     ],
     "portfolio": [
-        "00111100",
-        "01011010",
-        "10011001",
-        "11111111",
-        "11111111",
-        "10011001",
-        "01011010",
-        "00111100",
+        "0001111000",
+        "0001001000",
+        "1111111111",
+        "1000000001",
+        "1001111001",
+        "1000000001",
+        "1000000001",
+        "1111111111",
     ],
     "linkedin": [
         "11000000",
@@ -778,11 +798,27 @@ BUTTON_ICONS = {
 }
 
 
-def generate_pixel_button_svg(label: str, accent: str, icon_key: str) -> str:
+def fetch_komarev_views() -> str:
+    try:
+        req = urllib.request.Request(
+            f"https://komarev.com/ghpvc/?username={USERNAME}&style=for-the-badge",
+            headers={"User-Agent": "FANGxPC-PixelSync"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            svg = resp.read().decode("utf-8", "ignore")
+        m = re.search(r'aria-label="[^"]*?:\s*(\d+)"', svg)
+        if m:
+            return m.group(1)
+    except Exception:
+        pass
+    return "12"
+
+
+def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: str = "#ffffff", right_text: str = "") -> str:
     px = 2
     icon_rows = BUTTON_ICONS[icon_key]
     icon_w = len(icon_rows[0]) * px
-    icon_pad_x = 10
+    icon_pad_x = 9
     icon_box_w = icon_pad_x * 2 + icon_w
 
     icon_rects = []
@@ -791,10 +827,10 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str) -> str:
         for c, bit in enumerate(row):
             if bit == "1":
                 icon_rects.append(
-                    f'<rect x="{icon_pad_x + c * px}" y="{iy + r * px}" width="{px}" height="{px}" fill="#0d1117"/>'
+                    f'<rect x="{icon_pad_x + c * px}" y="{iy + r * px}" width="{px}" height="{px}" fill="{icon_fg}"/>'
                 )
 
-    text_x = icon_box_w + 10
+    text_x = icon_box_w + 9
     text_y = (28 - 7 * px) // 2
     text_rects = []
     cx = text_x
@@ -811,13 +847,35 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str) -> str:
                     )
         cx += 6 * px
 
-    total_w = cx + 10
+    extra_bg = ""
+    if right_text:
+        cx += 4
+        rbox_x = cx
+        rx = cx + 8
+        for ch in right_text.upper():
+            glyph = FONT_5X7.get(ch)
+            if not glyph:
+                rx += 3 * px
+                continue
+            for r, row in enumerate(glyph):
+                for c, bit in enumerate(row):
+                    if bit == "1":
+                        text_rects.append(
+                            f'<rect x="{rx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#ffffff"/>'
+                        )
+            rx += 6 * px
+        total_w = rx + 8
+        extra_bg = f'<rect x="{rbox_x}" y="2" width="{total_w - rbox_x - 2}" height="24" fill="{accent}"/>'
+    else:
+        total_w = cx + 9
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} 28" width="{total_w}" height="28" shape-rendering="crispEdges">
   <!-- Stepped 8-bit Pixel Button Frame -->
   <rect x="2" y="0" width="{total_w - 4}" height="28" fill="{accent}"/>
   <rect x="0" y="2" width="{total_w}" height="24" fill="{accent}"/>
   <rect x="2" y="2" width="{icon_box_w - 2}" height="24" fill="{accent}"/>
   <rect x="{icon_box_w}" y="2" width="{total_w - icon_box_w - 2}" height="24" fill="#161b22"/>
+  {extra_bg}
   <rect x="{icon_box_w}" y="24" width="{total_w - icon_box_w - 2}" height="2" fill="#0d1117"/>
   {"".join(icon_rects)}
   {"".join(text_rects)}
@@ -995,32 +1053,26 @@ def main() -> None:
     with open(os.path.join(ASSETS_DIR, "pixel-heatmap.svg"), "w", encoding="utf-8") as f:
         f.write(generate_heatmap_svg(cal))
 
-    with open(os.path.join(ASSETS_DIR, "pixel-stats-extra.svg"), "w", encoding="utf-8") as f:
-        f.write(generate_extra_stats_svg(cal, extra))
-
     quote, author = fetch_quote()
     with open(os.path.join(ASSETS_DIR, "pixel-quote.svg"), "w", encoding="utf-8") as f:
         f.write(generate_pixel_quote_svg(quote, author))
 
-    with open(os.path.join(ASSETS_DIR, "pixel-pulse.svg"), "w", encoding="utf-8") as f:
-        f.write(generate_pixel_pulse_svg(extra["latest_push"]))
-
-    with open(os.path.join(ASSETS_DIR, "pixel-langs.svg"), "w", encoding="utf-8") as f:
-        f.write(generate_pixel_langs_svg(extra["lang_bytes"]))
+    views_count = fetch_komarev_views()
+    with open(os.path.join(ASSETS_DIR, "btn-views.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_pixel_button_svg("VIEWS", "#7c3aed", "views", "#ffffff", views_count))
 
     buttons = [
-        ("btn-leetcode.svg", "LEETCODE", "#FFA116", "leetcode"),
-        ("btn-portfolio.svg", "PORTFOLIO", "#58a6ff", "portfolio"),
-        ("btn-resume.svg", "RESUME", "#3fb950", "resume"),
-        ("btn-linkedin.svg", "LINKEDIN", "#a371f7", "linkedin"),
-        ("btn-email.svg", "EMAIL", "#f778ba", "email"),
+        ("btn-leetcode.svg", "LEETCODE", "#FFA116", "leetcode", "#0d1117"),
+        ("btn-portfolio.svg", "PORTFOLIO", "#00B4D8", "portfolio", "#0d1117"),
+        ("btn-resume.svg", "RESUME", "#2EA043", "resume", "#ffffff"),
+        ("btn-linkedin.svg", "LINKEDIN", "#0A66C2", "linkedin", "#ffffff"),
+        ("btn-email.svg", "EMAIL", "#EA4335", "email", "#ffffff"),
     ]
-    for fname, lbl, clr, ikey in buttons:
+    for fname, lbl, clr, ikey, fg in buttons:
         with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:
-            f.write(generate_pixel_button_svg(lbl, clr, ikey))
+            f.write(generate_pixel_button_svg(lbl, clr, ikey, fg))
 
-    update_readme_pulse(extra["latest_push"])
-    print(f"Generated all pixel SVGs including pixel-pulse.svg, pixel-langs.svg, and btn-resume.svg ({cal.get('totalContributions', 0)} contributions)")
+    print(f"Generated pixel SVGs and all 6 pixel buttons (views={views_count}, {cal.get('totalContributions', 0)} contributions)")
 
 
 if __name__ == "__main__":
