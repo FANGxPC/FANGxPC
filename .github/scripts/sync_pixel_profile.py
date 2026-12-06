@@ -336,11 +336,13 @@ def generate_pin_svg(repo: dict) -> str:
   <rect x="743" y="22" width="3" height="2" fill="#a371f7"/>
   <text x="754" y="27" class="meta">{repo["forks"]}</text>
 
-  <!-- Pixel Open Arrow -->
-  <g class="arrow" transform="translate(792, 18)">
-    <rect x="0" y="0" width="3" height="10" fill="#58a6ff"/>
-    <rect x="3" y="2" width="3" height="6" fill="#58a6ff"/>
-    <rect x="6" y="4" width="3" height="2" fill="#58a6ff"/>
+  <!-- Pixel Open Arrow (outer translate, inner CSS animation) -->
+  <g transform="translate(792, 18)">
+    <g class="arrow">
+      <rect x="0" y="0" width="3" height="10" fill="#58a6ff"/>
+      <rect x="3" y="2" width="3" height="6" fill="#58a6ff"/>
+      <rect x="6" y="4" width="3" height="2" fill="#58a6ff"/>
+    </g>
   </g>
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
@@ -585,22 +587,28 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
   <rect x="16" y="{height - 22}" width="6" height="6" fill="#58a6ff"/>
   <rect x="798" y="{height - 22}" width="6" height="6" fill="#58a6ff"/>
 
-  <!-- Left Pixel Oracle Portrait -->
+  <!-- Left Pixel Open Tome / Grimoire Portrait (no robot/space theme) -->
   <rect x="26" y="24" width="74" height="74" fill="#30363d"/>
   <rect x="28" y="26" width="70" height="70" fill="#161b22"/>
-  <g transform="translate(39, 36)">
-    <rect x="20" y="0" width="8" height="4" fill="#f778ba"/>
-    <rect x="22" y="4" width="4" height="4" fill="#8b949e"/>
-    <rect x="8" y="8" width="32" height="26" fill="#a371f7"/>
-    <rect x="12" y="13" width="24" height="14" fill="#0d1117"/>
-    <rect x="16" y="17" width="5" height="6" fill="#58a6ff" class="eye"/>
-    <rect x="27" y="17" width="5" height="6" fill="#58a6ff" class="eye"/>
-    <rect x="18" y="34" width="12" height="6" fill="#6e40c9"/>
-    <rect x="12" y="40" width="24" height="10" fill="#58a6ff"/>
+  <g transform="translate(37, 37)">
+    <!-- Book Cover -->
+    <rect x="2" y="10" width="48" height="32" fill="#a371f7"/>
+    <rect x="4" y="6" width="21" height="32" fill="#e6edf3"/>
+    <rect x="27" y="6" width="21" height="32" fill="#c9d1d9"/>
+    <rect x="25" y="8" width="2" height="32" fill="#6e40c9"/>
+    <!-- Pixel Text Lines on Pages -->
+    <rect x="7" y="12" width="14" height="3" fill="#58a6ff"/>
+    <rect x="7" y="18" width="12" height="3" fill="#8b949e"/>
+    <rect x="7" y="24" width="14" height="3" fill="#8b949e"/>
+    <rect x="30" y="12" width="14" height="3" fill="#f778ba"/>
+    <rect x="30" y="18" width="12" height="3" fill="#8b949e"/>
+    <rect x="30" y="24" width="14" height="3" fill="#3fb950"/>
+    <!-- Glowing Bookmark Spark -->
+    <rect x="23" y="0" width="6" height="4" fill="#f2cc60" class="eye"/>
   </g>
 
   <!-- Dialogue Header -->
-  <text x="116" y="30" class="hdr">WISDOM_LOG.RPG // DAILY BYTE</text>
+  <text x="116" y="30" class="hdr">WISDOM_LOG.MD // DAILY BYTE</text>
   <rect x="116" y="35" width="676" height="1" fill="#21262d"/>
 
   <!-- Pixel Open Quote Sprite -->
@@ -609,12 +617,14 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
 
   {"".join(line_svgs)}
 
-  <!-- Author & Bouncing RPG Next Triangle -->
+  <!-- Author & Bouncing Next Triangle (outer translate, inner CSS animation) -->
   <text x="768" y="102" text-anchor="end" class="author">- {escape(author)}</text>
-  <g class="tri" transform="translate(778, 92)">
-    <rect x="0" y="0" width="10" height="3" fill="#3fb950"/>
-    <rect x="2" y="3" width="6" height="3" fill="#3fb950"/>
-    <rect x="4" y="6" width="2" height="2" fill="#3fb950"/>
+  <g transform="translate(778, 92)">
+    <g class="tri">
+      <rect x="0" y="0" width="10" height="3" fill="#3fb950"/>
+      <rect x="2" y="3" width="6" height="3" fill="#3fb950"/>
+      <rect x="4" y="6" width="2" height="2" fill="#3fb950"/>
+    </g>
   </g>
 </svg>
 '''

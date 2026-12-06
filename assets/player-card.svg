@@ -7,114 +7,109 @@
     .subtitle { font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #a371f7; letter-spacing: 1px; }
     .label { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #8b949e; }
     .val { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6edf3; }
-    .accent-green { fill: #3fb950; }
-    .accent-pink { fill: #f778ba; }
-    .accent-blue { fill: #58a6ff; }
-    .accent-purple { fill: #a371f7; }
     .stat-label { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #c9d1d9; }
 
     .cursor { animation: blink 1s steps(1, end) infinite; }
-    .sprite-bob { animation: bob 1.8s steps(2, end) infinite; }
-    .visor-glow { animation: visor 2.4s ease-in-out infinite; }
-    .spark-1 { animation: twinkle 1.6s steps(2, end) infinite; }
-    .spark-2 { animation: twinkle 1.6s steps(2, end) 0.8s infinite; }
+    .steam-1 { animation: steam 2s steps(3, end) infinite; }
+    .steam-2 { animation: steam 2s steps(3, end) 0.7s infinite; }
+    .node-pulse { animation: glow 1.8s steps(2, end) infinite; }
     .xp-pulse { animation: xp 2.2s ease-in-out infinite; }
 
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes bob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-    @keyframes visor { 0%, 100% { fill: #58a6ff; } 50% { fill: #a371f7; } }
-    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+    @keyframes steam { 0% { opacity: 0.2; transform: translateY(2px); } 50% { opacity: 1; } 100% { opacity: 0.1; transform: translateY(-4px); } }
+    @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
     @keyframes xp { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
   </style>
 
-  <!-- Stepped Pixel Outer Frame -->
+  <!-- Stepped Pixel Window Frame -->
   <rect x="8" y="0" width="804" height="244" class="frame-outer"/>
   <rect x="0" y="8" width="820" height="228" class="frame-outer"/>
   <rect x="8" y="4" width="804" height="236" class="frame-inner"/>
   <rect x="4" y="8" width="812" height="228" class="frame-inner"/>
   <rect x="12" y="12" width="796" height="220" class="bg-screen"/>
 
-  <!-- Top Arcade Title Strip -->
+  <!-- Top Terminal Bar -->
   <rect x="12" y="12" width="796" height="26" fill="#161b22"/>
   <rect x="12" y="38" width="796" height="2" fill="#30363d"/>
   <rect x="24" y="20" width="10" height="10" fill="#f778ba"/>
-  <rect x="40" y="20" width="10" height="10" fill="#a371f7"/>
+  <rect x="40" y="20" width="10" height="10" fill="#f2cc60"/>
   <rect x="56" y="20" width="10" height="10" fill="#3fb950"/>
-  <text x="80" y="29" class="subtitle">GENAI_AGENT_HUD.EXE // FANGxPC</text>
+  <text x="80" y="29" class="subtitle">fangxpc@genai: ~/profile.sh</text>
   <text x="794" y="29" text-anchor="end" class="stat-label" style="fill: #58a6ff;">VIT VELLORE · CGPA 9.09</text>
 
-  <!-- Left Pixel Avatar Stage -->
+  <!-- Left Pixel Workstation Stage -->
   <rect x="24" y="52" width="176" height="166" fill="#161b22"/>
   <rect x="24" y="52" width="176" height="4" fill="#30363d"/>
   <rect x="24" y="214" width="176" height="4" fill="#30363d"/>
   <rect x="24" y="52" width="4" height="166" fill="#30363d"/>
   <rect x="196" y="52" width="4" height="166" fill="#30363d"/>
-
   <rect x="28" y="56" width="168" height="158" fill="#0b0f14"/>
-  <rect x="40" y="192" width="144" height="6" fill="#21262d"/>
 
-  <!-- Floating Neural Pixel Sparks -->
-  <g class="spark-1">
-    <rect x="44" y="72" width="4" height="4" class="accent-pink"/>
-    <rect x="172" y="88" width="4" height="4" class="accent-green"/>
-    <rect x="52" y="160" width="4" height="4" class="accent-purple"/>
-  </g>
-  <g class="spark-2">
-    <rect x="164" y="68" width="4" height="4" class="accent-blue"/>
-    <rect x="40" y="114" width="4" height="4" class="accent-green"/>
-    <rect x="174" y="156" width="4" height="4" class="accent-pink"/>
+  <!-- Pixel Desk & Retro Workstation (no space theme!) -->
+  <g transform="translate(38, 68)">
+    <!-- Desk Surface -->
+    <rect x="0" y="114" width="148" height="8" fill="#30363d"/>
+    <rect x="4" y="122" width="140" height="4" fill="#21262d"/>
+
+    <!-- Retro Pixel Monitor -->
+    <rect x="14" y="18" width="102" height="72" fill="#30363d"/>
+    <rect x="18" y="22" width="94" height="64" fill="#161b22"/>
+    <rect x="24" y="28" width="82" height="50" fill="#0d1117"/>
+    <!-- Monitor Stand -->
+    <rect x="56" y="90" width="18" height="10" fill="#484f58"/>
+    <rect x="44" y="100" width="42" height="6" fill="#30363d"/>
+    <!-- Keyboard -->
+    <rect x="18" y="108" width="84" height="6" fill="#484f58"/>
+    <rect x="22" y="108" width="12" height="3" fill="#8b949e"/>
+    <rect x="38" y="108" width="28" height="3" fill="#8b949e"/>
+    <rect x="70" y="108" width="16" height="3" fill="#8b949e"/>
+
+    <!-- Pixel Neural Graph & Code Lines Inside Screen -->
+    <rect x="28" y="34" width="28" height="4" fill="#a371f7"/>
+    <rect x="28" y="43" width="40" height="4" fill="#58a6ff"/>
+    <rect x="34" y="52" width="32" height="4" fill="#3fb950"/>
+    <rect x="28" y="61" width="22" height="4" fill="#f778ba"/>
+    <rect x="54" y="61" width="6" height="4" fill="#3fb950" class="cursor"/>
+
+    <!-- Mini Neural Core on Screen Right -->
+    <rect x="78" y="34" width="6" height="6" fill="#f778ba" class="node-pulse"/>
+    <rect x="94" y="44" width="6" height="6" fill="#58a6ff"/>
+    <rect x="78" y="56" width="6" height="6" fill="#3fb950" class="node-pulse"/>
+    <rect x="84" y="37" width="10" height="2" fill="#30363d"/>
+    <rect x="84" y="58" width="10" height="2" fill="#30363d"/>
+
+    <!-- Pixel Steaming Coffee Mug -->
+    <rect x="122" y="94" width="18" height="20" fill="#d2a8ff"/>
+    <rect x="124" y="96" width="14" height="4" fill="#6e40c9"/>
+    <rect x="140" y="98" width="5" height="10" fill="#a371f7"/>
+    <rect x="122" y="110" width="18" height="4" fill="#8957e5"/>
+    <!-- Animated Pixel Steam -->
+    <g class="steam-1">
+      <rect x="126" y="82" width="3" height="6" fill="#8b949e"/>
+      <rect x="128" y="76" width="3" height="4" fill="#8b949e"/>
+    </g>
+    <g class="steam-2">
+      <rect x="133" y="84" width="3" height="5" fill="#c9d1d9"/>
+      <rect x="135" y="78" width="3" height="4" fill="#c9d1d9"/>
+    </g>
   </g>
 
-  <!-- 8-bit Cyber-GenAI Sprite (6px pixel unit) -->
-  <g class="sprite-bob" transform="translate(64, 72)">
-    <rect x="42" y="0" width="6" height="6" class="accent-pink"/>
-    <rect x="42" y="6" width="6" height="6" fill="#8b949e"/>
-    <rect x="24" y="12" width="42" height="6" fill="#a371f7"/>
-    <rect x="18" y="18" width="54" height="6" fill="#8957e5"/>
-    <rect x="12" y="24" width="66" height="24" fill="#6e40c9"/>
-    <rect x="18" y="24" width="54" height="24" fill="#21262d"/>
-    <rect x="6" y="24" width="6" height="24" class="accent-pink"/>
-    <rect x="78" y="24" width="6" height="24" class="accent-pink"/>
-    <rect x="24" y="30" width="42" height="12" fill="#0d1117"/>
-    <rect x="28" y="33" width="12" height="6" class="visor-glow"/>
-    <rect x="50" y="33" width="12" height="6" class="visor-glow"/>
-    <rect x="24" y="42" width="6" height="3" fill="#f778ba"/>
-    <rect x="60" y="42" width="6" height="3" fill="#f778ba"/>
-    <rect x="18" y="48" width="54" height="6" fill="#58a6ff"/>
-    <rect x="12" y="54" width="66" height="30" fill="#1f6feb"/>
-    <rect x="24" y="54" width="42" height="30" fill="#388bfd"/>
-    <!-- AI Core Emblem on Chest -->
-    <rect x="36" y="60" width="18" height="18" fill="#0d1117"/>
-    <rect x="42" y="63" width="6" height="12" fill="#3fb950"/>
-    <rect x="39" y="66" width="12" height="6" fill="#a371f7"/>
-    <rect x="42" y="66" width="6" height="6" fill="#e6edf3"/>
-    <!-- Arms & Boots -->
-    <rect x="6" y="54" width="6" height="24" fill="#1f6feb"/>
-    <rect x="78" y="54" width="6" height="24" fill="#1f6feb"/>
-    <rect x="6" y="78" width="6" height="6" fill="#f0c097"/>
-    <rect x="78" y="78" width="6" height="6" fill="#f0c097"/>
-    <rect x="24" y="84" width="15" height="18" fill="#30363d"/>
-    <rect x="51" y="84" width="15" height="18" fill="#30363d"/>
-    <rect x="21" y="102" width="18" height="6" class="accent-purple"/>
-    <rect x="51" y="102" width="18" height="6" class="accent-purple"/>
-  </g>
-
-  <!-- Right Panel: CV-Accurate GenAI Player Info -->
+  <!-- Right Panel: CV-Accurate GenAI Profile Info -->
   <text x="220" y="68" class="title">MD SADIQUE IMAM  //  @FANGxPC</text>
-  <rect x="530" y="56" width="10" height="14" class="accent-green cursor"/>
+  <rect x="526" y="56" width="10" height="14" fill="#3fb950" class="cursor"/>
   <rect x="220" y="78" width="568" height="2" fill="#21262d"/>
 
-  <text x="220" y="100" class="label">ROLE    :</text>
-  <text x="302" y="100" class="val">Generative AI &amp; Multi-Agent Systems Engineer</text>
+  <text x="220" y="100" class="label">ROLE   :</text>
+  <text x="294" y="100" class="val">Generative AI &amp; Multi-Agent Systems Engineer</text>
 
-  <text x="220" y="121" class="label">EDU     :</text>
-  <text x="302" y="121" class="val">Int. M.Tech CSE @ VIT Vellore (2024–2029)</text>
+  <text x="220" y="121" class="label">EDU    :</text>
+  <text x="294" y="121" class="val">Int. M.Tech CSE @ VIT Vellore (2024–2029)</text>
 
-  <text x="220" y="142" class="label">AGENTS  :</text>
-  <text x="302" y="142" class="val">Google ADK · MCP · RAG · Embeddings · Tool Calling</text>
+  <text x="220" y="142" class="label">AGENTS :</text>
+  <text x="294" y="142" class="val">Google ADK · MCP · RAG · Embeddings · Tool Calling</text>
 
-  <text x="220" y="163" class="label">HONORS  :</text>
-  <text x="302" y="163" class="val">1st @ Cognition'26 &amp; ByteQuest · GCP Gen AI Top 10</text>
+  <text x="220" y="163" class="label">HONORS :</text>
+  <text x="294" y="163" class="val">1st @ Cognition'26 &amp; ByteQuest · GCP Gen AI Top 10</text>
 
   <!-- Segmented Pixel Mastery Bars -->
   <rect x="220" y="176" width="568" height="2" fill="#21262d"/>
@@ -122,90 +117,62 @@
   <text x="220" y="196" class="stat-label">GENAI/AGENTS</text>
   <rect x="316" y="187" width="120" height="11" fill="#21262d"/>
   <g class="xp-pulse">
-    <rect x="318" y="189" width="10" height="7" class="accent-purple"/>
-    <rect x="330" y="189" width="10" height="7" class="accent-purple"/>
-    <rect x="342" y="189" width="10" height="7" class="accent-purple"/>
-    <rect x="354" y="189" width="10" height="7" class="accent-purple"/>
-    <rect x="366" y="189" width="10" height="7" class="accent-purple"/>
-    <rect x="378" y="189" width="10" height="7" class="accent-purple"/>
-    <rect x="390" y="189" width="10" height="7" class="accent-purple"/>
-    <rect x="402" y="189" width="10" height="7" class="accent-purple"/>
-    <rect x="414" y="189" width="10" height="7" class="accent-purple"/>
-    <rect x="426" y="189" width="8" height="7" class="accent-purple"/>
+    <rect x="318" y="189" width="10" height="7" fill="#a371f7"/>
+    <rect x="330" y="189" width="10" height="7" fill="#a371f7"/>
+    <rect x="342" y="189" width="10" height="7" fill="#a371f7"/>
+    <rect x="354" y="189" width="10" height="7" fill="#a371f7"/>
+    <rect x="366" y="189" width="10" height="7" fill="#a371f7"/>
+    <rect x="378" y="189" width="10" height="7" fill="#a371f7"/>
+    <rect x="390" y="189" width="10" height="7" fill="#a371f7"/>
+    <rect x="402" y="189" width="10" height="7" fill="#a371f7"/>
+    <rect x="414" y="189" width="10" height="7" fill="#a371f7"/>
+    <rect x="426" y="189" width="8" height="7" fill="#a371f7"/>
   </g>
 
   <text x="456" y="196" class="stat-label">ML &amp; VISION</text>
   <rect x="546" y="187" width="120" height="11" fill="#21262d"/>
   <g class="xp-pulse">
-    <rect x="548" y="189" width="10" height="7" class="accent-blue"/>
-    <rect x="560" y="189" width="10" height="7" class="accent-blue"/>
-    <rect x="572" y="189" width="10" height="7" class="accent-blue"/>
-    <rect x="584" y="189" width="10" height="7" class="accent-blue"/>
-    <rect x="596" y="189" width="10" height="7" class="accent-blue"/>
-    <rect x="608" y="189" width="10" height="7" class="accent-blue"/>
-    <rect x="620" y="189" width="10" height="7" class="accent-blue"/>
-    <rect x="632" y="189" width="10" height="7" class="accent-blue"/>
+    <rect x="548" y="189" width="10" height="7" fill="#58a6ff"/>
+    <rect x="560" y="189" width="10" height="7" fill="#58a6ff"/>
+    <rect x="572" y="189" width="10" height="7" fill="#58a6ff"/>
+    <rect x="584" y="189" width="10" height="7" fill="#58a6ff"/>
+    <rect x="596" y="189" width="10" height="7" fill="#58a6ff"/>
+    <rect x="608" y="189" width="10" height="7" fill="#58a6ff"/>
+    <rect x="620" y="189" width="10" height="7" fill="#58a6ff"/>
+    <rect x="632" y="189" width="10" height="7" fill="#58a6ff"/>
   </g>
 
   <text x="220" y="216" class="stat-label">FASTAPI/GCP</text>
   <rect x="316" y="207" width="120" height="11" fill="#21262d"/>
   <g class="xp-pulse">
-    <rect x="318" y="209" width="10" height="7" class="accent-green"/>
-    <rect x="330" y="209" width="10" height="7" class="accent-green"/>
-    <rect x="342" y="209" width="10" height="7" class="accent-green"/>
-    <rect x="354" y="209" width="10" height="7" class="accent-green"/>
-    <rect x="366" y="209" width="10" height="7" class="accent-green"/>
-    <rect x="378" y="209" width="10" height="7" class="accent-green"/>
-    <rect x="390" y="209" width="10" height="7" class="accent-green"/>
-    <rect x="402" y="209" width="10" height="7" class="accent-green"/>
-    <rect x="414" y="209" width="10" height="7" class="accent-green"/>
+    <rect x="318" y="209" width="10" height="7" fill="#3fb950"/>
+    <rect x="330" y="209" width="10" height="7" fill="#3fb950"/>
+    <rect x="342" y="209" width="10" height="7" fill="#3fb950"/>
+    <rect x="354" y="209" width="10" height="7" fill="#3fb950"/>
+    <rect x="366" y="209" width="10" height="7" fill="#3fb950"/>
+    <rect x="378" y="209" width="10" height="7" fill="#3fb950"/>
+    <rect x="390" y="209" width="10" height="7" fill="#3fb950"/>
+    <rect x="402" y="209" width="10" height="7" fill="#3fb950"/>
+    <rect x="414" y="209" width="10" height="7" fill="#3fb950"/>
   </g>
 
   <text x="456" y="216" class="stat-label">DSA / C++</text>
   <rect x="546" y="207" width="120" height="11" fill="#21262d"/>
   <g class="xp-pulse">
-    <rect x="548" y="209" width="10" height="7" class="accent-pink"/>
-    <rect x="560" y="209" width="10" height="7" class="accent-pink"/>
-    <rect x="572" y="209" width="10" height="7" class="accent-pink"/>
-    <rect x="584" y="209" width="10" height="7" class="accent-pink"/>
-    <rect x="596" y="209" width="10" height="7" class="accent-pink"/>
-    <rect x="608" y="209" width="10" height="7" class="accent-pink"/>
-    <rect x="620" y="209" width="10" height="7" class="accent-pink"/>
-    <rect x="632" y="209" width="10" height="7" class="accent-pink"/>
+    <rect x="548" y="209" width="10" height="7" fill="#f778ba"/>
+    <rect x="560" y="209" width="10" height="7" fill="#f778ba"/>
+    <rect x="572" y="209" width="10" height="7" fill="#f778ba"/>
+    <rect x="584" y="209" width="10" height="7" fill="#f778ba"/>
+    <rect x="596" y="209" width="10" height="7" fill="#f778ba"/>
+    <rect x="608" y="209" width="10" height="7" fill="#f778ba"/>
+    <rect x="620" y="209" width="10" height="7" fill="#f778ba"/>
+    <rect x="632" y="209" width="10" height="7" fill="#f778ba"/>
   </g>
 
-  <!-- Right Side Pixel Emblem -->
+  <!-- Right Side Badge -->
   <rect x="688" y="186" width="100" height="32" fill="#161b22"/>
   <rect x="688" y="186" width="100" height="2" fill="#30363d"/>
   <rect x="688" y="216" width="100" height="2" fill="#30363d"/>
   <text x="738" y="200" text-anchor="middle" class="stat-label" style="fill: #f778ba;">AGENTIC AI</text>
   <text x="738" y="212" text-anchor="middle" class="stat-label" style="fill: #3fb950;">ARCHITECT</text>
-
-  <!-- Subtle CRT Scanline Overlay -->
-  <g opacity="0.08">
-    <rect x="12" y="42" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="50" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="58" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="66" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="74" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="82" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="90" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="98" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="106" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="114" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="122" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="130" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="138" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="146" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="154" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="162" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="170" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="178" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="186" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="194" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="202" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="210" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="218" width="796" height="2" fill="#ffffff"/>
-    <rect x="12" y="226" width="796" height="2" fill="#ffffff"/>
-  </g>
 </svg>

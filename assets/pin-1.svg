@@ -37,11 +37,13 @@
   <rect x="743" y="22" width="3" height="2" fill="#a371f7"/>
   <text x="754" y="27" class="meta">1</text>
 
-  <!-- Pixel Open Arrow -->
-  <g class="arrow" transform="translate(792, 18)">
-    <rect x="0" y="0" width="3" height="10" fill="#58a6ff"/>
-    <rect x="3" y="2" width="3" height="6" fill="#58a6ff"/>
-    <rect x="6" y="4" width="3" height="2" fill="#58a6ff"/>
+  <!-- Pixel Open Arrow (outer translate, inner CSS animation) -->
+  <g transform="translate(792, 18)">
+    <g class="arrow">
+      <rect x="0" y="0" width="3" height="10" fill="#58a6ff"/>
+      <rect x="3" y="2" width="3" height="6" fill="#58a6ff"/>
+      <rect x="6" y="4" width="3" height="2" fill="#58a6ff"/>
+    </g>
   </g>
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
