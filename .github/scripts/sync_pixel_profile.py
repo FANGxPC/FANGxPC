@@ -105,6 +105,7 @@ FONT_5X7 = {
     "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
     "Z": ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
     "!": ["00100", "00100", "00100", "00100", "00100", "00000", "00100"],
+    "&": ["01100", "10010", "10100", "01000", "10101", "10010", "01101"],
     "'": ["00100", "00100", "01000", "00000", "00000", "00000", "00000"],
     ",": ["00000", "00000", "00000", "00000", "00100", "00100", "01000"],
     "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
@@ -856,6 +857,84 @@ def fetch_komarev_views() -> str:
     return "12"
 
 
+HEADING_ICONS = {
+    "tech": [
+        "0001101100",
+        "0011101110",
+        "0001111100",
+        "0000111000",
+        "0001111100",
+        "0011101110",
+        "0111000111",
+        "0110000011",
+    ],
+    "pins": [
+        "0011111100",
+        "0011111100",
+        "0011111100",
+        "0011111100",
+        "0011111100",
+        "0011001100",
+        "0010000100",
+        "0000000000",
+    ],
+    "telemetry": [
+        "0000001100",
+        "0000001100",
+        "0001101100",
+        "0001101100",
+        "1101101100",
+        "1101101100",
+        "1101101111",
+        "1111111111",
+    ],
+}
+
+
+def generate_pixel_heading_svg(title: str, accent: str, icon_key: str) -> str:
+    px = 3
+    icon_rows = HEADING_ICONS[icon_key]
+    icon_rects = []
+    for r, row in enumerate(icon_rows):
+        for c, bit in enumerate(row):
+            if bit == "1":
+                icon_rects.append(
+                    f'<rect x="{4 + c * 2}" y="{6 + r * 2}" width="2" height="2" fill="{accent}"/>'
+                )
+
+    cx = 34
+    ty = 5
+    text_rects = []
+    for ch in title.upper():
+        if ch == " ":
+            cx += 3 * px
+            continue
+        glyph = FONT_5X7.get(ch)
+        if not glyph:
+            continue
+        for r, row in enumerate(glyph):
+            for c, bit in enumerate(row):
+                if bit == "1":
+                    text_rects.append(
+                        f'<rect x="{cx + c * px}" y="{ty + r * px}" width="{px}" height="{px}" fill="#e6edf3"/>'
+                    )
+        cx += 6 * px
+
+    bar_w = min(cx - 2, 420)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 38" width="100%" shape-rendering="crispEdges">
+  <style>
+    .dot {{ animation: gl 2s steps(2, end) infinite; }}
+    @keyframes gl {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+  </style>
+  {"".join(icon_rects)}
+  {"".join(text_rects)}
+  <rect x="0" y="33" width="820" height="2" fill="#21262d"/>
+  <rect x="0" y="33" width="{bar_w}" height="2" fill="{accent}"/>
+  <rect x="812" y="31" width="6" height="6" fill="{accent}" class="dot"/>
+</svg>
+'''
+
+
 def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: str = "#ffffff", right_text: str = "") -> str:
     px = 2
     icon_rows = BUTTON_ICONS[icon_key]
@@ -1117,7 +1196,16 @@ def main() -> None:
         with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:
             f.write(generate_pixel_button_svg(lbl, clr, ikey, fg))
 
-    print(f"Generated pixel SVGs and all 6 pixel buttons (views={views_count}, {cal.get('totalContributions', 0)} contributions)")
+    headings = [
+        ("heading-tech.svg", "TECH STACK", "#a371f7", "tech"),
+        ("heading-pins.svg", "PINNED REPOSITORIES", "#58a6ff", "pins"),
+        ("heading-telemetry.svg", "TELEMETRY & LEETCODE", "#3fb950", "telemetry"),
+    ]
+    for fname, htitle, hclr, hkey in headings:
+        with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:
+            f.write(generate_pixel_heading_svg(htitle, hclr, hkey))
+
+    print(f"Generated pixel SVGs, headings, and all 6 pixel buttons (views={views_count}, {cal.get('totalContributions', 0)} contributions)")
 
 
 if __name__ == "__main__":

@@ -24,7 +24,9 @@
   <img src="./assets/player-card.svg" alt="Md Sadique Imam — GenAI Engineer Pixel Player Card" width="100%" />
 </p>
 
-## 🛠️ Tech Stack
+<p>
+  <img src="./assets/heading-tech.svg" alt="Tech Stack" width="100%" />
+</p>
 
 <p align="center"><b>🤖 Gen AI, Agents &amp; ML / Vision</b></p>
 <p align="center">
@@ -50,7 +52,9 @@
   <img src="./assets/pixel-divider.svg" alt="divider" width="100%" />
 </p>
 
-## 📌 Pinned Repositories
+<p>
+  <img src="./assets/heading-pins.svg" alt="Pinned Repositories" width="100%" />
+</p>
 
 <!-- PINNED_REPOS:START -->
 <p align="center">
@@ -89,7 +93,9 @@
   <img src="./assets/pixel-divider.svg" alt="divider" width="100%" />
 </p>
 
-## 🕹️ Pixel Telemetry, Heatmap & LeetCode
+<p>
+  <img src="./assets/heading-telemetry.svg" alt="Telemetry &amp; LeetCode" width="100%" />
+</p>
 
 <p align="center">
   <img src="./assets/pixel-heatmap.svg" alt="FANGxPC Pixel Art Contribution Heatmap" width="100%" />
