@@ -93,16 +93,25 @@
 </p>
 
 <p align="center">
-  <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true" alt="FANGxPC Pixel Stats" width="49%" />
-  <a href="https://leetcode.com/u/FANGxPC/">
-    <img src="https://leetcard.jacoblin.cool/FANGxPC?theme=dark&font=Silkscreen&ext=activity" alt="FANGxPC LeetCode Stats" width="49%" />
-  </a>
+  <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true&include_all_commits=true" alt="FANGxPC Pixel Stats" width="540" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=FANGxPC&theme=tokyonight&hide_border=true&background=0D1117&ring=A371F7&fire=F778BA&currStreakLabel=58A6FF&cache_seconds=86400" alt="FANGxPC GitHub Streak" width="49%" />
-  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=FANGxPC&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&langs_count=8" alt="FANGxPC Top Languages" width="49%" />
+  <a href="https://leetcode.com/u/FANGxPC/">
+    <img src="https://leetcard.jacoblin.cool/FANGxPC?theme=dark&font=Silkscreen&ext=activity" alt="FANGxPC LeetCode Stats" width="540" />
+  </a>
 </p>
+
+<table>
+  <tr>
+    <td width="54%" align="center" valign="middle">
+      <img src="https://streak-stats.demolab.com/?user=FANGxPC&theme=tokyonight&hide_border=true&background=0D1117&ring=A371F7&fire=F778BA&currStreakLabel=58A6FF&cache_seconds=86400" alt="FANGxPC GitHub Streak" width="420" />
+    </td>
+    <td width="46%" align="center" valign="middle">
+      <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=FANGxPC&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&langs_count=8" alt="FANGxPC Top Languages" width="330" />
+    </td>
+  </tr>
+</table>
 
 <details>
   <summary>🏆 <b>Open Extended Telemetry: Summary Graph, Trophies &amp; Snake</b></summary>
