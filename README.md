@@ -4,10 +4,6 @@
 </h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Silkscreen&size=16&duration=2800&pause=1000&color=58A6FF&center=true&vCenter=true&width=720&lines=Generative+AI+%26+Multi-Agent+Systems+Engineer;Google+ADK+%E2%80%A2+MCP+%E2%80%A2+RAG+%E2%80%A2+LLMs+%26+Vision;Int.+M.Tech+CSE+%40+VIT+Vellore" alt="Typing Animation" />
-</p>
-
-<p align="center">
   <img src="./assets/btn-views.svg" alt="Profile Views" /><img src="https://komarev.com/ghpvc/?username=FANGxPC&style=pixel" alt="" />
   <a href="https://leetcode.com/u/FANGxPC/"><img src="./assets/btn-leetcode.svg" alt="LeetCode" /></a>
   <a href="https://fangxpc.github.io"><img src="./assets/btn-portfolio.svg" alt="Portfolio" /></a>
