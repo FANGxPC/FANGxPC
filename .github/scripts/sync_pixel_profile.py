@@ -7,6 +7,7 @@ import os
 import random
 import re
 import textwrap
+import time
 import urllib.request
 from xml.sax.saxutils import escape
 
@@ -1200,6 +1201,22 @@ def update_readme_pins(pins: list[dict]) -> None:
             f.write(updated)
 
 
+def update_readme_asset_versions(cache_tag: str) -> None:
+    if not os.path.exists(README_PATH):
+        return
+    with open(README_PATH, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    base = f"https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/main/assets/"
+    pattern = re.compile(
+        rf'(?:\./assets/|https://raw\.githubusercontent\.com/{re.escape(USERNAME)}/{re.escape(USERNAME)}/main/assets/)([A-Za-z0-9_.-]+\.svg)(?:\?v=[A-Za-z0-9_.-]+)?'
+    )
+    updated = pattern.sub(rf"{base}\1?v={cache_tag}", content)
+    if updated != content:
+        with open(README_PATH, "w", encoding="utf-8") as f:
+            f.write(updated)
+
+
 def update_readme_pulse(latest_push: dict) -> None:
     if not os.path.exists(README_PATH):
         return
@@ -1274,7 +1291,9 @@ def main() -> None:
         with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:
             f.write(generate_pixel_heading_svg(htitle, hclr, hkey))
 
-    print(f"Generated pixel SVGs, headings, and all 6 pixel buttons (views={views_count}, {cal.get('totalContributions', 0)} contributions)")
+    cache_tag = str(int(time.time()))
+    update_readme_asset_versions(cache_tag)
+    print(f"Generated pixel SVGs, headings, and all 6 pixel buttons (views={views_count}, {cal.get('totalContributions', 0)} contributions, v={cache_tag})")
 
 
 if __name__ == "__main__":
