@@ -495,11 +495,11 @@ def generate_heatmap_svg(cal: dict) -> str:
     weeks = cal.get("weeks", [])[-53:]
     total = cal.get("totalContributions", 0)
     palette = {
-        "NONE": "#11242b",
-        "FIRST_QUARTILE": "#184b52",
-        "SECOND_QUARTILE": "#227a7b",
-        "THIRD_QUARTILE": "#2fb3ae",
-        "FOURTH_QUARTILE": "#4ef2de",
+        "NONE": "#161b22",
+        "FIRST_QUARTILE": "#0e4429",
+        "SECOND_QUARTILE": "#006d32",
+        "THIRD_QUARTILE": "#26a641",
+        "FOURTH_QUARTILE": "#39d353",
     }
     months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
     cell = 11
@@ -521,7 +521,7 @@ def generate_heatmap_svg(cal: dict) -> str:
         for di, day in enumerate(days):
             y = start_y + di * (cell + gap)
             lvl = day.get("contributionLevel", "NONE")
-            color = palette.get(lvl, "#11242b")
+            color = palette.get(lvl, "#161b22")
             cells_svg.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{color}"/>')
 
     width = 820
@@ -556,11 +556,11 @@ def generate_heatmap_svg(cal: dict) -> str:
 
   <!-- Legend -->
   <text x="652" y="172" class="lbl">LESS</text>
-  <rect x="684" y="163" width="10" height="10" fill="#11242b"/>
-  <rect x="698" y="163" width="10" height="10" fill="#184b52"/>
-  <rect x="712" y="163" width="10" height="10" fill="#227a7b"/>
-  <rect x="726" y="163" width="10" height="10" fill="#2fb3ae"/>
-  <rect x="740" y="163" width="10" height="10" fill="#4ef2de"/>
+  <rect x="684" y="163" width="10" height="10" fill="#161b22"/>
+  <rect x="698" y="163" width="10" height="10" fill="#0e4429"/>
+  <rect x="712" y="163" width="10" height="10" fill="#006d32"/>
+  <rect x="726" y="163" width="10" height="10" fill="#26a641"/>
+  <rect x="740" y="163" width="10" height="10" fill="#39d353"/>
   <text x="756" y="172" class="lbl">MORE</text>
 </svg>
 '''
