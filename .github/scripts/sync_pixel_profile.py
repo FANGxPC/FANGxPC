@@ -1128,46 +1128,46 @@ def generate_github_addon_svg(cal: dict, extra: dict) -> str:
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 196" width="100%" shape-rendering="crispEdges">
   <style>
-    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #3ee0cc; }}
-    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #7ca7aa; }}
-    .val {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6f5f4; }}
+    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #84b6cf; }}
+    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #8c98a6; }}
+    .val {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #d8dee9; }}
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="4" y="0" width="392" height="196" fill="#294c59"/>
-  <rect x="0" y="4" width="400" height="188" fill="#294c59"/>
-  <rect x="4" y="4" width="392" height="188" fill="#0c171c"/>
+  <rect x="4" y="0" width="392" height="196" fill="#2b3642"/>
+  <rect x="0" y="4" width="400" height="188" fill="#2b3642"/>
+  <rect x="4" y="4" width="392" height="188" fill="#121820"/>
 
   <!-- Header -->
-  <rect x="4" y="4" width="392" height="26" fill="#13262e"/>
-  <rect x="4" y="30" width="392" height="2" fill="#294c59"/>
-  <rect x="14" y="12" width="10" height="10" fill="#3ee0cc"/>
+  <rect x="4" y="4" width="392" height="26" fill="#182029"/>
+  <rect x="4" y="30" width="392" height="2" fill="#2b3642"/>
+  <rect x="14" y="12" width="10" height="10" fill="#8cc4a2"/>
   <text x="32" y="21" class="hdr">GITHUB ACTIVITY SUMMARY</text>
-  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #8d9bff; font-size: 11px;">ALL-TIME</text>
+  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #afa2d4; font-size: 11px;">ALL-TIME</text>
 
   <!-- Key-Value Stat Rows -->
   <text x="18" y="54" class="lbl">All-Time Contributions</text>
-  <text x="382" y="54" text-anchor="end" class="val" style="fill: #4cd496;">{total_contri}</text>
-  <rect x="18" y="62" width="364" height="1" fill="#13262e"/>
+  <text x="382" y="54" text-anchor="end" class="val" style="fill: #8cc4a2;">{total_contri}</text>
+  <rect x="18" y="62" width="364" height="1" fill="#1c2530"/>
 
   <text x="18" y="80" class="lbl">Public Repositories</text>
-  <text x="382" y="80" text-anchor="end" class="val" style="fill: #3ee0cc;">{extra.get("repos", 0)}</text>
-  <rect x="18" y="88" width="364" height="1" fill="#13262e"/>
+  <text x="382" y="80" text-anchor="end" class="val" style="fill: #84b6cf;">{extra.get("repos", 0)}</text>
+  <rect x="18" y="88" width="364" height="1" fill="#1c2530"/>
 
   <text x="18" y="106" class="lbl">Active Coding Days</text>
-  <text x="382" y="106" text-anchor="end" class="val" style="fill: #8d9bff;">{active_days}</text>
-  <rect x="18" y="114" width="364" height="1" fill="#13262e"/>
+  <text x="382" y="106" text-anchor="end" class="val" style="fill: #afa2d4;">{active_days}</text>
+  <rect x="18" y="114" width="364" height="1" fill="#1c2530"/>
 
   <text x="18" y="132" class="lbl">Longest Streak / Peak Day</text>
-  <text x="382" y="132" text-anchor="end" class="val" style="fill: #f05662;">{longest_streak}d / {peak_day} commits</text>
-  <rect x="18" y="140" width="364" height="1" fill="#13262e"/>
+  <text x="382" y="132" text-anchor="end" class="val" style="fill: #d4a07d;">{longest_streak}d / {peak_day} commits</text>
+  <rect x="18" y="140" width="364" height="1" fill="#1c2530"/>
 
   <text x="18" y="158" class="lbl">Total Forks / Followers</text>
-  <text x="382" y="158" text-anchor="end" class="val" style="fill: #f5c256;">{extra.get("forks", 0)} / {extra.get("followers", 0)}</text>
-  <rect x="18" y="166" width="364" height="1" fill="#13262e"/>
+  <text x="382" y="158" text-anchor="end" class="val" style="fill: #d4ba82;">{extra.get("forks", 0)} / {extra.get("followers", 0)}</text>
+  <rect x="18" y="166" width="364" height="1" fill="#1c2530"/>
 
   <text x="18" y="182" class="lbl">Primary Stack</text>
-  <text x="382" y="182" text-anchor="end" class="val" style="fill: #7ef7e6; font-size: 11px;">{escape(lang_str)}</text>
+  <text x="382" y="182" text-anchor="end" class="val" style="fill: #a9c4d4; font-size: 11px;">{escape(lang_str)}</text>
 </svg>
 '''
 
