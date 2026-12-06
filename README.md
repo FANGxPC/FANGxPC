@@ -107,26 +107,6 @@
   </tr>
 </table>
 
-<details>
-  <summary>🏆 <b>Open Extended Telemetry: Summary Graph, Trophies &amp; Snake</b></summary>
-  <br/>
-  <p align="center">
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=FANGxPC&theme=tokyonight" alt="FANGxPC Activity Summary" width="100%" />
-  </p>
-  <p align="center">
-    <img src="https://github-profile-trophy-rust.vercel.app/?username=FANGxPC&theme=tokyonight&no-frame=false&column=7&margin-w=6&margin-h=6" alt="FANGxPC GitHub Trophies" />
-  </p>
-  <!-- After running the "Generate Contribution Snake" workflow once on GitHub Actions, uncomment below:
-  <p align="center">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FANGxPC/FANGxPC/output/github-contribution-grid-snake-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/FANGxPC/FANGxPC/output/github-contribution-grid-snake.svg" />
-      <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/output/github-contribution-grid-snake-dark.svg" />
-    </picture>
-  </p>
-  -->
-</details>
-
 <p align="center">
   <img src="./assets/pixel-quote.svg" alt="Dynamic Pixel Art Dev Quote" width="100%" />
 </p>
