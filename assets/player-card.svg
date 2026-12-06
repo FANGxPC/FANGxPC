@@ -16,44 +16,44 @@
     @keyframes steam { 0% { opacity: 0.2; transform: translateY(2px); } 50% { opacity: 0.7; } 100% { opacity: 0.1; transform: translateY(-4px); } }
   </style>
 
-  <!-- Stepped Pixel Window Frame (Kirokaze Moonlit Blinds & CRT Dusk Border, Muted) -->
+  <!-- Stepped Pixel Window Frame (Kirokaze Moonlit Blinds Left & Cool Slate-Grey Right) -->
   <rect x="8" y="0" width="804" height="206" class="frame-outer"/>
   <rect x="0" y="8" width="820" height="190" class="frame-outer"/>
-  <!-- Top edge stepped moonlight-to-dusk gradient -->
+  <!-- Top edge stepped moonlight-to-grey gradient -->
   <rect x="8" y="0" width="210" height="6" fill="#3c5e61"/>
   <rect x="14" y="0" width="96" height="6" fill="#4d787a"/>
   <rect x="218" y="0" width="90" height="6" fill="#334d52"/>
-  <rect x="590" y="0" width="110" height="6" fill="#343b4f"/>
-  <rect x="700" y="0" width="112" height="6" fill="#3e435c"/>
+  <rect x="590" y="0" width="110" height="6" fill="#2f363d"/>
+  <rect x="700" y="0" width="112" height="6" fill="#384148"/>
   <!-- Left edge subtle window-blinds light bars -->
   <rect x="0" y="14" width="6" height="10" fill="#4d787a"/>
   <rect x="0" y="32" width="6" height="10" fill="#446b6d"/>
   <rect x="0" y="50" width="6" height="10" fill="#3c5e61"/>
   <rect x="0" y="68" width="6" height="10" fill="#334d52"/>
   <rect x="0" y="86" width="6" height="10" fill="#2f4448"/>
-  <!-- Right & bottom-right edge CRT dusk indigo glow -->
-  <rect x="814" y="96" width="6" height="102" fill="#3e435c"/>
-  <rect x="814" y="138" width="6" height="44" fill="#4b5170"/>
-  <rect x="580" y="200" width="232" height="6" fill="#3e435c"/>
-  <rect x="690" y="200" width="110" height="6" fill="#4b5170"/>
+  <!-- Right & bottom-right edge cool slate-grey rim -->
+  <rect x="814" y="96" width="6" height="102" fill="#384148"/>
+  <rect x="814" y="138" width="6" height="44" fill="#454f57"/>
+  <rect x="580" y="200" width="232" height="6" fill="#384148"/>
+  <rect x="690" y="200" width="110" height="6" fill="#454f57"/>
   <!-- Bottom-left subtle warm crimson-slate accent (hoodie/soda echo) -->
   <rect x="8" y="200" width="96" height="6" fill="#4a3940"/>
-  <rect x="104" y="200" width="68" height="6" fill="#343742"/>
+  <rect x="104" y="200" width="68" height="6" fill="#2f363d"/>
   <!-- Inner frame inset trough -->
   <rect x="8" y="6" width="804" height="194" class="frame-inner"/>
   <rect x="6" y="8" width="808" height="190" class="frame-inner"/>
   <!-- Corner step blocks -->
   <rect x="4" y="4" width="6" height="6" fill="#4d787a"/>
-  <rect x="810" y="4" width="6" height="6" fill="#3e435c"/>
+  <rect x="810" y="4" width="6" height="6" fill="#384148"/>
   <rect x="4" y="196" width="6" height="6" fill="#4a3940"/>
-  <rect x="810" y="196" width="6" height="6" fill="#4b5170"/>
+  <rect x="810" y="196" width="6" height="6" fill="#454f57"/>
   <rect x="12" y="12" width="796" height="182" class="bg-screen"/>
 
   <!-- Top Terminal Bar -->
   <rect x="12" y="12" width="796" height="26" fill="#141d24"/>
   <rect x="12" y="38" width="796" height="2" fill="#2c3a44"/>
   <rect x="12" y="38" width="172" height="2" fill="#3c5e61"/>
-  <rect x="636" y="38" width="172" height="2" fill="#3e435c"/>
+  <rect x="636" y="38" width="172" height="2" fill="#384148"/>
   <rect x="24" y="20" width="10" height="10" fill="#e06c75"/>
   <rect x="40" y="20" width="10" height="10" fill="#e0b468"/>
   <rect x="56" y="20" width="10" height="10" fill="#5cc4b8"/>
@@ -67,7 +67,7 @@
   <rect x="24" y="50" width="4" height="134" fill="#2c3a44"/>
   <rect x="24" y="50" width="4" height="56" fill="#3c5e61"/>
   <rect x="196" y="50" width="4" height="134" fill="#2c3a44"/>
-  <rect x="196" y="128" width="4" height="56" fill="#3e435c"/>
+  <rect x="196" y="128" width="4" height="56" fill="#384148"/>
   <rect x="28" y="54" width="168" height="126" fill="#0d131a"/>
 
   <!-- Soft Seafoam Window Blinds Beams -->

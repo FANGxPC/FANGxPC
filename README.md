@@ -1,15 +1,15 @@
 <h1 align="center">
   <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="36px" width="36px" alt="Dev" />
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-greeting.svg?v=1796595003" height="40px" alt="Hey! I'm Md Sadique Imam" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-greeting.svg?v=1796595115" height="40px" alt="Hey! I'm Md Sadique Imam" />
 </h1>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-views.svg?v=1796595003" height="24" alt="Profile Views" /><img src="https://komarev.com/ghpvc/?username=FANGxPC&style=pixel" alt="" />
-  <a href="https://leetcode.com/u/FANGxPC/"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-leetcode.svg?v=1796595003" height="24" alt="LeetCode" /></a>
-  <a href="https://fangxpc.github.io"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-portfolio.svg?v=1796595003" height="24" alt="Portfolio" /></a>
-  <a href="https://fangxpc.github.io/Md_Sadique_Imam_CV.pdf"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-resume.svg?v=1796595003" height="24" alt="Resume" /></a>
-  <a href="https://www.linkedin.com/in/md-sadique-imam"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-linkedin.svg?v=1796595003" height="24" alt="LinkedIn" /></a>
-  <a href="mailto:mdsadiqueimam006@gmail.com"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-email.svg?v=1796595003" height="24" alt="Email" /></a>
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-views.svg?v=1796595115" height="24" alt="Profile Views" /><img src="https://komarev.com/ghpvc/?username=FANGxPC&style=pixel" alt="" />
+  <a href="https://leetcode.com/u/FANGxPC/"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-leetcode.svg?v=1796595115" height="24" alt="LeetCode" /></a>
+  <a href="https://fangxpc.github.io"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-portfolio.svg?v=1796595115" height="24" alt="Portfolio" /></a>
+  <a href="https://fangxpc.github.io/Md_Sadique_Imam_CV.pdf"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-resume.svg?v=1796595115" height="24" alt="Resume" /></a>
+  <a href="https://www.linkedin.com/in/md-sadique-imam"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-linkedin.svg?v=1796595115" height="24" alt="LinkedIn" /></a>
+  <a href="mailto:mdsadiqueimam006@gmail.com"><img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/btn-email.svg?v=1796595115" height="24" alt="Email" /></a>
 </p>
 
 <p align="center">
@@ -17,15 +17,15 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-divider.svg?v=1796595003" alt="divider" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-divider.svg?v=1796595115" alt="divider" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/player-card.svg?v=1796595003" alt="Md Sadique Imam — GenAI Engineer Pixel Player Card" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/player-card.svg?v=1796595115" alt="Md Sadique Imam — GenAI Engineer Pixel Player Card" width="100%" />
 </p>
 
 <p>
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/heading-tech.svg?v=1796595003" alt="Tech Stack" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/heading-tech.svg?v=1796595115" alt="Tech Stack" width="100%" />
 </p>
 
 <p align="center"><b>Gen AI, Agents &amp; ML / Vision</b></p>
@@ -49,64 +49,64 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-divider.svg?v=1796595003" alt="divider" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-divider.svg?v=1796595115" alt="divider" width="100%" />
 </p>
 
 <p>
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/heading-pins.svg?v=1796595003" alt="Pinned Repositories" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/heading-pins.svg?v=1796595115" alt="Pinned Repositories" width="100%" />
 </p>
 
 <!-- PINNED_REPOS:START -->
 <p align="center">
   <a href="https://github.com/FANGxPC/autonomous-rnd-system">
-    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-1.svg?v=1796595003" alt="autonomous-rnd-system" width="100%" />
+    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-1.svg?v=1796595115" alt="autonomous-rnd-system" width="100%" />
   </a>
 </p>
 <p align="center">
   <a href="https://github.com/FANGxPC/RakshaOS">
-    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-2.svg?v=1796595003" alt="RakshaOS" width="100%" />
+    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-2.svg?v=1796595115" alt="RakshaOS" width="100%" />
   </a>
 </p>
 <p align="center">
   <a href="https://github.com/FANGxPC/BioLoop-AI_Vision_Waste_To_Energy_Decision_System">
-    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-3.svg?v=1796595003" alt="BioLoop-AI_Vision_Waste_To_Energy_Decision_System" width="100%" />
+    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-3.svg?v=1796595115" alt="BioLoop-AI_Vision_Waste_To_Energy_Decision_System" width="100%" />
   </a>
 </p>
 <p align="center">
   <a href="https://github.com/FANGxPC/paripari">
-    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-4.svg?v=1796595003" alt="paripari" width="100%" />
+    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-4.svg?v=1796595115" alt="paripari" width="100%" />
   </a>
 </p>
 <p align="center">
   <a href="https://github.com/FANGxPC/edge-hand-sign">
-    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-5.svg?v=1796595003" alt="edge-hand-sign" width="100%" />
+    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-5.svg?v=1796595115" alt="edge-hand-sign" width="100%" />
   </a>
 </p>
 <p align="center">
   <a href="https://github.com/FANGxPC/munzir-early-warning-system">
-    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-6.svg?v=1796595003" alt="munzir-early-warning-system" width="100%" />
+    <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pin-6.svg?v=1796595115" alt="munzir-early-warning-system" width="100%" />
   </a>
 </p>
 <!-- PINNED_REPOS:END -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-divider.svg?v=1796595003" alt="divider" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-divider.svg?v=1796595115" alt="divider" width="100%" />
 </p>
 
 <p>
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/heading-heatmap.svg?v=1796595003" alt="Contribution Heatmap" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/heading-heatmap.svg?v=1796595115" alt="Contribution Heatmap" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-heatmap.svg?v=1796595003" alt="FANGxPC Pixel Art Contribution Heatmap" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-heatmap.svg?v=1796595115" alt="FANGxPC Pixel Art Contribution Heatmap" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-divider.svg?v=1796595003" alt="divider" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-divider.svg?v=1796595115" alt="divider" width="100%" />
 </p>
 
 <p>
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/heading-stats.svg?v=1796595003" alt="GitHub &amp; LeetCode Stats" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/heading-stats.svg?v=1796595115" alt="GitHub &amp; LeetCode Stats" width="100%" />
 </p>
 
 <table>
@@ -114,7 +114,7 @@
     <td width="50%" align="center" valign="middle">
       <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true&include_all_commits=true&hide=rank,contributions" alt="FANGxPC Pixel Stats" width="100%" />
       <br/><br/>
-      <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-github-addon.svg?v=1796595003" alt="FANGxPC GitHub Activity Summary" width="100%" />
+      <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-github-addon.svg?v=1796595115" alt="FANGxPC GitHub Activity Summary" width="100%" />
     </td>
     <td width="50%" align="center" valign="middle">
       <a href="https://leetcode.com/u/FANGxPC/">
@@ -125,5 +125,5 @@
 </table>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-quote.svg?v=1796595003" alt="Dynamic Pixel Art Dev Quote" width="100%" />
+  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-quote.svg?v=1796595115" alt="Dynamic Pixel Art Dev Quote" width="100%" />
 </p>
