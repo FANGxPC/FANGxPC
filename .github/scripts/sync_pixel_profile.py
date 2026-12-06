@@ -869,14 +869,14 @@ HEADING_ICONS = {
         "0110000011",
     ],
     "pins": [
-        "0011111100",
-        "0011111100",
-        "0011111100",
-        "0011111100",
-        "0011111100",
-        "0011001100",
-        "0010000100",
-        "0000000000",
+        "0000011100",
+        "0000111110",
+        "0001111100",
+        "0011111000",
+        "0001110000",
+        "0010100000",
+        "0100000000",
+        "1000000000",
     ],
     "telemetry": [
         "0000001100",
@@ -892,18 +892,19 @@ HEADING_ICONS = {
 
 
 def generate_pixel_heading_svg(title: str, accent: str, icon_key: str) -> str:
-    px = 3
+    px = 2
     icon_rows = HEADING_ICONS[icon_key]
     icon_rects = []
     for r, row in enumerate(icon_rows):
         for c, bit in enumerate(row):
             if bit == "1":
+                clr = "#79c0ff" if (icon_key == "pins" and r >= 5 and c <= 3) else accent
                 icon_rects.append(
-                    f'<rect x="{4 + c * 2}" y="{6 + r * 2}" width="2" height="2" fill="{accent}"/>'
+                    f'<rect x="{2 + c * 2}" y="{6 + r * 2}" width="2" height="2" fill="{clr}"/>'
                 )
 
-    cx = 34
-    ty = 5
+    cx = 28
+    ty = 7
     text_rects = []
     for ch in title.upper():
         if ch == " ":
@@ -918,19 +919,19 @@ def generate_pixel_heading_svg(title: str, accent: str, icon_key: str) -> str:
                     text_rects.append(
                         f'<rect x="{cx + c * px}" y="{ty + r * px}" width="{px}" height="{px}" fill="#e6edf3"/>'
                     )
-        cx += 6 * px
+        cx += 5 * px + 1
 
-    bar_w = min(cx - 2, 420)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 38" width="100%" shape-rendering="crispEdges">
+    bar_w = min(cx + 4, 420)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 32" width="100%" shape-rendering="crispEdges">
   <style>
     .dot {{ animation: gl 2s steps(2, end) infinite; }}
     @keyframes gl {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
   </style>
   {"".join(icon_rects)}
   {"".join(text_rects)}
-  <rect x="0" y="33" width="820" height="2" fill="#21262d"/>
-  <rect x="0" y="33" width="{bar_w}" height="2" fill="{accent}"/>
-  <rect x="812" y="31" width="6" height="6" fill="{accent}" class="dot"/>
+  <rect x="0" y="27" width="820" height="2" fill="#21262d"/>
+  <rect x="0" y="27" width="{bar_w}" height="2" fill="{accent}"/>
+  <rect x="812" y="25" width="6" height="6" fill="{accent}" class="dot"/>
 </svg>
 '''
 
@@ -1198,6 +1199,7 @@ def main() -> None:
 
     headings = [
         ("heading-tech.svg", "TECH STACK", "#a371f7", "tech"),
+        ("heading-pins.svg", "PINNED REPOSITORIES", "#ff7b72", "pins"),
         ("heading-telemetry.svg", "TELEMETRY & LEETCODE", "#3fb950", "telemetry"),
     ]
     for fname, htitle, hclr, hkey in headings:

@@ -50,10 +50,10 @@
   <rect x="114" y="46" width="4" height="8" fill="#f778ba"/>
   <rect x="120" y="46" width="4" height="8" fill="#f778ba"/>
 
-  <text x="128" y="54" class="q-text">There are some basic techniques to control complexity. Fundamentally, I divide and</text><text x="128" y="71" class="q-text">conquer, break things down, and try to write reasonably precise descriptions of</text><text x="128" y="88" class="q-text">what each piece is supposed to do.</text>
+  <text x="128" y="54" class="q-text">A display connected to a digital computer gives us a chance to gain familiarity</text><text x="128" y="71" class="q-text">with concepts not realizable in the physical world. It is a looking glass into a</text><text x="128" y="88" class="q-text">mathematical wonderland.</text>
 
   <!-- Author & Bouncing Next Triangle (outer translate, inner CSS animation) -->
-  <text x="768" y="102" text-anchor="end" class="author">- Butler Lampson</text>
+  <text x="768" y="102" text-anchor="end" class="author">- Ivan Sutherland</text>
   <g transform="translate(778, 92)">
     <g class="tri">
       <rect x="0" y="0" width="10" height="3" fill="#3fb950"/>
