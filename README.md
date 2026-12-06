@@ -118,7 +118,7 @@
     </td>
     <td width="50%" align="center" valign="middle">
       <a href="https://leetcode.com/u/FANGxPC/">
-        <img src="https://leetcard.jacoblin.cool/FANGxPC?colors=291a10,4d321f,fff4e6,d4b598,ffa116,4cd496,ffb84d,f05662&font=Silkscreen&ext=activity" alt="FANGxPC LeetCode Stats" width="100%" />
+        <img src="https://leetcard.jacoblin.cool/FANGxPC?colors=c25c04,8f4102,ffffff,ffebd6,ffd166,4ade80,fde047,fda4af&font=Silkscreen&ext=activity" alt="FANGxPC LeetCode Stats" width="100%" />
       </a>
     </td>
   </tr>
