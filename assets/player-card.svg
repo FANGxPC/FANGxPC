@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 206" width="100%" shape-rendering="crispEdges">
   <style>
-    .bg-screen { fill: #0d1117; }
-    .frame-outer { fill: #30363d; }
-    .frame-inner { fill: #161b22; }
+    .bg-screen { fill: #0e141b; }
+    .frame-outer { fill: #2c3a44; }
+    .frame-inner { fill: #141d24; }
     .title { font-family: 'Courier New', Courier, monospace; font-size: 16px; font-weight: 700; fill: #d8dee9; letter-spacing: 1px; }
     .subtitle { font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #8b949e; letter-spacing: 1px; }
     .label { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #8b949e; }
@@ -16,28 +16,48 @@
     @keyframes steam { 0% { opacity: 0.2; transform: translateY(2px); } 50% { opacity: 0.7; } 100% { opacity: 0.1; transform: translateY(-4px); } }
   </style>
 
-  <!-- Stepped Pixel Window Frame (Neutral Dark Slate Border) -->
+  <!-- Stepped Pixel Window Frame (Kirokaze Dusk Slate + Soft Directional Rim Light) -->
   <rect x="8" y="0" width="804" height="206" class="frame-outer"/>
   <rect x="0" y="8" width="820" height="190" class="frame-outer"/>
+  <!-- Top-left moonlit blinds rim -->
+  <rect x="8" y="0" width="176" height="4" fill="#4c8a8c"/>
+  <rect x="16" y="0" width="52" height="4" fill="#6db0af"/>
+  <rect x="0" y="8" width="4" height="78" fill="#4c8a8c"/>
+  <rect x="0" y="16" width="4" height="28" fill="#6db0af"/>
+  <!-- Bottom-right CRT dusk indigo rim -->
+  <rect x="636" y="202" width="176" height="4" fill="#474f7d"/>
+  <rect x="732" y="202" width="52" height="4" fill="#5f689c"/>
+  <rect x="816" y="120" width="4" height="78" fill="#474f7d"/>
+  <rect x="816" y="152" width="4" height="28" fill="#5f689c"/>
   <rect x="8" y="4" width="804" height="198" class="frame-inner"/>
   <rect x="4" y="8" width="812" height="190" class="frame-inner"/>
+  <!-- Corner step highlights -->
+  <rect x="4" y="4" width="4" height="4" fill="#6db0af"/>
+  <rect x="812" y="4" width="4" height="4" fill="#3b4d59"/>
+  <rect x="4" y="198" width="4" height="4" fill="#3b4d59"/>
+  <rect x="812" y="198" width="4" height="4" fill="#5f689c"/>
   <rect x="12" y="12" width="796" height="182" class="bg-screen"/>
 
   <!-- Top Terminal Bar -->
-  <rect x="12" y="12" width="796" height="26" fill="#161b22"/>
-  <rect x="12" y="38" width="796" height="2" fill="#30363d"/>
+  <rect x="12" y="12" width="796" height="26" fill="#141d24"/>
+  <rect x="12" y="38" width="796" height="2" fill="#2c3a44"/>
+  <rect x="12" y="38" width="172" height="2" fill="#4c8a8c"/>
+  <rect x="636" y="38" width="172" height="2" fill="#474f7d"/>
   <rect x="24" y="20" width="10" height="10" fill="#e06c75"/>
   <rect x="40" y="20" width="10" height="10" fill="#e0b468"/>
   <rect x="56" y="20" width="10" height="10" fill="#5cc4b8"/>
   <text x="80" y="29" class="subtitle">fangxpc@genai: ~/profile.sh</text>
 
   <!-- Left Cozy Moonlit Room Stage -->
-  <rect x="24" y="50" width="176" height="134" fill="#161b22"/>
-  <rect x="24" y="50" width="176" height="4" fill="#30363d"/>
-  <rect x="24" y="180" width="176" height="4" fill="#30363d"/>
-  <rect x="24" y="50" width="4" height="134" fill="#30363d"/>
-  <rect x="196" y="50" width="4" height="134" fill="#30363d"/>
-  <rect x="28" y="54" width="168" height="126" fill="#0d1117"/>
+  <rect x="24" y="50" width="176" height="134" fill="#141d24"/>
+  <rect x="24" y="50" width="176" height="4" fill="#2c3a44"/>
+  <rect x="24" y="50" width="76" height="4" fill="#4c8a8c"/>
+  <rect x="24" y="180" width="176" height="4" fill="#2c3a44"/>
+  <rect x="24" y="50" width="4" height="134" fill="#2c3a44"/>
+  <rect x="24" y="50" width="4" height="56" fill="#4c8a8c"/>
+  <rect x="196" y="50" width="4" height="134" fill="#2c3a44"/>
+  <rect x="196" y="128" width="4" height="56" fill="#474f7d"/>
+  <rect x="28" y="54" width="168" height="126" fill="#0d131a"/>
 
   <!-- Soft Seafoam Window Blinds Beams -->
   <rect x="30" y="57" width="60" height="5" fill="#28585b"/>
