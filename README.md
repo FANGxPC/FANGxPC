@@ -103,12 +103,12 @@
 
 <table>
   <tr>
-    <td width="55%" align="center" valign="middle">
+    <td width="50%" align="center" valign="middle">
       <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true&include_all_commits=true&hide=rank,contributions" alt="FANGxPC Pixel Stats" width="100%" />
     </td>
-    <td width="45%" align="center" valign="middle">
+    <td width="50%" align="center" valign="middle">
       <a href="https://leetcode.com/u/FANGxPC/">
-        <img src="https://leetcard.jacoblin.cool/FANGxPC?theme=dark&font=Silkscreen" alt="FANGxPC LeetCode Stats" width="100%" />
+        <img src="https://leetcard.jacoblin.cool/FANGxPC?theme=dark&font=Silkscreen&ext=activity" alt="FANGxPC LeetCode Stats" width="100%" />
       </a>
     </td>
   </tr>
