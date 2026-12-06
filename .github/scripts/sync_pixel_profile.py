@@ -284,86 +284,68 @@ def generate_pin_svg(repo: dict) -> str:
     accent = LANG_COLORS.get(lang, "#3fb950")
     desc = " ".join((repo.get("description") or "").split())
 
-    # Wrap repo name if unusually long
-    name_lines = textwrap.wrap(name, width=30)[:2]
-    if len(name_lines) == 2 and len(name) > 58:
-        name_lines[1] = name_lines[1][:27] + "..."
+    disp_name = name if len(name) <= 52 else name[:49] + "..."
+    desc_lines = textwrap.wrap(desc, width=108)
+    if len(desc_lines) > 2:
+        desc_lines = desc_lines[:2]
+        desc_lines[-1] = desc_lines[-1][:105].rstrip() + "..."
 
-    desc_max_lines = 2 if len(name_lines) == 2 else 3
-    desc_lines = textwrap.wrap(desc, width=48)
-    if len(desc_lines) > desc_max_lines:
-        desc_lines = desc_lines[:desc_max_lines]
-        desc_lines[-1] = desc_lines[-1][:45].rstrip() + "..."
-
-    name_svg = []
-    ny = 30
-    for nl in name_lines:
-        name_svg.append(f'<text x="38" y="{ny}" class="repo-name" fill="{accent}">{escape(nl)}</text>')
-        ny += 16
-
-    dy = ny + 6
+    dy = 48 if len(desc_lines) == 2 else 55
     desc_svg = []
     for dl in desc_lines:
-        desc_svg.append(f'<text x="18" y="{dy}" class="desc">{escape(dl)}</text>')
+        desc_svg.append(f'<text x="44" y="{dy}" class="desc">{escape(dl)}</text>')
         dy += 16
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 144" width="100%" shape-rendering="crispEdges">
+    h = 78
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {h}" width="100%" shape-rendering="crispEdges">
   <style>
     .repo-name {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; }}
-    .badge-txt {{ font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #8b949e; }}
     .desc {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 600; fill: #c9d1d9; }}
     .meta {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
+    .arrow {{ animation: nudge 1.4s steps(2, end) infinite; }}
+    @keyframes nudge {{ 0%, 100% {{ transform: translateX(0px); }} 50% {{ transform: translateX(2px); }} }}
   </style>
-  <!-- Stepped Pixel Card Frame -->
-  <rect x="4" y="0" width="392" height="144" fill="#30363d"/>
-  <rect x="0" y="4" width="400" height="136" fill="#30363d"/>
-  <rect x="4" y="4" width="392" height="136" fill="#0d1117"/>
-  <rect x="4" y="4" width="4" height="136" fill="{accent}"/>
 
-  <!-- Pixel Repo Icon -->
-  <g transform="translate(16, 19)">
-    <rect x="0" y="0" width="14" height="14" fill="#21262d"/>
-    <rect x="2" y="2" width="10" height="8" fill="{accent}"/>
-    <rect x="4" y="4" width="6" height="4" fill="#0d1117"/>
-    <rect x="2" y="11" width="10" height="2" fill="#8b949e"/>
+  <!-- Stepped Pixel Horizontal Tile -->
+  <rect x="6" y="0" width="808" height="{h}" fill="#30363d"/>
+  <rect x="0" y="6" width="820" height="{h - 12}" fill="#30363d"/>
+  <rect x="4" y="4" width="812" height="{h - 8}" fill="#0d1117"/>
+  <rect x="4" y="4" width="6" height="{h - 8}" fill="{accent}"/>
+
+  <!-- Pixel Cartridge / Repo Icon -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="16" height="16" fill="#161b22"/>
+    <rect x="2" y="2" width="12" height="9" fill="{accent}"/>
+    <rect x="5" y="4" width="6" height="5" fill="#0d1117"/>
+    <rect x="3" y="13" width="10" height="2" fill="#8b949e"/>
   </g>
 
-  <!-- PUBLIC Pixel Tag -->
-  <rect x="334" y="16" width="52" height="16" fill="#161b22"/>
-  <rect x="334" y="16" width="52" height="1" fill="#30363d"/>
-  <rect x="334" y="31" width="52" height="1" fill="#30363d"/>
-  <text x="360" y="27" text-anchor="middle" class="badge-txt">PUBLIC</text>
+  <!-- Repo Title -->
+  <text x="44" y="28" class="repo-name" fill="{accent}">{escape(disp_name)}</text>
 
-  {"".join(name_svg)}
+  <!-- Right-Aligned Pixel Telemetry -->
+  <rect x="580" y="19" width="8" height="8" fill="{accent}"/>
+  <text x="594" y="27" class="meta" style="fill: #e6edf3;">{escape(lang)}</text>
+
+  <rect x="692" y="19" width="8" height="8" fill="#f2cc60"/>
+  <rect x="694" y="21" width="4" height="4" fill="#fff8c5"/>
+  <text x="706" y="27" class="meta">{repo["stars"]}</text>
+
+  <rect x="740" y="19" width="3" height="8" fill="#a371f7"/>
+  <rect x="746" y="19" width="3" height="5" fill="#a371f7"/>
+  <rect x="743" y="22" width="3" height="2" fill="#a371f7"/>
+  <text x="754" y="27" class="meta">{repo["forks"]}</text>
+
+  <!-- Pixel Open Arrow -->
+  <g class="arrow" transform="translate(792, 18)">
+    <rect x="0" y="0" width="3" height="10" fill="#58a6ff"/>
+    <rect x="3" y="2" width="3" height="6" fill="#58a6ff"/>
+    <rect x="6" y="4" width="3" height="2" fill="#58a6ff"/>
+  </g>
+
+  <!-- Subtle Horizontal Rule & Full Brief Description -->
+  <rect x="44" y="34" width="760" height="1" fill="#161b22"/>
   {"".join(desc_svg)}
-
-  <!-- Bottom Meta Strip -->
-  <rect x="16" y="112" width="368" height="1" fill="#21262d"/>
-  <rect x="18" y="122" width="8" height="8" fill="{accent}"/>
-  <text x="32" y="130" class="meta" style="fill: #e6edf3;">{escape(lang)}</text>
-
-  <!-- Pixel Star -->
-  <rect x="148" y="122" width="8" height="8" fill="#f2cc60"/>
-  <rect x="150" y="124" width="4" height="4" fill="#fff8c5"/>
-  <text x="162" y="130" class="meta">{repo["stars"]}</text>
-
-  <!-- Pixel Fork -->
-  <rect x="206" y="122" width="3" height="8" fill="#a371f7"/>
-  <rect x="212" y="122" width="3" height="5" fill="#a371f7"/>
-  <rect x="209" y="125" width="3" height="2" fill="#a371f7"/>
-  <text x="222" y="130" class="meta">{repo["forks"]}</text>
-
-  <!-- Subtle CRT Scanlines -->
-  <g opacity="0.06">
-    <rect x="8" y="16" width="388" height="1" fill="#ffffff"/>
-    <rect x="8" y="32" width="388" height="1" fill="#ffffff"/>
-    <rect x="8" y="48" width="388" height="1" fill="#ffffff"/>
-    <rect x="8" y="64" width="388" height="1" fill="#ffffff"/>
-    <rect x="8" y="80" width="388" height="1" fill="#ffffff"/>
-    <rect x="8" y="96" width="388" height="1" fill="#ffffff"/>
-    <rect x="8" y="112" width="388" height="1" fill="#ffffff"/>
-    <rect x="8" y="128" width="388" height="1" fill="#ffffff"/>
-  </g>
 </svg>
 '''
 
@@ -644,25 +626,17 @@ def update_readme_pins(pins: list[dict]) -> None:
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
 
-    rows = []
-    for i in range(0, len(pins), 2):
-        cells = []
-        for j in range(2):
-            idx = i + j
-            if idx < len(pins):
-                repo = pins[idx]
-                cells.append(
-                    f'    <td width="50%">\n'
-                    f'      <a href="{escape(repo["url"])}">\n'
-                    f'        <img src="./assets/pin-{idx + 1}.svg" alt="{escape(repo["name"])}" width="100%" />\n'
-                    f'      </a>\n'
-                    f'    </td>'
-                )
-            else:
-                cells.append('    <td width="50%"></td>')
-        rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
+    tiles = []
+    for idx, repo in enumerate(pins):
+        tiles.append(
+            f'<p align="center">\n'
+            f'  <a href="{escape(repo["url"])}">\n'
+            f'    <img src="./assets/pin-{idx + 1}.svg" alt="{escape(repo["name"])}" width="100%" />\n'
+            f'  </a>\n'
+            f'</p>'
+        )
 
-    block = "<!-- PINNED_REPOS:START -->\n<table>\n" + "\n".join(rows) + "\n</table>\n<!-- PINNED_REPOS:END -->"
+    block = "<!-- PINNED_REPOS:START -->\n" + "\n".join(tiles) + "\n<!-- PINNED_REPOS:END -->"
     updated = re.sub(
         r"<!-- PINNED_REPOS:START -->.*?<!-- PINNED_REPOS:END -->",
         block,

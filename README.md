@@ -42,44 +42,36 @@
 ## 📌 Pinned Repositories
 
 <!-- PINNED_REPOS:START -->
-<table>
-  <tr>
-    <td width="50%">
-      <a href="https://github.com/FANGxPC/autonomous-rnd-system">
-        <img src="./assets/pin-1.svg" alt="autonomous-rnd-system" width="100%" />
-      </a>
-    </td>
-    <td width="50%">
-      <a href="https://github.com/FANGxPC/RakshaOS">
-        <img src="./assets/pin-2.svg" alt="RakshaOS" width="100%" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="https://github.com/FANGxPC/BioLoop-AI_Vision_Waste_To_Energy_Decision_System">
-        <img src="./assets/pin-3.svg" alt="BioLoop-AI_Vision_Waste_To_Energy_Decision_System" width="100%" />
-      </a>
-    </td>
-    <td width="50%">
-      <a href="https://github.com/FANGxPC/paripari">
-        <img src="./assets/pin-4.svg" alt="paripari" width="100%" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="https://github.com/FANGxPC/edge-hand-sign">
-        <img src="./assets/pin-5.svg" alt="edge-hand-sign" width="100%" />
-      </a>
-    </td>
-    <td width="50%">
-      <a href="https://github.com/FANGxPC/munzir-early-warning-system">
-        <img src="./assets/pin-6.svg" alt="munzir-early-warning-system" width="100%" />
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/FANGxPC/autonomous-rnd-system">
+    <img src="./assets/pin-1.svg" alt="autonomous-rnd-system" width="100%" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/FANGxPC/RakshaOS">
+    <img src="./assets/pin-2.svg" alt="RakshaOS" width="100%" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/FANGxPC/BioLoop-AI_Vision_Waste_To_Energy_Decision_System">
+    <img src="./assets/pin-3.svg" alt="BioLoop-AI_Vision_Waste_To_Energy_Decision_System" width="100%" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/FANGxPC/paripari">
+    <img src="./assets/pin-4.svg" alt="paripari" width="100%" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/FANGxPC/edge-hand-sign">
+    <img src="./assets/pin-5.svg" alt="edge-hand-sign" width="100%" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/FANGxPC/munzir-early-warning-system">
+    <img src="./assets/pin-6.svg" alt="munzir-early-warning-system" width="100%" />
+  </a>
+</p>
 <!-- PINNED_REPOS:END -->
 
 <p align="center">
