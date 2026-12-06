@@ -13,45 +13,18 @@
     .accent-purple { fill: #a371f7; }
     .stat-label { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #c9d1d9; }
 
-    .cursor {
-      animation: blink 1s steps(1, end) infinite;
-    }
-    .sprite-bob {
-      animation: bob 1.8s steps(2, end) infinite;
-    }
-    .visor-glow {
-      animation: visor 2.4s ease-in-out infinite;
-    }
-    .spark-1 {
-      animation: twinkle 1.6s steps(2, end) infinite;
-    }
-    .spark-2 {
-      animation: twinkle 1.6s steps(2, end) 0.8s infinite;
-    }
-    .xp-pulse {
-      animation: xp 2.2s ease-in-out infinite;
-    }
+    .cursor { animation: blink 1s steps(1, end) infinite; }
+    .sprite-bob { animation: bob 1.8s steps(2, end) infinite; }
+    .visor-glow { animation: visor 2.4s ease-in-out infinite; }
+    .spark-1 { animation: twinkle 1.6s steps(2, end) infinite; }
+    .spark-2 { animation: twinkle 1.6s steps(2, end) 0.8s infinite; }
+    .xp-pulse { animation: xp 2.2s ease-in-out infinite; }
 
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    @keyframes bob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes visor {
-      0%, 100% { fill: #58a6ff; }
-      50% { fill: #79c0ff; }
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
-    }
-    @keyframes xp {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.65; }
-    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes visor { 0%, 100% { fill: #58a6ff; } 50% { fill: #a371f7; } }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+    @keyframes xp { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
   </style>
 
   <!-- Stepped Pixel Outer Frame -->
@@ -64,12 +37,11 @@
   <!-- Top Arcade Title Strip -->
   <rect x="12" y="12" width="796" height="26" fill="#161b22"/>
   <rect x="12" y="38" width="796" height="2" fill="#30363d"/>
-  <!-- Corner Pixel Status Dots -->
   <rect x="24" y="20" width="10" height="10" fill="#f778ba"/>
   <rect x="40" y="20" width="10" height="10" fill="#a371f7"/>
   <rect x="56" y="20" width="10" height="10" fill="#3fb950"/>
-  <text x="80" y="29" class="subtitle">PLAYER_CARD.EXE // FANGxPC_HUD_v2.0</text>
-  <text x="794" y="29" text-anchor="end" class="stat-label" style="fill: #3fb950;">● ONLINE</text>
+  <text x="80" y="29" class="subtitle">GENAI_AGENT_HUD.EXE // FANGxPC</text>
+  <text x="794" y="29" text-anchor="end" class="stat-label" style="fill: #58a6ff;">VIT VELLORE · CGPA 9.09</text>
 
   <!-- Left Pixel Avatar Stage -->
   <rect x="24" y="52" width="176" height="166" fill="#161b22"/>
@@ -78,11 +50,10 @@
   <rect x="24" y="52" width="4" height="166" fill="#30363d"/>
   <rect x="196" y="52" width="4" height="166" fill="#30363d"/>
 
-  <!-- Subtle Pixel Grid Background inside Avatar Stage -->
   <rect x="28" y="56" width="168" height="158" fill="#0b0f14"/>
   <rect x="40" y="192" width="144" height="6" fill="#21262d"/>
 
-  <!-- Floating Pixel Sparks -->
+  <!-- Floating Neural Pixel Sparks -->
   <g class="spark-1">
     <rect x="44" y="72" width="4" height="4" class="accent-pink"/>
     <rect x="172" y="88" width="4" height="4" class="accent-green"/>
@@ -94,72 +65,61 @@
     <rect x="174" y="156" width="4" height="4" class="accent-pink"/>
   </g>
 
-  <!-- 8-bit Cyber-Dev Sprite (6px pixel unit, centered in avatar box) -->
+  <!-- 8-bit Cyber-GenAI Sprite (6px pixel unit) -->
   <g class="sprite-bob" transform="translate(64, 72)">
-    <!-- Antenna -->
     <rect x="42" y="0" width="6" height="6" class="accent-pink"/>
     <rect x="42" y="6" width="6" height="6" fill="#8b949e"/>
-    <!-- Helmet / Hood Top -->
     <rect x="24" y="12" width="42" height="6" fill="#a371f7"/>
     <rect x="18" y="18" width="54" height="6" fill="#8957e5"/>
-    <!-- Head & Ears -->
     <rect x="12" y="24" width="66" height="24" fill="#6e40c9"/>
     <rect x="18" y="24" width="54" height="24" fill="#21262d"/>
-    <!-- Headphones -->
     <rect x="6" y="24" width="6" height="24" class="accent-pink"/>
     <rect x="78" y="24" width="6" height="24" class="accent-pink"/>
-    <!-- Glowing Visor Eyes -->
     <rect x="24" y="30" width="42" height="12" fill="#0d1117"/>
     <rect x="28" y="33" width="12" height="6" class="visor-glow"/>
     <rect x="50" y="33" width="12" height="6" class="visor-glow"/>
-    <!-- Cheek Pixels -->
     <rect x="24" y="42" width="6" height="3" fill="#f778ba"/>
     <rect x="60" y="42" width="6" height="3" fill="#f778ba"/>
-    <!-- Hoodie / Body -->
     <rect x="18" y="48" width="54" height="6" fill="#58a6ff"/>
     <rect x="12" y="54" width="66" height="30" fill="#1f6feb"/>
     <rect x="24" y="54" width="42" height="30" fill="#388bfd"/>
-    <!-- Chest Emblem (Code Brackets < >) -->
-    <rect x="33" y="63" width="6" height="6" fill="#e6edf3"/>
-    <rect x="39" y="69" width="6" height="6" fill="#e6edf3"/>
-    <rect x="45" y="69" width="6" height="6" fill="#3fb950"/>
-    <rect x="51" y="63" width="6" height="6" fill="#e6edf3"/>
-    <!-- Arms -->
+    <!-- AI Core Emblem on Chest -->
+    <rect x="36" y="60" width="18" height="18" fill="#0d1117"/>
+    <rect x="42" y="63" width="6" height="12" fill="#3fb950"/>
+    <rect x="39" y="66" width="12" height="6" fill="#a371f7"/>
+    <rect x="42" y="66" width="6" height="6" fill="#e6edf3"/>
+    <!-- Arms & Boots -->
     <rect x="6" y="54" width="6" height="24" fill="#1f6feb"/>
     <rect x="78" y="54" width="6" height="24" fill="#1f6feb"/>
     <rect x="6" y="78" width="6" height="6" fill="#f0c097"/>
     <rect x="78" y="78" width="6" height="6" fill="#f0c097"/>
-    <!-- Legs & Boots -->
     <rect x="24" y="84" width="15" height="18" fill="#30363d"/>
     <rect x="51" y="84" width="15" height="18" fill="#30363d"/>
     <rect x="21" y="102" width="18" height="6" class="accent-purple"/>
     <rect x="51" y="102" width="18" height="6" class="accent-purple"/>
   </g>
 
-  <!-- Right Panel: Player Info & Stats -->
+  <!-- Right Panel: CV-Accurate GenAI Player Info -->
   <text x="220" y="68" class="title">MD SADIQUE IMAM  //  @FANGxPC</text>
   <rect x="530" y="56" width="10" height="14" class="accent-green cursor"/>
-
   <rect x="220" y="78" width="568" height="2" fill="#21262d"/>
 
-  <!-- Character Metadata Rows -->
-  <text x="220" y="100" class="label">CLASS   :</text>
-  <text x="302" y="100" class="val">AI Systems &amp; Full-Stack Engineer</text>
+  <text x="220" y="100" class="label">ROLE    :</text>
+  <text x="302" y="100" class="val">Generative AI &amp; Multi-Agent Systems Engineer</text>
 
-  <text x="220" y="121" class="label">QUESTS  :</text>
-  <text x="302" y="121" class="val">AI Agents · LLMs/VLMs · Digital Safety · Web Apps</text>
+  <text x="220" y="121" class="label">EDU     :</text>
+  <text x="302" y="121" class="val">Int. M.Tech CSE @ VIT Vellore (2024–2029)</text>
 
-  <text x="220" y="142" class="label">BADGES  :</text>
-  <text x="302" y="142" class="val">Hackathon Winner (Devpost) · DevJams Builder</text>
+  <text x="220" y="142" class="label">AGENTS  :</text>
+  <text x="302" y="142" class="val">Google ADK · MCP · RAG · Embeddings · Tool Calling</text>
 
-  <text x="220" y="163" class="label">LOADOUT :</text>
-  <text x="302" y="163" class="val">Python · C/C++ · TS/JS · Next.js · PostgreSQL · Docker</text>
+  <text x="220" y="163" class="label">HONORS  :</text>
+  <text x="302" y="163" class="val">1st @ Cognition'26 &amp; ByteQuest · GCP Gen AI Top 10</text>
 
-  <!-- Segmented Pixel Skill / XP Bars -->
+  <!-- Segmented Pixel Mastery Bars -->
   <rect x="220" y="176" width="568" height="2" fill="#21262d"/>
 
-  <!-- Bar 1: AI & Agents -->
-  <text x="220" y="196" class="stat-label">AI / AGENTS</text>
+  <text x="220" y="196" class="stat-label">GENAI/AGENTS</text>
   <rect x="316" y="187" width="120" height="11" fill="#21262d"/>
   <g class="xp-pulse">
     <rect x="318" y="189" width="10" height="7" class="accent-purple"/>
@@ -171,10 +131,10 @@
     <rect x="390" y="189" width="10" height="7" class="accent-purple"/>
     <rect x="402" y="189" width="10" height="7" class="accent-purple"/>
     <rect x="414" y="189" width="10" height="7" class="accent-purple"/>
+    <rect x="426" y="189" width="8" height="7" class="accent-purple"/>
   </g>
 
-  <!-- Bar 2: Full-Stack -->
-  <text x="456" y="196" class="stat-label">FULL-STACK</text>
+  <text x="456" y="196" class="stat-label">ML &amp; VISION</text>
   <rect x="546" y="187" width="120" height="11" fill="#21262d"/>
   <g class="xp-pulse">
     <rect x="548" y="189" width="10" height="7" class="accent-blue"/>
@@ -185,11 +145,9 @@
     <rect x="608" y="189" width="10" height="7" class="accent-blue"/>
     <rect x="620" y="189" width="10" height="7" class="accent-blue"/>
     <rect x="632" y="189" width="10" height="7" class="accent-blue"/>
-    <rect x="644" y="189" width="10" height="7" class="accent-blue"/>
   </g>
 
-  <!-- Bar 3: Systems / Algo -->
-  <text x="220" y="216" class="stat-label">SYSTEMS/DSA</text>
+  <text x="220" y="216" class="stat-label">FASTAPI/GCP</text>
   <rect x="316" y="207" width="120" height="11" fill="#21262d"/>
   <g class="xp-pulse">
     <rect x="318" y="209" width="10" height="7" class="accent-green"/>
@@ -200,10 +158,10 @@
     <rect x="378" y="209" width="10" height="7" class="accent-green"/>
     <rect x="390" y="209" width="10" height="7" class="accent-green"/>
     <rect x="402" y="209" width="10" height="7" class="accent-green"/>
+    <rect x="414" y="209" width="10" height="7" class="accent-green"/>
   </g>
 
-  <!-- Bar 4: Hackathons -->
-  <text x="456" y="216" class="stat-label">SHIP SPEED</text>
+  <text x="456" y="216" class="stat-label">DSA / C++</text>
   <rect x="546" y="207" width="120" height="11" fill="#21262d"/>
   <g class="xp-pulse">
     <rect x="548" y="209" width="10" height="7" class="accent-pink"/>
@@ -214,16 +172,14 @@
     <rect x="608" y="209" width="10" height="7" class="accent-pink"/>
     <rect x="620" y="209" width="10" height="7" class="accent-pink"/>
     <rect x="632" y="209" width="10" height="7" class="accent-pink"/>
-    <rect x="644" y="209" width="10" height="7" class="accent-pink"/>
-    <rect x="656" y="209" width="8" height="7" class="accent-pink"/>
   </g>
 
-  <!-- Right Side Pixel Trophy / Level Badge -->
+  <!-- Right Side Pixel Emblem -->
   <rect x="688" y="186" width="100" height="32" fill="#161b22"/>
   <rect x="688" y="186" width="100" height="2" fill="#30363d"/>
   <rect x="688" y="216" width="100" height="2" fill="#30363d"/>
-  <text x="738" y="200" text-anchor="middle" class="stat-label" style="fill: #f778ba;">BUILD &amp; SHIP</text>
-  <text x="738" y="212" text-anchor="middle" class="stat-label" style="fill: #3fb950;">LVL MAX</text>
+  <text x="738" y="200" text-anchor="middle" class="stat-label" style="fill: #f778ba;">AGENTIC AI</text>
+  <text x="738" y="212" text-anchor="middle" class="stat-label" style="fill: #3fb950;">ARCHITECT</text>
 
   <!-- Subtle CRT Scanline Overlay -->
   <g opacity="0.08">
