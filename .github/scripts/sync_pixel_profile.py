@@ -186,6 +186,13 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
             "lang_bytes": sorted(lang_bytes.items(), key=lambda x: -x[1]),
             "latest_push": latest_push or {"repo": USERNAME, "url": f"https://github.com/{USERNAME}", "message": "Active", "date": ""},
         }
+        try:
+            all_hist = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}")
+            all_days = sorted(all_hist.get("contributions", []), key=lambda x: x["date"])
+            extra["all_time_contri"] = sum(all_hist.get("total", {}).values())
+            extra["all_time_days"] = all_days
+        except Exception:
+            pass
         return pins, cal, extra
 
     # Public REST fallback (for local runs without GITHUB_TOKEN)
@@ -280,6 +287,13 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
         "lang_bytes": sorted(lang_bytes, key=lambda x: -x[1]),
         "latest_push": latest_push,
     }
+    try:
+        all_hist = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}")
+        all_days = sorted(all_hist.get("contributions", []), key=lambda x: x["date"])
+        extra["all_time_contri"] = sum(all_hist.get("total", {}).values())
+        extra["all_time_days"] = all_days
+    except Exception:
+        pass
 
     raw_cal = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}?y=last")
     days = raw_cal.get("contributions", [])
@@ -509,25 +523,27 @@ def generate_heatmap_svg(cal: dict) -> str:
 
 
 def generate_extra_stats_svg(cal: dict, extra: dict) -> str:
-    flat_days = [d for w in cal.get("weeks", []) for d in w.get("contributionDays", [])]
-    active_days = sum(1 for d in flat_days if d.get("contributionCount", 0) > 0)
-    peak_day = max((d.get("contributionCount", 0) for d in flat_days), default=0)
+    all_days = extra.get("all_time_days")
+    if all_days:
+        total_contri = extra.get("all_time_contri", sum(d.get("count", 0) for d in all_days))
+        active_days = sum(1 for d in all_days if d.get("count", 0) > 0)
+        peak_day = max((d.get("count", 0) for d in all_days), default=0)
+        counts = [d.get("count", 0) for d in all_days]
+    else:
+        flat_days = [d for w in cal.get("weeks", []) for d in w.get("contributionDays", [])]
+        total_contri = cal.get("totalContributions", 0)
+        active_days = sum(1 for d in flat_days if d.get("contributionCount", 0) > 0)
+        peak_day = max((d.get("contributionCount", 0) for d in flat_days), default=0)
+        counts = [d.get("contributionCount", 0) for d in flat_days]
 
     longest_streak = 0
     cur = 0
-    for d in flat_days:
-        if d.get("contributionCount", 0) > 0:
+    for c in counts:
+        if c > 0:
             cur += 1
             longest_streak = max(longest_streak, cur)
         else:
             cur = 0
-
-    current_streak = 0
-    for d in reversed(flat_days):
-        if d.get("contributionCount", 0) > 0:
-            current_streak += 1
-        elif current_streak > 0:
-            break
 
     top_langs = extra.get("top_langs", [])
     short_names = {"Jupyter Notebook": "Jupyter"}
@@ -539,7 +555,7 @@ def generate_extra_stats_svg(cal: dict, extra: dict) -> str:
             lang_str = candidate
     lang_str = lang_str or "Python"
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="100%" shape-rendering="crispEdges">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 208" width="100%" shape-rendering="crispEdges">
   <style>
     .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #58a6ff; }}
     .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
@@ -550,52 +566,52 @@ def generate_extra_stats_svg(cal: dict, extra: dict) -> str:
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="4" y="0" width="392" height="200" fill="#30363d"/>
-  <rect x="0" y="4" width="400" height="192" fill="#30363d"/>
-  <rect x="4" y="4" width="392" height="192" fill="#0d1117"/>
+  <rect x="4" y="0" width="392" height="208" fill="#30363d"/>
+  <rect x="0" y="4" width="400" height="200" fill="#30363d"/>
+  <rect x="4" y="4" width="392" height="200" fill="#0d1117"/>
 
   <!-- Top Bar -->
   <rect x="4" y="4" width="392" height="26" fill="#161b22"/>
   <rect x="4" y="30" width="392" height="2" fill="#30363d"/>
   <rect x="14" y="12" width="10" height="10" fill="#3fb950" class="dot"/>
   <text x="32" y="21" class="hdr">TELEMETRY_EXTRA.DAT</text>
-  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #a371f7;">ALL-TIME &amp; 12M</text>
+  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #a371f7;">ALL-TIME</text>
 
   <!-- 2x3 Pixel Stat Tiles -->
-  <rect x="14" y="40" width="118" height="48" fill="#161b22"/>
-  <rect x="14" y="40" width="3" height="48" fill="#58a6ff"/>
-  <text x="24" y="57" class="lbl">REPOSITORIES</text>
-  <text x="24" y="78" class="val" style="fill: #58a6ff;">{extra.get("repos", 0)}</text>
+  <rect x="14" y="42" width="118" height="48" fill="#161b22"/>
+  <rect x="14" y="42" width="3" height="48" fill="#3fb950"/>
+  <text x="24" y="59" class="lbl">TOTAL CONTRI</text>
+  <text x="24" y="80" class="val" style="fill: #3fb950;">{total_contri}</text>
 
-  <rect x="141" y="40" width="118" height="48" fill="#161b22"/>
-  <rect x="141" y="40" width="3" height="48" fill="#a371f7"/>
-  <text x="151" y="57" class="lbl">ACTIVE DAYS</text>
-  <text x="151" y="78" class="val" style="fill: #a371f7;">{active_days}</text>
+  <rect x="141" y="42" width="118" height="48" fill="#161b22"/>
+  <rect x="141" y="42" width="3" height="48" fill="#a371f7"/>
+  <text x="151" y="59" class="lbl">ACTIVE DAYS</text>
+  <text x="151" y="80" class="val" style="fill: #a371f7;">{active_days}</text>
 
-  <rect x="268" y="40" width="118" height="48" fill="#161b22"/>
-  <rect x="268" y="40" width="3" height="48" fill="#f778ba"/>
-  <text x="278" y="57" class="lbl">PEAK DAY</text>
-  <text x="278" y="78" class="val" style="fill: #f778ba;">{peak_day} commits</text>
+  <rect x="268" y="42" width="118" height="48" fill="#161b22"/>
+  <rect x="268" y="42" width="3" height="48" fill="#f778ba"/>
+  <text x="278" y="59" class="lbl">PEAK DAY</text>
+  <text x="278" y="80" class="val" style="fill: #f778ba;">{peak_day} commits</text>
 
-  <rect x="14" y="96" width="118" height="48" fill="#161b22"/>
-  <rect x="14" y="96" width="3" height="48" fill="#3fb950"/>
-  <text x="24" y="113" class="lbl">LONGEST STREAK</text>
-  <text x="24" y="134" class="val" style="fill: #3fb950;">{longest_streak} days</text>
+  <rect x="14" y="100" width="118" height="48" fill="#161b22"/>
+  <rect x="14" y="100" width="3" height="48" fill="#58a6ff"/>
+  <text x="24" y="117" class="lbl">LONGEST STREAK</text>
+  <text x="24" y="138" class="val" style="fill: #58a6ff;">{longest_streak} days</text>
 
-  <rect x="141" y="96" width="118" height="48" fill="#161b22"/>
-  <rect x="141" y="96" width="3" height="48" fill="#f2cc60"/>
-  <text x="151" y="113" class="lbl">TOTAL FORKS</text>
-  <text x="151" y="134" class="val" style="fill: #f2cc60;">{extra.get("forks", 0)}</text>
+  <rect x="141" y="100" width="118" height="48" fill="#161b22"/>
+  <rect x="141" y="100" width="3" height="48" fill="#f2cc60"/>
+  <text x="151" y="117" class="lbl">REPOSITORIES</text>
+  <text x="151" y="138" class="val" style="fill: #f2cc60;">{extra.get("repos", 0)}</text>
 
-  <rect x="268" y="96" width="118" height="48" fill="#161b22"/>
-  <rect x="268" y="96" width="3" height="48" fill="#79c0ff"/>
-  <text x="278" y="113" class="lbl">FOLLOWERS</text>
-  <text x="278" y="134" class="val" style="fill: #79c0ff;">{extra.get("followers", 0)}</text>
+  <rect x="268" y="100" width="118" height="48" fill="#161b22"/>
+  <rect x="268" y="100" width="3" height="48" fill="#79c0ff"/>
+  <text x="278" y="117" class="lbl">TOTAL FORKS</text>
+  <text x="278" y="138" class="val" style="fill: #79c0ff;">{extra.get("forks", 0)}</text>
 
   <!-- Bottom Top Languages Bar -->
-  <rect x="14" y="154" width="372" height="32" fill="#161b22"/>
-  <rect x="14" y="154" width="3" height="32" fill="#58a6ff"/>
-  <text x="24" y="174" class="sub">TOP: {escape(lang_str)}</text>
+  <rect x="14" y="160" width="372" height="32" fill="#161b22"/>
+  <rect x="14" y="160" width="3" height="32" fill="#58a6ff"/>
+  <text x="24" y="180" class="sub">TOP: {escape(lang_str)}</text>
 </svg>
 '''
 
