@@ -39,7 +39,7 @@
 ## 🕹️ Pixel Telemetry & LeetCode
 
 <p align="center">
-  <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&theme=crt&screen_effect=true&pixelate_avatar=true" alt="FANGxPC CRT Pixel Stats" width="49%" />
+  <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true" alt="FANGxPC Pixel Stats" width="49%" />
   <a href="https://leetcode.com/u/FANGxPC/">
     <img src="https://leetcard.jacoblin.cool/FANGxPC?theme=dark&font=Silkscreen&ext=activity" alt="FANGxPC LeetCode Stats" width="49%" />
   </a>
@@ -47,17 +47,17 @@
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=FANGxPC&theme=tokyonight&hide_border=true&background=0D1117&ring=A371F7&fire=F778BA&currStreakLabel=58A6FF&cache_seconds=86400" alt="FANGxPC GitHub Streak" width="49%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=FANGxPC&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&langs_count=8" alt="FANGxPC Top Languages" width="49%" />
+  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=FANGxPC&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&langs_count=8" alt="FANGxPC Top Languages" width="49%" />
 </p>
 
 <details>
   <summary>🏆 <b>Open Extended Telemetry: Activity Graph, Trophies &amp; Snake</b></summary>
   <br/>
   <p align="center">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=FANGxPC&bg_color=0d1117&color=58a6ff&line=a371f7&point=f778ba&area=true&area_color=a371f7&hide_border=true&custom_title=Contribution%20Telemetry" alt="FANGxPC Activity Graph" width="100%" />
+    <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=FANGxPC&theme=tokyonight" alt="FANGxPC Activity Summary" width="100%" />
   </p>
   <p align="center">
-    <img src="https://github-profile-trophy.vercel.app/?username=FANGxPC&theme=tokyonight&no-frame=false&column=7&margin-w=6&margin-h=6" alt="FANGxPC GitHub Trophies" />
+    <img src="https://github-profile-trophy-rust.vercel.app/?username=FANGxPC&theme=tokyonight&no-frame=false&column=7&margin-w=6&margin-h=6" alt="FANGxPC GitHub Trophies" />
   </p>
   <!-- After running the "Generate Contribution Snake" workflow once on GitHub Actions, uncomment below:
   <p align="center">
