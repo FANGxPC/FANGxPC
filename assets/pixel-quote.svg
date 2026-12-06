@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 122" width="100%" shape-rendering="crispEdges">
+  <style>
+    .hdr { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #a371f7; }
+    .q-text { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6edf3; }
+    .author { font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #58a6ff; }
+    .eye { animation: blinkEye 2.6s steps(1, end) infinite; }
+    .tri { animation: bounce 1s steps(2, end) infinite; }
+    @keyframes blinkEye { 0%, 88%, 100% { opacity: 1; } 90%, 96% { opacity: 0.15; } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(3px); } }
+  </style>
+
+  <!-- Stepped Pixel RPG Dialogue Frame -->
+  <rect x="8" y="0" width="804" height="122" fill="#30363d"/>
+  <rect x="0" y="8" width="820" height="106" fill="#30363d"/>
+  <rect x="8" y="4" width="804" height="114" fill="#161b22"/>
+  <rect x="4" y="8" width="812" height="106" fill="#161b22"/>
+  <rect x="12" y="12" width="796" height="98" fill="#0d1117"/>
+
+  <!-- Corner Pixel Rivets -->
+  <rect x="16" y="16" width="6" height="6" fill="#a371f7"/>
+  <rect x="798" y="16" width="6" height="6" fill="#a371f7"/>
+  <rect x="16" y="100" width="6" height="6" fill="#58a6ff"/>
+  <rect x="798" y="100" width="6" height="6" fill="#58a6ff"/>
+
+  <!-- Left Pixel Oracle Portrait -->
+  <rect x="26" y="24" width="74" height="74" fill="#30363d"/>
+  <rect x="28" y="26" width="70" height="70" fill="#161b22"/>
+  <g transform="translate(39, 36)">
+    <rect x="20" y="0" width="8" height="4" fill="#f778ba"/>
+    <rect x="22" y="4" width="4" height="4" fill="#8b949e"/>
+    <rect x="8" y="8" width="32" height="26" fill="#a371f7"/>
+    <rect x="12" y="13" width="24" height="14" fill="#0d1117"/>
+    <rect x="16" y="17" width="5" height="6" fill="#58a6ff" class="eye"/>
+    <rect x="27" y="17" width="5" height="6" fill="#58a6ff" class="eye"/>
+    <rect x="18" y="34" width="12" height="6" fill="#6e40c9"/>
+    <rect x="12" y="40" width="24" height="10" fill="#58a6ff"/>
+  </g>
+
+  <!-- Dialogue Header -->
+  <text x="116" y="30" class="hdr">WISDOM_LOG.RPG // DAILY BYTE</text>
+  <rect x="116" y="35" width="676" height="1" fill="#21262d"/>
+
+  <!-- Pixel Open Quote Sprite -->
+  <rect x="114" y="46" width="4" height="8" fill="#f778ba"/>
+  <rect x="120" y="46" width="4" height="8" fill="#f778ba"/>
+
+  <text x="128" y="54" class="q-text">I just had to take the hypertext idea and connect it to the TCP and DNS ideas and</text><text x="128" y="71" class="q-text">— ta-da!— the World Wide Web.</text>
+
+  <!-- Author & Bouncing RPG Next Triangle -->
+  <text x="768" y="102" text-anchor="end" class="author">- Tim Berners-Lee</text>
+  <g class="tri" transform="translate(778, 92)">
+    <rect x="0" y="0" width="10" height="3" fill="#3fb950"/>
+    <rect x="2" y="3" width="6" height="3" fill="#3fb950"/>
+    <rect x="4" y="6" width="2" height="2" fill="#3fb950"/>
+  </g>
+</svg>

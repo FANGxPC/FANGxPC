@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generate 8-bit pixel-art SVGs for greeting, pinned repos, and contribution heatmap."""
 
+import html as html_lib
 import json
 import os
+import random
 import re
 import textwrap
 import urllib.request
@@ -536,6 +538,106 @@ def generate_extra_stats_svg(cal: dict, extra: dict) -> str:
 '''
 
 
+FALLBACK_QUOTES = [
+    ("Simplicity is prerequisite for reliability.", "Edsger W. Dijkstra"),
+    ("Programs must be written for people to read, and only incidentally for machines to execute.", "Harold Abelson"),
+    ("Talk is cheap. Show me the code.", "Linus Torvalds"),
+    ("First, solve the problem. Then, write the code.", "John Johnson"),
+    ("The best way to predict the future is to invent it.", "Alan Kay"),
+]
+
+
+def fetch_quote() -> tuple[str, str]:
+    try:
+        req = urllib.request.Request(
+            "https://quotes-github-readme.vercel.app/api?type=horizontal",
+            headers={"User-Agent": "FANGxPC-PixelSync"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            svg = resp.read().decode("utf-8", "ignore")
+        q_m = re.search(r"<h3>(.*?)</h3>", svg, re.DOTALL)
+        a_m = re.search(r"<p>(.*?)</p>", svg, re.DOTALL)
+        if q_m and a_m:
+            q = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", "", q_m.group(1))).split())
+            a = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", "", a_m.group(1))).split()).lstrip("- ").strip()
+            if q and a and len(q) <= 210:
+                return q, a
+    except Exception:
+        pass
+    return random.choice(FALLBACK_QUOTES)
+
+
+def generate_pixel_quote_svg(quote: str, author: str) -> str:
+    lines = textwrap.wrap(quote, width=82)[:3]
+    if len(textwrap.wrap(quote, width=82)) > 3:
+        lines[-1] = lines[-1][:78].rstrip() + "..."
+
+    line_svgs = []
+    y = 54
+    for ln in lines:
+        line_svgs.append(f'<text x="128" y="{y}" class="q-text">{escape(ln)}</text>')
+        y += 17
+
+    height = 122
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {height}" width="100%" shape-rendering="crispEdges">
+  <style>
+    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #a371f7; }}
+    .q-text {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6edf3; }}
+    .author {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #58a6ff; }}
+    .eye {{ animation: blinkEye 2.6s steps(1, end) infinite; }}
+    .tri {{ animation: bounce 1s steps(2, end) infinite; }}
+    @keyframes blinkEye {{ 0%, 88%, 100% {{ opacity: 1; }} 90%, 96% {{ opacity: 0.15; }} }}
+    @keyframes bounce {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(3px); }} }}
+  </style>
+
+  <!-- Stepped Pixel RPG Dialogue Frame -->
+  <rect x="8" y="0" width="804" height="{height}" fill="#30363d"/>
+  <rect x="0" y="8" width="820" height="{height - 16}" fill="#30363d"/>
+  <rect x="8" y="4" width="804" height="{height - 8}" fill="#161b22"/>
+  <rect x="4" y="8" width="812" height="{height - 16}" fill="#161b22"/>
+  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0d1117"/>
+
+  <!-- Corner Pixel Rivets -->
+  <rect x="16" y="16" width="6" height="6" fill="#a371f7"/>
+  <rect x="798" y="16" width="6" height="6" fill="#a371f7"/>
+  <rect x="16" y="{height - 22}" width="6" height="6" fill="#58a6ff"/>
+  <rect x="798" y="{height - 22}" width="6" height="6" fill="#58a6ff"/>
+
+  <!-- Left Pixel Oracle Portrait -->
+  <rect x="26" y="24" width="74" height="74" fill="#30363d"/>
+  <rect x="28" y="26" width="70" height="70" fill="#161b22"/>
+  <g transform="translate(39, 36)">
+    <rect x="20" y="0" width="8" height="4" fill="#f778ba"/>
+    <rect x="22" y="4" width="4" height="4" fill="#8b949e"/>
+    <rect x="8" y="8" width="32" height="26" fill="#a371f7"/>
+    <rect x="12" y="13" width="24" height="14" fill="#0d1117"/>
+    <rect x="16" y="17" width="5" height="6" fill="#58a6ff" class="eye"/>
+    <rect x="27" y="17" width="5" height="6" fill="#58a6ff" class="eye"/>
+    <rect x="18" y="34" width="12" height="6" fill="#6e40c9"/>
+    <rect x="12" y="40" width="24" height="10" fill="#58a6ff"/>
+  </g>
+
+  <!-- Dialogue Header -->
+  <text x="116" y="30" class="hdr">WISDOM_LOG.RPG // DAILY BYTE</text>
+  <rect x="116" y="35" width="676" height="1" fill="#21262d"/>
+
+  <!-- Pixel Open Quote Sprite -->
+  <rect x="114" y="46" width="4" height="8" fill="#f778ba"/>
+  <rect x="120" y="46" width="4" height="8" fill="#f778ba"/>
+
+  {"".join(line_svgs)}
+
+  <!-- Author & Bouncing RPG Next Triangle -->
+  <text x="768" y="102" text-anchor="end" class="author">- {escape(author)}</text>
+  <g class="tri" transform="translate(778, 92)">
+    <rect x="0" y="0" width="10" height="3" fill="#3fb950"/>
+    <rect x="2" y="3" width="6" height="3" fill="#3fb950"/>
+    <rect x="4" y="6" width="2" height="2" fill="#3fb950"/>
+  </g>
+</svg>
+'''
+
+
 def update_readme_pins(pins: list[dict]) -> None:
     if not os.path.exists(README_PATH):
         return
@@ -589,8 +691,12 @@ def main() -> None:
     with open(os.path.join(ASSETS_DIR, "pixel-stats-extra.svg"), "w", encoding="utf-8") as f:
         f.write(generate_extra_stats_svg(cal, extra))
 
+    quote, author = fetch_quote()
+    with open(os.path.join(ASSETS_DIR, "pixel-quote.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_pixel_quote_svg(quote, author))
+
     update_readme_pins(pins[:6])
-    print(f"Generated pixel-greeting.svg, {len(pins[:6])} pin SVGs, pixel-heatmap.svg, and pixel-stats-extra.svg ({cal.get('totalContributions', 0)} contributions)")
+    print(f"Generated pixel-greeting.svg, {len(pins[:6])} pin SVGs, pixel-heatmap.svg, pixel-stats-extra.svg, and pixel-quote.svg ({cal.get('totalContributions', 0)} contributions)")
 
 
 if __name__ == "__main__":

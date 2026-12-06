@@ -128,9 +128,7 @@
 </details>
 
 <p align="center">
-  <a href="https://github.com/piyushsuthar/github-readme-quotes">
-    <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dynamic Dev Quote" />
-  </a>
+  <img src="./assets/pixel-quote.svg" alt="Dynamic Pixel Art Dev Quote" width="100%" />
 </p>
 
 <p align="center">
