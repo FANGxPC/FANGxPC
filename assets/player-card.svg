@@ -35,7 +35,6 @@
   <rect x="40" y="20" width="10" height="10" fill="#f2cc60"/>
   <rect x="56" y="20" width="10" height="10" fill="#3fb950"/>
   <text x="80" y="29" class="subtitle">fangxpc@genai: ~/profile.sh</text>
-  <text x="794" y="29" text-anchor="end" class="stat-label" style="fill: #58a6ff;">VIT VELLORE · M.TECH CSE</text>
 
   <!-- Left Pixel Workstation Stage -->
   <rect x="24" y="52" width="176" height="166" fill="#161b22"/>
