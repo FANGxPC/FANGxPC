@@ -13,10 +13,10 @@
   <rect x="12" y="12" width="796" height="98" fill="#0e1418"/>
 
   <!-- Corner Pixel Rivets -->
-  <rect x="16" y="16" width="6" height="6" fill="#c9ab78"/>
-  <rect x="798" y="16" width="6" height="6" fill="#7e89bd"/>
-  <rect x="16" y="100" width="6" height="6" fill="#6fa8a6"/>
-  <rect x="798" y="100" width="6" height="6" fill="#68b88e"/>
+  <rect x="16" y="16" width="6" height="6" fill="#d4a07d"/>
+  <rect x="798" y="16" width="6" height="6" fill="#afa2d4"/>
+  <rect x="16" y="100" width="6" height="6" fill="#84b6cf"/>
+  <rect x="798" y="100" width="6" height="6" fill="#8cc4a2"/>
 
   <!-- Left Pixel Open Tome / Journal Portrait -->
   <rect x="26" y="24" width="74" height="74" fill="#2a363b"/>

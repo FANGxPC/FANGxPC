@@ -14,9 +14,9 @@
   <!-- Title Strip -->
   <rect x="12" y="12" width="796" height="24" fill="#141c21"/>
   <rect x="12" y="36" width="796" height="2" fill="#2a363b"/>
-  <rect x="24" y="19" width="10" height="10" fill="#68b88e"/>
-  <text x="44" y="28" class="hdr" fill="#7cb5b2">CONTRIBUTION_MATRIX.DAT</text>
-  <text x="794" y="28" text-anchor="end" class="hdr" fill="#d8e2e6">432 CONTRIBUTIONS (LAST 12M)</text>
+  <rect x="24" y="19" width="10" height="10" fill="#39d353"/>
+  <text x="44" y="28" class="hdr" fill="#3ee0cc">CONTRIBUTION_MATRIX.DAT</text>
+  <text x="794" y="28" text-anchor="end" class="hdr" fill="#f5c256">432 CONTRIBUTIONS (LAST 12M)</text>
 
   <!-- Day Labels -->
   <text x="18" y="81" class="lbl">MON</text>
