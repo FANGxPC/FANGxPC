@@ -52,9 +52,7 @@
   <img src="./assets/pixel-divider.svg" alt="divider" width="100%" />
 </p>
 
-<p>
-  <img src="./assets/heading-pins.svg" alt="Pinned Repositories" width="100%" />
-</p>
+## 📌 Pinned Repositories
 
 <!-- PINNED_REPOS:START -->
 <p align="center">

@@ -1198,7 +1198,6 @@ def main() -> None:
 
     headings = [
         ("heading-tech.svg", "TECH STACK", "#a371f7", "tech"),
-        ("heading-pins.svg", "PINNED REPOSITORIES", "#58a6ff", "pins"),
         ("heading-telemetry.svg", "TELEMETRY & LEETCODE", "#3fb950", "telemetry"),
     ]
     for fname, htitle, hclr, hkey in headings:
