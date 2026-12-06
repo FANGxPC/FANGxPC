@@ -878,7 +878,17 @@ HEADING_ICONS = {
         "0100000000",
         "1000000000",
     ],
-    "telemetry": [
+    "heatmap": [
+        "1111111111",
+        "1000000001",
+        "1011011011",
+        "1011011011",
+        "1000000001",
+        "1011011011",
+        "1011011011",
+        "1111111111",
+    ],
+    "stats": [
         "0000001100",
         "0000001100",
         "0001101100",
@@ -1108,6 +1118,82 @@ def generate_pixel_langs_svg(lang_bytes: list[tuple[str, int]]) -> str:
 '''
 
 
+def generate_github_addon_svg(cal: dict, extra: dict) -> str:
+    all_days = extra.get("all_time_days")
+    if all_days:
+        total_contri = extra.get("all_time_contri", sum(d.get("count", 0) for d in all_days))
+        active_days = sum(1 for d in all_days if d.get("count", 0) > 0)
+        peak_day = max((d.get("count", 0) for d in all_days), default=0)
+        counts = [d.get("count", 0) for d in all_days]
+    else:
+        flat_days = [d for w in cal.get("weeks", []) for d in w.get("contributionDays", [])]
+        total_contri = cal.get("totalContributions", 0)
+        active_days = sum(1 for d in flat_days if d.get("contributionCount", 0) > 0)
+        peak_day = max((d.get("contributionCount", 0) for d in flat_days), default=0)
+        counts = [d.get("contributionCount", 0) for d in flat_days]
+
+    longest_streak = 0
+    cur = 0
+    for c in counts:
+        if c > 0:
+            cur += 1
+            longest_streak = max(longest_streak, cur)
+        else:
+            cur = 0
+
+    top_langs = extra.get("top_langs", [])
+    short_names = {"Jupyter Notebook": "Jupyter"}
+    parts = [short_names.get(name, name) for name, _ in top_langs[:4]]
+    lang_str = " · ".join(parts) or "Python"
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 196" width="100%" shape-rendering="crispEdges">
+  <style>
+    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #58a6ff; }}
+    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #8b949e; }}
+    .val {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6edf3; }}
+    .dot {{ animation: gl 2s steps(2, end) infinite; }}
+    @keyframes gl {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+  </style>
+
+  <!-- Stepped Pixel Frame -->
+  <rect x="4" y="0" width="392" height="196" fill="#30363d"/>
+  <rect x="0" y="4" width="400" height="188" fill="#30363d"/>
+  <rect x="4" y="4" width="392" height="188" fill="#0d1117"/>
+
+  <!-- Header -->
+  <rect x="4" y="4" width="392" height="26" fill="#161b22"/>
+  <rect x="4" y="30" width="392" height="2" fill="#30363d"/>
+  <rect x="14" y="12" width="10" height="10" fill="#3fb950" class="dot"/>
+  <text x="32" y="21" class="hdr">GITHUB ACTIVITY SUMMARY</text>
+  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #a371f7; font-size: 11px;">ALL-TIME</text>
+
+  <!-- Key-Value Stat Rows -->
+  <text x="18" y="54" class="lbl">All-Time Contributions</text>
+  <text x="382" y="54" text-anchor="end" class="val" style="fill: #3fb950;">{total_contri}</text>
+  <rect x="18" y="62" width="364" height="1" fill="#161b22"/>
+
+  <text x="18" y="80" class="lbl">Public Repositories</text>
+  <text x="382" y="80" text-anchor="end" class="val" style="fill: #58a6ff;">{extra.get("repos", 0)}</text>
+  <rect x="18" y="88" width="364" height="1" fill="#161b22"/>
+
+  <text x="18" y="106" class="lbl">Active Coding Days</text>
+  <text x="382" y="106" text-anchor="end" class="val" style="fill: #a371f7;">{active_days}</text>
+  <rect x="18" y="114" width="364" height="1" fill="#161b22"/>
+
+  <text x="18" y="132" class="lbl">Longest Streak / Peak Day</text>
+  <text x="382" y="132" text-anchor="end" class="val" style="fill: #f778ba;">{longest_streak}d / {peak_day} commits</text>
+  <rect x="18" y="140" width="364" height="1" fill="#161b22"/>
+
+  <text x="18" y="158" class="lbl">Total Forks / Followers</text>
+  <text x="382" y="158" text-anchor="end" class="val" style="fill: #f2cc60;">{extra.get("forks", 0)} / {extra.get("followers", 0)}</text>
+  <rect x="18" y="166" width="364" height="1" fill="#161b22"/>
+
+  <text x="18" y="182" class="lbl">Primary Stack</text>
+  <text x="382" y="182" text-anchor="end" class="val" style="fill: #79c0ff; font-size: 11px;">{escape(lang_str)}</text>
+</svg>
+'''
+
+
 def update_readme_pins(pins: list[dict]) -> None:
     if not os.path.exists(README_PATH):
         return
@@ -1197,10 +1283,14 @@ def main() -> None:
         with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:
             f.write(generate_pixel_button_svg(lbl, clr, ikey, fg))
 
+    with open(os.path.join(ASSETS_DIR, "pixel-github-addon.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_github_addon_svg(cal, extra))
+
     headings = [
         ("heading-tech.svg", "TECH STACK", "#a371f7", "tech"),
         ("heading-pins.svg", "PINNED REPOSITORIES", "#ff7b72", "pins"),
-        ("heading-telemetry.svg", "TELEMETRY & LEETCODE", "#3fb950", "telemetry"),
+        ("heading-heatmap.svg", "CONTRIBUTION HEATMAP", "#3fb950", "heatmap"),
+        ("heading-stats.svg", "GITHUB & LEETCODE STATS", "#58a6ff", "stats"),
     ]
     for fname, htitle, hclr, hkey in headings:
         with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:

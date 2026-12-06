@@ -94,17 +94,27 @@
 </p>
 
 <p>
-  <img src="./assets/heading-telemetry.svg" alt="Telemetry &amp; LeetCode" width="100%" />
+  <img src="./assets/heading-heatmap.svg" alt="Contribution Heatmap" width="100%" />
 </p>
 
 <p align="center">
   <img src="./assets/pixel-heatmap.svg" alt="FANGxPC Pixel Art Contribution Heatmap" width="100%" />
 </p>
 
+<p align="center">
+  <img src="./assets/pixel-divider.svg" alt="divider" width="100%" />
+</p>
+
+<p>
+  <img src="./assets/heading-stats.svg" alt="GitHub &amp; LeetCode Stats" width="100%" />
+</p>
+
 <table>
   <tr>
     <td width="50%" align="center" valign="middle">
       <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true&include_all_commits=true&hide=rank,contributions" alt="FANGxPC Pixel Stats" width="100%" />
+      <br/><br/>
+      <img src="./assets/pixel-github-addon.svg" alt="FANGxPC GitHub Activity Summary" width="100%" />
     </td>
     <td width="50%" align="center" valign="middle">
       <a href="https://leetcode.com/u/FANGxPC/">
