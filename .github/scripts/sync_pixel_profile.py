@@ -72,12 +72,22 @@ def http_json(url: str, data: bytes | None = None, headers: dict | None = None) 
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_github_data() -> tuple[list[dict], dict]:
+def fetch_github_data() -> tuple[list[dict], dict, dict]:
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if token:
         query = """
         query($login: String!) {
           user(login: $login) {
+            followers { totalCount }
+            following { totalCount }
+            repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+              totalCount
+              nodes {
+                stargazerCount
+                forkCount
+                primaryLanguage { name }
+              }
+            }
             pinnedItems(first: 6, types: REPOSITORY) {
               nodes {
                 ... on Repository {
@@ -91,6 +101,7 @@ def fetch_github_data() -> tuple[list[dict], dict]:
               }
             }
             contributionsCollection {
+              totalPullRequestReviewContributions
               contributionCalendar {
                 totalContributions
                 weeks {
@@ -130,7 +141,20 @@ def fetch_github_data() -> tuple[list[dict], dict]:
                 }
             )
         cal = user["contributionsCollection"]["contributionCalendar"]
-        return pins, cal
+        repo_nodes = user["repositories"]["nodes"]
+        lang_counts = {}
+        for r in repo_nodes:
+            l = (r.get("primaryLanguage") or {}).get("name")
+            if l:
+                lang_counts[l] = lang_counts.get(l, 0) + 1
+        extra = {
+            "repos": user["repositories"]["totalCount"],
+            "followers": user["followers"]["totalCount"],
+            "forks": sum(r.get("forkCount", 0) for r in repo_nodes),
+            "reviews": user["contributionsCollection"].get("totalPullRequestReviewContributions", 0),
+            "top_langs": sorted(lang_counts.items(), key=lambda x: -x[1])[:4],
+        }
+        return pins, cal, extra
 
     # Public REST fallback (for local runs without GITHUB_TOKEN)
     pins = []
@@ -159,6 +183,24 @@ def fetch_github_data() -> tuple[list[dict], dict]:
                 }
             )
 
+    u_info = http_json(f"https://api.github.com/users/{USERNAME}")
+    all_repos = http_json(f"https://api.github.com/users/{USERNAME}/repos?per_page=100")
+    lang_counts = {}
+    forks_sum = 0
+    for r in all_repos:
+        if not r.get("fork"):
+            forks_sum += r.get("forks_count", 0)
+            l = r.get("language")
+            if l:
+                lang_counts[l] = lang_counts.get(l, 0) + 1
+    extra = {
+        "repos": u_info.get("public_repos", len(all_repos)),
+        "followers": u_info.get("followers", 0),
+        "forks": forks_sum,
+        "reviews": 0,
+        "top_langs": sorted(lang_counts.items(), key=lambda x: -x[1])[:4],
+    }
+
     raw_cal = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}?y=last")
     days = raw_cal.get("contributions", [])
     total = raw_cal.get("total", {}).get("lastYear", sum(d.get("count", 0) for d in days))
@@ -185,7 +227,7 @@ def fetch_github_data() -> tuple[list[dict], dict]:
             }
         )
     cal = {"totalContributions": total, "weeks": weeks}
-    return pins, cal
+    return pins, cal, extra
 
 
 def generate_pixel_greeting() -> str:
@@ -402,6 +444,98 @@ def generate_heatmap_svg(cal: dict) -> str:
 '''
 
 
+def generate_extra_stats_svg(cal: dict, extra: dict) -> str:
+    flat_days = [d for w in cal.get("weeks", []) for d in w.get("contributionDays", [])]
+    active_days = sum(1 for d in flat_days if d.get("contributionCount", 0) > 0)
+    peak_day = max((d.get("contributionCount", 0) for d in flat_days), default=0)
+
+    longest_streak = 0
+    cur = 0
+    for d in flat_days:
+        if d.get("contributionCount", 0) > 0:
+            cur += 1
+            longest_streak = max(longest_streak, cur)
+        else:
+            cur = 0
+
+    current_streak = 0
+    for d in reversed(flat_days):
+        if d.get("contributionCount", 0) > 0:
+            current_streak += 1
+        elif current_streak > 0:
+            break
+
+    top_langs = extra.get("top_langs", [])
+    short_names = {"Jupyter Notebook": "Jupyter"}
+    parts = [f"{short_names.get(name, name)} ({cnt})" for name, cnt in top_langs[:4]]
+    lang_str = ""
+    for p in parts:
+        candidate = f"{lang_str} · {p}" if lang_str else p
+        if len(candidate) <= 50:
+            lang_str = candidate
+    lang_str = lang_str or "Python"
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="100%" shape-rendering="crispEdges">
+  <style>
+    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #58a6ff; }}
+    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
+    .val {{ font-family: 'Courier New', Courier, monospace; font-size: 15px; font-weight: 700; fill: #e6edf3; }}
+    .sub {{ font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #c9d1d9; }}
+    .dot {{ animation: glow 2s steps(2, end) infinite; }}
+    @keyframes glow {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+  </style>
+
+  <!-- Stepped Pixel Frame -->
+  <rect x="4" y="0" width="392" height="200" fill="#30363d"/>
+  <rect x="0" y="4" width="400" height="192" fill="#30363d"/>
+  <rect x="4" y="4" width="392" height="192" fill="#0d1117"/>
+
+  <!-- Top Bar -->
+  <rect x="4" y="4" width="392" height="26" fill="#161b22"/>
+  <rect x="4" y="30" width="392" height="2" fill="#30363d"/>
+  <rect x="14" y="12" width="10" height="10" fill="#3fb950" class="dot"/>
+  <text x="32" y="21" class="hdr">TELEMETRY_EXTRA.DAT</text>
+  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #a371f7;">ALL-TIME &amp; 12M</text>
+
+  <!-- 2x3 Pixel Stat Tiles -->
+  <rect x="14" y="40" width="118" height="48" fill="#161b22"/>
+  <rect x="14" y="40" width="3" height="48" fill="#58a6ff"/>
+  <text x="24" y="57" class="lbl">REPOSITORIES</text>
+  <text x="24" y="78" class="val" style="fill: #58a6ff;">{extra.get("repos", 0)}</text>
+
+  <rect x="141" y="40" width="118" height="48" fill="#161b22"/>
+  <rect x="141" y="40" width="3" height="48" fill="#a371f7"/>
+  <text x="151" y="57" class="lbl">ACTIVE DAYS</text>
+  <text x="151" y="78" class="val" style="fill: #a371f7;">{active_days}</text>
+
+  <rect x="268" y="40" width="118" height="48" fill="#161b22"/>
+  <rect x="268" y="40" width="3" height="48" fill="#f778ba"/>
+  <text x="278" y="57" class="lbl">PEAK DAY</text>
+  <text x="278" y="78" class="val" style="fill: #f778ba;">{peak_day} commits</text>
+
+  <rect x="14" y="96" width="118" height="48" fill="#161b22"/>
+  <rect x="14" y="96" width="3" height="48" fill="#3fb950"/>
+  <text x="24" y="113" class="lbl">LONGEST STREAK</text>
+  <text x="24" y="134" class="val" style="fill: #3fb950;">{longest_streak} days</text>
+
+  <rect x="141" y="96" width="118" height="48" fill="#161b22"/>
+  <rect x="141" y="96" width="3" height="48" fill="#f2cc60"/>
+  <text x="151" y="113" class="lbl">TOTAL FORKS</text>
+  <text x="151" y="134" class="val" style="fill: #f2cc60;">{extra.get("forks", 0)}</text>
+
+  <rect x="268" y="96" width="118" height="48" fill="#161b22"/>
+  <rect x="268" y="96" width="3" height="48" fill="#79c0ff"/>
+  <text x="278" y="113" class="lbl">FOLLOWERS</text>
+  <text x="278" y="134" class="val" style="fill: #79c0ff;">{extra.get("followers", 0)}</text>
+
+  <!-- Bottom Top Languages Bar -->
+  <rect x="14" y="154" width="372" height="32" fill="#161b22"/>
+  <rect x="14" y="154" width="3" height="32" fill="#58a6ff"/>
+  <text x="24" y="174" class="sub">TOP: {escape(lang_str)}</text>
+</svg>
+'''
+
+
 def update_readme_pins(pins: list[dict]) -> None:
     if not os.path.exists(README_PATH):
         return
@@ -440,7 +574,7 @@ def update_readme_pins(pins: list[dict]) -> None:
 
 def main() -> None:
     os.makedirs(ASSETS_DIR, exist_ok=True)
-    pins, cal = fetch_github_data()
+    pins, cal, extra = fetch_github_data()
 
     with open(os.path.join(ASSETS_DIR, "pixel-greeting.svg"), "w", encoding="utf-8") as f:
         f.write(generate_pixel_greeting())
@@ -452,8 +586,11 @@ def main() -> None:
     with open(os.path.join(ASSETS_DIR, "pixel-heatmap.svg"), "w", encoding="utf-8") as f:
         f.write(generate_heatmap_svg(cal))
 
+    with open(os.path.join(ASSETS_DIR, "pixel-stats-extra.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_extra_stats_svg(cal, extra))
+
     update_readme_pins(pins[:6])
-    print(f"Generated pixel-greeting.svg, {len(pins[:6])} pin SVGs, and pixel-heatmap.svg ({cal.get('totalContributions', 0)} contributions)")
+    print(f"Generated pixel-greeting.svg, {len(pins[:6])} pin SVGs, pixel-heatmap.svg, and pixel-stats-extra.svg ({cal.get('totalContributions', 0)} contributions)")
 
 
 if __name__ == "__main__":

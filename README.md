@@ -94,12 +94,14 @@
 
 <table>
   <tr>
-    <td width="53%" align="center" valign="middle">
-      <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true&include_all_commits=true" alt="FANGxPC Pixel Stats" width="100%" />
+    <td width="50%" align="center" valign="middle">
+      <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true&include_all_commits=true&hide=rank" alt="FANGxPC Pixel Stats" width="100%" />
+      <br/><br/>
+      <img src="./assets/pixel-stats-extra.svg" alt="FANGxPC Extended Pixel Telemetry" width="100%" />
     </td>
-    <td width="47%" align="center" valign="middle">
+    <td width="50%" align="center" valign="middle">
       <a href="https://leetcode.com/u/FANGxPC/">
-        <img src="https://leetcard.jacoblin.cool/FANGxPC?theme=dark&font=Silkscreen" alt="FANGxPC LeetCode Stats" width="100%" />
+        <img src="https://leetcard.jacoblin.cool/FANGxPC?theme=dark&font=Silkscreen&ext=activity" alt="FANGxPC LeetCode Stats" width="100%" />
       </a>
     </td>
   </tr>

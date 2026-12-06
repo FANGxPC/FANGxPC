@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="100%" shape-rendering="crispEdges">
+  <style>
+    .hdr { font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #58a6ff; }
+    .lbl { font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }
+    .val { font-family: 'Courier New', Courier, monospace; font-size: 15px; font-weight: 700; fill: #e6edf3; }
+    .sub { font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #c9d1d9; }
+    .dot { animation: glow 2s steps(2, end) infinite; }
+    @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  </style>
+
+  <!-- Stepped Pixel Frame -->
+  <rect x="4" y="0" width="392" height="200" fill="#30363d"/>
+  <rect x="0" y="4" width="400" height="192" fill="#30363d"/>
+  <rect x="4" y="4" width="392" height="192" fill="#0d1117"/>
+
+  <!-- Top Bar -->
+  <rect x="4" y="4" width="392" height="26" fill="#161b22"/>
+  <rect x="4" y="30" width="392" height="2" fill="#30363d"/>
+  <rect x="14" y="12" width="10" height="10" fill="#3fb950" class="dot"/>
+  <text x="32" y="21" class="hdr">TELEMETRY_EXTRA.DAT</text>
+  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #a371f7;">ALL-TIME &amp; 12M</text>
+
+  <!-- 2x3 Pixel Stat Tiles -->
+  <rect x="14" y="40" width="118" height="48" fill="#161b22"/>
+  <rect x="14" y="40" width="3" height="48" fill="#58a6ff"/>
+  <text x="24" y="57" class="lbl">REPOSITORIES</text>
+  <text x="24" y="78" class="val" style="fill: #58a6ff;">23</text>
+
+  <rect x="141" y="40" width="118" height="48" fill="#161b22"/>
+  <rect x="141" y="40" width="3" height="48" fill="#a371f7"/>
+  <text x="151" y="57" class="lbl">ACTIVE DAYS</text>
+  <text x="151" y="78" class="val" style="fill: #a371f7;">110</text>
+
+  <rect x="268" y="40" width="118" height="48" fill="#161b22"/>
+  <rect x="268" y="40" width="3" height="48" fill="#f778ba"/>
+  <text x="278" y="57" class="lbl">PEAK DAY</text>
+  <text x="278" y="78" class="val" style="fill: #f778ba;">32 commits</text>
+
+  <rect x="14" y="96" width="118" height="48" fill="#161b22"/>
+  <rect x="14" y="96" width="3" height="48" fill="#3fb950"/>
+  <text x="24" y="113" class="lbl">LONGEST STREAK</text>
+  <text x="24" y="134" class="val" style="fill: #3fb950;">9 days</text>
+
+  <rect x="141" y="96" width="118" height="48" fill="#161b22"/>
+  <rect x="141" y="96" width="3" height="48" fill="#f2cc60"/>
+  <text x="151" y="113" class="lbl">TOTAL FORKS</text>
+  <text x="151" y="134" class="val" style="fill: #f2cc60;">5</text>
+
+  <rect x="268" y="96" width="118" height="48" fill="#161b22"/>
+  <rect x="268" y="96" width="3" height="48" fill="#79c0ff"/>
+  <text x="278" y="113" class="lbl">FOLLOWERS</text>
+  <text x="278" y="134" class="val" style="fill: #79c0ff;">3</text>
+
+  <!-- Bottom Top Languages Bar -->
+  <rect x="14" y="154" width="372" height="32" fill="#161b22"/>
+  <rect x="14" y="154" width="3" height="32" fill="#58a6ff"/>
+  <text x="24" y="174" class="sub">TOP: Python (11) · TypeScript (3) · C (2) · Jupyter (2)</text>
+</svg>
