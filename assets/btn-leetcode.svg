@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 28" width="135" height="28" shape-rendering="crispEdges">
   <!-- Stepped 8-bit Pixel Button Frame -->
-  <rect x="2" y="0" width="131" height="28" fill="#d4a25e"/>
-  <rect x="0" y="2" width="135" height="24" fill="#d4a25e"/>
-  <rect x="2" y="2" width="32" height="24" fill="#d4a25e"/>
+  <rect x="2" y="0" width="131" height="28" fill="#eba63f"/>
+  <rect x="0" y="2" width="135" height="24" fill="#eba63f"/>
+  <rect x="2" y="2" width="32" height="24" fill="#eba63f"/>
   <rect x="34" y="2" width="99" height="24" fill="#12232b"/>
   <rect x="34" y="24" width="99" height="2" fill="#0c171c"/>
   

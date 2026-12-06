@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 14" width="100%" height="14" shape-rendering="crispEdges">
-  <!-- Calm moonlit-desk pixel divider matching Kirokaze banner -->
-  <rect x="40" y="6" width="100" height="2" fill="#12232b"/>
-  <rect x="140" y="6" width="212" height="2" fill="#233c46"/>
-  <rect x="352" y="6" width="24" height="2" fill="#28666a"/>
-  <rect x="386" y="5" width="4" height="4" fill="#5ec8be"/>
-  <rect x="398" y="5" width="4" height="4" fill="#6f80ff"/>
-  <rect x="410" y="5" width="4" height="4" fill="#df5d63"/>
-  <rect x="422" y="5" width="4" height="4" fill="#d9b482"/>
-  <rect x="436" y="6" width="24" height="2" fill="#28666a"/>
-  <rect x="460" y="6" width="220" height="2" fill="#233c46"/>
-  <rect x="680" y="6" width="100" height="2" fill="#12232b"/>
+  <!-- Relaxing yet colorful Kirokaze horizon divider -->
+  <rect x="20" y="6" width="120" height="2" fill="#13262e"/>
+  <rect x="140" y="6" width="140" height="2" fill="#23414d"/>
+  <rect x="280" y="6" width="44" height="2" fill="#2b6e70"/>
+  <rect x="332" y="5" width="24" height="4" fill="#3ee0cc"/>
+  <rect x="364" y="5" width="24" height="4" fill="#6d7cff"/>
+  <rect x="396" y="4" width="28" height="6" fill="#f05662"/>
+  <rect x="432" y="5" width="24" height="4" fill="#f5c256"/>
+  <rect x="464" y="5" width="24" height="4" fill="#4cd496"/>
+  <rect x="496" y="6" width="44" height="2" fill="#2b6e70"/>
+  <rect x="540" y="6" width="140" height="2" fill="#23414d"/>
+  <rect x="680" y="6" width="120" height="2" fill="#13262e"/>
 </svg>
