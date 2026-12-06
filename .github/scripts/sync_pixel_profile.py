@@ -703,60 +703,60 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
     height = 122
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {height}" width="100%" shape-rendering="crispEdges">
   <style>
-    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #8d9bff; }}
-    .q-text {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #e6f5f4; }}
-    .author {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #3ee0cc; }}
+    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #afa2d4; }}
+    .q-text {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #d8dee9; }}
+    .author {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #84b6cf; }}
   </style>
 
   <!-- Stepped Pixel RPG Dialogue Frame -->
-  <rect x="8" y="0" width="804" height="{height}" fill="#294c59"/>
-  <rect x="0" y="8" width="820" height="{height - 16}" fill="#294c59"/>
-  <rect x="8" y="4" width="804" height="{height - 8}" fill="#13262e"/>
-  <rect x="4" y="8" width="812" height="{height - 16}" fill="#13262e"/>
-  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0c171c"/>
+  <rect x="8" y="0" width="804" height="{height}" fill="#2b3642"/>
+  <rect x="0" y="8" width="820" height="{height - 16}" fill="#2b3642"/>
+  <rect x="8" y="4" width="804" height="{height - 8}" fill="#182029"/>
+  <rect x="4" y="8" width="812" height="{height - 16}" fill="#182029"/>
+  <rect x="12" y="12" width="796" height="{height - 24}" fill="#121820"/>
 
   <!-- Corner Pixel Rivets -->
-  <rect x="16" y="16" width="6" height="6" fill="#f05662"/>
-  <rect x="798" y="16" width="6" height="6" fill="#7c8cff"/>
-  <rect x="16" y="{height - 22}" width="6" height="6" fill="#3ee0cc"/>
-  <rect x="798" y="{height - 22}" width="6" height="6" fill="#f5c256"/>
+  <rect x="16" y="16" width="6" height="6" fill="#d4a07d"/>
+  <rect x="798" y="16" width="6" height="6" fill="#afa2d4"/>
+  <rect x="16" y="{height - 22}" width="6" height="6" fill="#84b6cf"/>
+  <rect x="798" y="{height - 22}" width="6" height="6" fill="#8cc4a2"/>
 
   <!-- Left Pixel Open Tome / Journal Portrait -->
-  <rect x="26" y="24" width="74" height="74" fill="#294c59"/>
-  <rect x="28" y="26" width="70" height="70" fill="#13262e"/>
+  <rect x="26" y="24" width="74" height="74" fill="#2b3642"/>
+  <rect x="28" y="26" width="70" height="70" fill="#182029"/>
   <g transform="translate(37, 37)">
     <!-- Book Cover -->
-    <rect x="2" y="10" width="48" height="32" fill="#5e6ef0"/>
-    <rect x="4" y="6" width="21" height="32" fill="#e6f5f4"/>
-    <rect x="27" y="6" width="21" height="32" fill="#cde3e2"/>
-    <rect x="25" y="8" width="2" height="32" fill="#3a47a8"/>
+    <rect x="2" y="10" width="48" height="32" fill="#5c688a"/>
+    <rect x="4" y="6" width="21" height="32" fill="#dde5ed"/>
+    <rect x="27" y="6" width="21" height="32" fill="#c8d3de"/>
+    <rect x="25" y="8" width="2" height="32" fill="#3b445e"/>
     <!-- Pixel Text Lines on Pages -->
-    <rect x="7" y="12" width="14" height="3" fill="#3ee0cc"/>
-    <rect x="7" y="18" width="12" height="3" fill="#7ca7aa"/>
-    <rect x="7" y="24" width="14" height="3" fill="#7c8cff"/>
-    <rect x="30" y="12" width="14" height="3" fill="#f05662"/>
-    <rect x="30" y="18" width="12" height="3" fill="#7ca7aa"/>
-    <rect x="30" y="24" width="14" height="3" fill="#4cd496"/>
-    <!-- Warm Golden Bookmark Tab -->
-    <rect x="23" y="0" width="6" height="5" fill="#f5c256"/>
+    <rect x="7" y="12" width="14" height="3" fill="#84b6cf"/>
+    <rect x="7" y="18" width="12" height="3" fill="#8c98a6"/>
+    <rect x="7" y="24" width="14" height="3" fill="#afa2d4"/>
+    <rect x="30" y="12" width="14" height="3" fill="#d4a07d"/>
+    <rect x="30" y="18" width="12" height="3" fill="#8c98a6"/>
+    <rect x="30" y="24" width="14" height="3" fill="#8cc4a2"/>
+    <!-- Warm Oat Bookmark Tab -->
+    <rect x="23" y="0" width="6" height="5" fill="#d4ba82"/>
   </g>
 
   <!-- Dialogue Header -->
   <text x="116" y="30" class="hdr">WISDOM_LOG.MD // DAILY BYTE</text>
-  <rect x="116" y="35" width="676" height="1" fill="#294c59"/>
+  <rect x="116" y="35" width="676" height="1" fill="#222c38"/>
 
   <!-- Pixel Open Quote Sprite -->
-  <rect x="114" y="46" width="4" height="8" fill="#f05662"/>
-  <rect x="120" y="46" width="4" height="8" fill="#f05662"/>
+  <rect x="114" y="46" width="4" height="8" fill="#d4a07d"/>
+  <rect x="120" y="46" width="4" height="8" fill="#d4a07d"/>
 
   {"".join(line_svgs)}
 
   <!-- Author & Marker -->
   <text x="768" y="102" text-anchor="end" class="author">- {escape(author)}</text>
   <g transform="translate(778, 92)">
-    <rect x="0" y="0" width="10" height="3" fill="#f5c256"/>
-    <rect x="2" y="3" width="6" height="3" fill="#f5c256"/>
-    <rect x="4" y="6" width="2" height="2" fill="#f5c256"/>
+    <rect x="0" y="0" width="10" height="3" fill="#8cc4a2"/>
+    <rect x="2" y="3" width="6" height="3" fill="#8cc4a2"/>
+    <rect x="4" y="6" width="2" height="2" fill="#8cc4a2"/>
   </g>
 </svg>
 '''
