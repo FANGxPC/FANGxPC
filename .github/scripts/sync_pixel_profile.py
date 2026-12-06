@@ -448,17 +448,17 @@ def generate_pin_svg(repo: dict, idx: int = 0) -> str:
   </style>
 
   <!-- Stepped Pixel Horizontal Tile -->
-  <rect x="6" y="0" width="808" height="{h}" fill="#294c59"/>
-  <rect x="0" y="6" width="820" height="{h - 12}" fill="#294c59"/>
-  <rect x="4" y="4" width="812" height="{h - 8}" fill="#0c171c"/>
+  <rect x="6" y="0" width="808" height="{h}" fill="#30363d"/>
+  <rect x="0" y="6" width="820" height="{h - 12}" fill="#30363d"/>
+  <rect x="4" y="4" width="812" height="{h - 8}" fill="#0d1117"/>
   <rect x="4" y="4" width="6" height="{h - 8}" fill="{accent}"/>
 
   <!-- Pixel Cartridge / Repo Icon -->
   <g transform="translate(18, 17)">
-    <rect x="0" y="0" width="18" height="18" fill="#13262e"/>
+    <rect x="0" y="0" width="18" height="18" fill="#161b22"/>
     <rect x="2" y="2" width="14" height="10" fill="{accent}"/>
-    <rect x="6" y="5" width="6" height="5" fill="#0c171c"/>
-    <rect x="3" y="14" width="12" height="2" fill="#84b3b6"/>
+    <rect x="6" y="5" width="6" height="5" fill="#0d1117"/>
+    <rect x="3" y="14" width="12" height="2" fill="#8b949e"/>
   </g>
 
   <!-- Repo Title -->
@@ -485,7 +485,7 @@ def generate_pin_svg(repo: dict, idx: int = 0) -> str:
   </g>
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
-  <rect x="48" y="39" width="756" height="1" fill="#1a343e"/>
+  <rect x="48" y="39" width="756" height="1" fill="#21262d"/>
   {"".join(desc_svg)}
 </svg>
 '''
@@ -533,17 +533,17 @@ def generate_heatmap_svg(cal: dict) -> str:
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="8" y="0" width="804" height="{height}" fill="#294c59"/>
-  <rect x="0" y="8" width="{width}" height="{height - 16}" fill="#294c59"/>
-  <rect x="8" y="4" width="804" height="{height - 8}" fill="#13262e"/>
-  <rect x="4" y="8" width="{width - 8}" height="{height - 16}" fill="#13262e"/>
-  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0c171c"/>
+  <rect x="8" y="0" width="804" height="{height}" fill="#30363d"/>
+  <rect x="0" y="8" width="{width}" height="{height - 16}" fill="#30363d"/>
+  <rect x="8" y="4" width="804" height="{height - 8}" fill="#161b22"/>
+  <rect x="4" y="8" width="{width - 8}" height="{height - 16}" fill="#161b22"/>
+  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0d1117"/>
 
   <!-- Title Strip -->
-  <rect x="12" y="12" width="796" height="24" fill="#13262e"/>
-  <rect x="12" y="36" width="796" height="2" fill="#294c59"/>
-  <rect x="24" y="19" width="10" height="10" fill="#4ef2de"/>
-  <text x="44" y="28" class="hdr" fill="#3ee0cc">CONTRIBUTION_MATRIX.DAT</text>
+  <rect x="12" y="12" width="796" height="24" fill="#161b22"/>
+  <rect x="12" y="36" width="796" height="2" fill="#30363d"/>
+  <rect x="24" y="19" width="10" height="10" fill="#39d353"/>
+  <text x="44" y="28" class="hdr" fill="#58d68d">CONTRIBUTION_MATRIX.DAT</text>
   <text x="794" y="28" text-anchor="end" class="hdr" fill="#f5c256">{total} CONTRIBUTIONS (LAST 12M)</text>
 
   <!-- Day Labels -->
@@ -920,7 +920,7 @@ def generate_pixel_heading_svg(title: str, accent: str, icon_key: str) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 32" width="100%" shape-rendering="crispEdges">
   {"".join(icon_rects)}
   {"".join(text_rects)}
-  <rect x="0" y="27" width="820" height="2" fill="#294c59"/>
+  <rect x="0" y="27" width="820" height="2" fill="#30363d"/>
   <rect x="0" y="27" width="{bar_w}" height="2" fill="{accent}"/>
 </svg>
 '''

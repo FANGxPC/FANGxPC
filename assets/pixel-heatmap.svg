@@ -5,17 +5,17 @@
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="8" y="0" width="804" height="192" fill="#294c59"/>
-  <rect x="0" y="8" width="820" height="176" fill="#294c59"/>
-  <rect x="8" y="4" width="804" height="184" fill="#13262e"/>
-  <rect x="4" y="8" width="812" height="176" fill="#13262e"/>
-  <rect x="12" y="12" width="796" height="168" fill="#0c171c"/>
+  <rect x="8" y="0" width="804" height="192" fill="#30363d"/>
+  <rect x="0" y="8" width="820" height="176" fill="#30363d"/>
+  <rect x="8" y="4" width="804" height="184" fill="#161b22"/>
+  <rect x="4" y="8" width="812" height="176" fill="#161b22"/>
+  <rect x="12" y="12" width="796" height="168" fill="#0d1117"/>
 
   <!-- Title Strip -->
-  <rect x="12" y="12" width="796" height="24" fill="#13262e"/>
-  <rect x="12" y="36" width="796" height="2" fill="#294c59"/>
-  <rect x="24" y="19" width="10" height="10" fill="#4ef2de"/>
-  <text x="44" y="28" class="hdr" fill="#3ee0cc">CONTRIBUTION_MATRIX.DAT</text>
+  <rect x="12" y="12" width="796" height="24" fill="#161b22"/>
+  <rect x="12" y="36" width="796" height="2" fill="#30363d"/>
+  <rect x="24" y="19" width="10" height="10" fill="#39d353"/>
+  <text x="44" y="28" class="hdr" fill="#58d68d">CONTRIBUTION_MATRIX.DAT</text>
   <text x="794" y="28" text-anchor="end" class="hdr" fill="#f5c256">432 CONTRIBUTIONS (LAST 12M)</text>
 
   <!-- Day Labels -->

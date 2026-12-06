@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 14" width="100%" height="14" shape-rendering="crispEdges">
-  <!-- Relaxing yet colorful Kirokaze horizon divider -->
-  <rect x="20" y="6" width="120" height="2" fill="#13262e"/>
-  <rect x="140" y="6" width="140" height="2" fill="#23414d"/>
-  <rect x="280" y="6" width="44" height="2" fill="#2b6e70"/>
-  <rect x="332" y="5" width="24" height="4" fill="#3ee0cc"/>
-  <rect x="364" y="5" width="24" height="4" fill="#6d7cff"/>
-  <rect x="396" y="4" width="28" height="6" fill="#f05662"/>
-  <rect x="432" y="5" width="24" height="4" fill="#f5c256"/>
-  <rect x="464" y="5" width="24" height="4" fill="#4cd496"/>
-  <rect x="496" y="6" width="44" height="2" fill="#2b6e70"/>
-  <rect x="540" y="6" width="140" height="2" fill="#23414d"/>
-  <rect x="680" y="6" width="120" height="2" fill="#13262e"/>
+  <!-- Relaxed horizon divider with neutral dark slate edges -->
+  <rect x="20" y="6" width="120" height="2" fill="#161b22"/>
+  <rect x="140" y="6" width="140" height="2" fill="#21262d"/>
+  <rect x="280" y="6" width="44" height="2" fill="#30363d"/>
+  <rect x="332" y="5" width="24" height="4" fill="#5cc4b8"/>
+  <rect x="364" y="5" width="24" height="4" fill="#7b86d6"/>
+  <rect x="396" y="4" width="28" height="6" fill="#e06c75"/>
+  <rect x="432" y="5" width="24" height="4" fill="#e0b468"/>
+  <rect x="464" y="5" width="24" height="4" fill="#68b88e"/>
+  <rect x="496" y="6" width="44" height="2" fill="#30363d"/>
+  <rect x="540" y="6" width="140" height="2" fill="#21262d"/>
+  <rect x="680" y="6" width="120" height="2" fill="#161b22"/>
 </svg>
