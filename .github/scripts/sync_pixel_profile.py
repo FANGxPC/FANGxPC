@@ -449,17 +449,17 @@ def generate_pin_svg(repo: dict, idx: int = 0) -> str:
   </style>
 
   <!-- Stepped Pixel Horizontal Tile -->
-  <rect x="6" y="0" width="808" height="{h}" fill="#2a363b"/>
-  <rect x="0" y="6" width="820" height="{h - 12}" fill="#2a363b"/>
-  <rect x="4" y="4" width="812" height="{h - 8}" fill="#0e1418"/>
+  <rect x="6" y="0" width="808" height="{h}" fill="#30363d"/>
+  <rect x="0" y="6" width="820" height="{h - 12}" fill="#30363d"/>
+  <rect x="4" y="4" width="812" height="{h - 8}" fill="#0d1117"/>
   <rect x="4" y="4" width="6" height="{h - 8}" fill="{accent}"/>
 
   <!-- Pixel Cartridge / Repo Icon -->
   <g transform="translate(18, 17)">
-    <rect x="0" y="0" width="18" height="18" fill="#141c21"/>
+    <rect x="0" y="0" width="18" height="18" fill="#161b22"/>
     <rect x="2" y="2" width="14" height="10" fill="{accent}"/>
-    <rect x="6" y="5" width="6" height="5" fill="#0e1418"/>
-    <rect x="3" y="14" width="12" height="2" fill="#7f9196"/>
+    <rect x="6" y="5" width="6" height="5" fill="#0d1117"/>
+    <rect x="3" y="14" width="12" height="2" fill="#8b949e"/>
   </g>
 
   <!-- Repo Title -->
@@ -486,7 +486,7 @@ def generate_pin_svg(repo: dict, idx: int = 0) -> str:
   </g>
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
-  <rect x="48" y="39" width="756" height="1" fill="#212c32"/>
+  <rect x="48" y="39" width="756" height="1" fill="#21262d"/>
   {"".join(desc_svg)}
 </svg>
 '''
@@ -534,15 +534,15 @@ def generate_heatmap_svg(cal: dict) -> str:
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="8" y="0" width="804" height="{height}" fill="#2a363b"/>
-  <rect x="0" y="8" width="{width}" height="{height - 16}" fill="#2a363b"/>
-  <rect x="8" y="4" width="804" height="{height - 8}" fill="#141c21"/>
-  <rect x="4" y="8" width="{width - 8}" height="{height - 16}" fill="#141c21"/>
-  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0e1418"/>
+  <rect x="8" y="0" width="804" height="{height}" fill="#30363d"/>
+  <rect x="0" y="8" width="{width}" height="{height - 16}" fill="#30363d"/>
+  <rect x="8" y="4" width="804" height="{height - 8}" fill="#161b22"/>
+  <rect x="4" y="8" width="{width - 8}" height="{height - 16}" fill="#161b22"/>
+  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0d1117"/>
 
   <!-- Title Strip -->
-  <rect x="12" y="12" width="796" height="24" fill="#141c21"/>
-  <rect x="12" y="36" width="796" height="2" fill="#2a363b"/>
+  <rect x="12" y="12" width="796" height="24" fill="#161b22"/>
+  <rect x="12" y="36" width="796" height="2" fill="#30363d"/>
   <rect x="24" y="19" width="10" height="10" fill="#39d353"/>
   <text x="44" y="28" class="hdr" fill="#3ee0cc">CONTRIBUTION_MATRIX.DAT</text>
   <text x="794" y="28" text-anchor="end" class="hdr" fill="#f5c256">{total} CONTRIBUTIONS (LAST 12M)</text>
@@ -710,11 +710,11 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
   </style>
 
   <!-- Stepped Pixel RPG Dialogue Frame -->
-  <rect x="8" y="0" width="804" height="{height}" fill="#2a363b"/>
-  <rect x="0" y="8" width="820" height="{height - 16}" fill="#2a363b"/>
-  <rect x="8" y="4" width="804" height="{height - 8}" fill="#141c21"/>
-  <rect x="4" y="8" width="812" height="{height - 16}" fill="#141c21"/>
-  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0e1418"/>
+  <rect x="8" y="0" width="804" height="{height}" fill="#2b3642"/>
+  <rect x="0" y="8" width="820" height="{height - 16}" fill="#2b3642"/>
+  <rect x="8" y="4" width="804" height="{height - 8}" fill="#182029"/>
+  <rect x="4" y="8" width="812" height="{height - 16}" fill="#182029"/>
+  <rect x="12" y="12" width="796" height="{height - 24}" fill="#121820"/>
 
   <!-- Corner Pixel Rivets -->
   <rect x="16" y="16" width="6" height="6" fill="#d4a07d"/>
@@ -723,8 +723,8 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
   <rect x="798" y="{height - 22}" width="6" height="6" fill="#8cc4a2"/>
 
   <!-- Left Pixel Open Tome / Journal Portrait -->
-  <rect x="26" y="24" width="74" height="74" fill="#2a363b"/>
-  <rect x="28" y="26" width="70" height="70" fill="#141c21"/>
+  <rect x="26" y="24" width="74" height="74" fill="#2b3642"/>
+  <rect x="28" y="26" width="70" height="70" fill="#182029"/>
   <g transform="translate(37, 37)">
     <!-- Book Cover -->
     <rect x="2" y="10" width="48" height="32" fill="#5c688a"/>
@@ -744,7 +744,7 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
 
   <!-- Dialogue Header -->
   <text x="116" y="30" class="hdr">WISDOM_LOG.MD // DAILY BYTE</text>
-  <rect x="116" y="35" width="676" height="1" fill="#212c32"/>
+  <rect x="116" y="35" width="676" height="1" fill="#222c38"/>
 
   <!-- Pixel Open Quote Sprite -->
   <rect x="114" y="46" width="4" height="8" fill="#d4a07d"/>
@@ -921,7 +921,7 @@ def generate_pixel_heading_svg(title: str, accent: str, icon_key: str) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 32" width="100%" shape-rendering="crispEdges">
   {"".join(icon_rects)}
   {"".join(text_rects)}
-  <rect x="0" y="27" width="820" height="2" fill="#2a363b"/>
+  <rect x="0" y="27" width="820" height="2" fill="#30363d"/>
   <rect x="0" y="27" width="{bar_w}" height="2" fill="{accent}"/>
 </svg>
 '''
@@ -1135,13 +1135,13 @@ def generate_github_addon_svg(cal: dict, extra: dict) -> str:
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="4" y="0" width="392" height="196" fill="#2a363b"/>
-  <rect x="0" y="4" width="400" height="188" fill="#2a363b"/>
-  <rect x="4" y="4" width="392" height="188" fill="#0e1418"/>
+  <rect x="4" y="0" width="392" height="196" fill="#2b3642"/>
+  <rect x="0" y="4" width="400" height="188" fill="#2b3642"/>
+  <rect x="4" y="4" width="392" height="188" fill="#121820"/>
 
   <!-- Header -->
-  <rect x="4" y="4" width="392" height="26" fill="#141c21"/>
-  <rect x="4" y="30" width="392" height="2" fill="#2a363b"/>
+  <rect x="4" y="4" width="392" height="26" fill="#182029"/>
+  <rect x="4" y="30" width="392" height="2" fill="#2b3642"/>
   <rect x="14" y="12" width="10" height="10" fill="#8cc4a2"/>
   <text x="32" y="21" class="hdr">GITHUB ACTIVITY SUMMARY</text>
   <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #afa2d4; font-size: 11px;">ALL-TIME</text>
