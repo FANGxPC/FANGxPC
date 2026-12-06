@@ -50,10 +50,10 @@
   <rect x="114" y="46" width="4" height="8" fill="#f778ba"/>
   <rect x="120" y="46" width="4" height="8" fill="#f778ba"/>
 
-  <text x="128" y="54" class="q-text">I just had to take the hypertext idea and connect it to the TCP and DNS ideas and</text><text x="128" y="71" class="q-text">— ta-da!— the World Wide Web.</text>
+  <text x="128" y="54" class="q-text">Language systems stand on a tripod. There’s the language, there’s the libraries,</text><text x="128" y="71" class="q-text">and there are the tools. And how successful a language is depends on a complex</text><text x="128" y="88" class="q-text">interaction between those three things.</text>
 
   <!-- Author & Bouncing Next Triangle (outer translate, inner CSS animation) -->
-  <text x="768" y="102" text-anchor="end" class="author">- Tim Berners-Lee</text>
+  <text x="768" y="102" text-anchor="end" class="author">- L. Peter Deutsch</text>
   <g transform="translate(778, 92)">
     <g class="tri">
       <rect x="0" y="0" width="10" height="3" fill="#3fb950"/>

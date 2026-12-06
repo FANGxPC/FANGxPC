@@ -9,10 +9,10 @@
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=FANGxPC&label=VIEWS&color=7c3aed&style=for-the-badge" alt="Profile Views" />
-  <a href="https://leetcode.com/u/FANGxPC/"><img src="https://img.shields.io/badge/LEETCODE-FANGxPC-FFA116?style=for-the-badge&logo=leetcode&logoColor=white&labelColor=0d1117" alt="LeetCode" /></a>
-  <a href="https://fangxpc.github.io"><img src="https://img.shields.io/badge/PORTFOLIO-fangxpc.github.io-58a6ff?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0d1117" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/md-sadique-imam"><img src="https://img.shields.io/badge/LINKEDIN-md--sadique--imam-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0d1117" alt="LinkedIn" /></a>
-  <a href="mailto:mdsadiqueimam006@gmail.com"><img src="https://img.shields.io/badge/EMAIL-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0d1117" alt="Email" /></a>
+  <a href="https://leetcode.com/u/FANGxPC/"><img src="./assets/btn-leetcode.svg" alt="LeetCode" /></a>
+  <a href="https://fangxpc.github.io"><img src="./assets/btn-portfolio.svg" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/md-sadique-imam"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" /></a>
+  <a href="mailto:mdsadiqueimam006@gmail.com"><img src="./assets/btn-email.svg" alt="Email" /></a>
 </p>
 
 <p align="center">

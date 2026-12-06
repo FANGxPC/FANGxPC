@@ -630,6 +630,97 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
 '''
 
 
+BUTTON_ICONS = {
+    "leetcode": [
+        "0000110000",
+        "0001001000",
+        "0010000000",
+        "0100011100",
+        "0100100000",
+        "0010011100",
+        "0001000000",
+        "0000111100",
+    ],
+    "portfolio": [
+        "00111100",
+        "01011010",
+        "10011001",
+        "11111111",
+        "11111111",
+        "10011001",
+        "01011010",
+        "00111100",
+    ],
+    "linkedin": [
+        "11000000",
+        "00000000",
+        "11011100",
+        "11010010",
+        "11010010",
+        "11010010",
+        "11010010",
+        "11010010",
+    ],
+    "email": [
+        "1111111111",
+        "1100000011",
+        "1010000101",
+        "1001001001",
+        "1000110001",
+        "1000000001",
+        "1000000001",
+        "1111111111",
+    ],
+}
+
+
+def generate_pixel_button_svg(label: str, accent: str, icon_key: str) -> str:
+    px = 2
+    icon_rows = BUTTON_ICONS[icon_key]
+    icon_w = len(icon_rows[0]) * px
+    icon_pad_x = 10
+    icon_box_w = icon_pad_x * 2 + icon_w
+
+    icon_rects = []
+    iy = (28 - len(icon_rows) * px) // 2
+    for r, row in enumerate(icon_rows):
+        for c, bit in enumerate(row):
+            if bit == "1":
+                icon_rects.append(
+                    f'<rect x="{icon_pad_x + c * px}" y="{iy + r * px}" width="{px}" height="{px}" fill="#0d1117"/>'
+                )
+
+    text_x = icon_box_w + 10
+    text_y = (28 - 7 * px) // 2
+    text_rects = []
+    cx = text_x
+    for ch in label.upper():
+        glyph = FONT_5X7.get(ch)
+        if not glyph:
+            cx += 3 * px
+            continue
+        for r, row in enumerate(glyph):
+            for c, bit in enumerate(row):
+                if bit == "1":
+                    text_rects.append(
+                        f'<rect x="{cx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#e6edf3"/>'
+                    )
+        cx += 6 * px
+
+    total_w = cx + 10
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} 28" width="{total_w}" height="28" shape-rendering="crispEdges">
+  <!-- Stepped 8-bit Pixel Button Frame -->
+  <rect x="2" y="0" width="{total_w - 4}" height="28" fill="{accent}"/>
+  <rect x="0" y="2" width="{total_w}" height="24" fill="{accent}"/>
+  <rect x="2" y="2" width="{icon_box_w - 2}" height="24" fill="{accent}"/>
+  <rect x="{icon_box_w}" y="2" width="{total_w - icon_box_w - 2}" height="24" fill="#161b22"/>
+  <rect x="{icon_box_w}" y="24" width="{total_w - icon_box_w - 2}" height="2" fill="#0d1117"/>
+  {"".join(icon_rects)}
+  {"".join(text_rects)}
+</svg>
+'''
+
+
 def update_readme_pins(pins: list[dict]) -> None:
     if not os.path.exists(README_PATH):
         return
@@ -679,8 +770,18 @@ def main() -> None:
     with open(os.path.join(ASSETS_DIR, "pixel-quote.svg"), "w", encoding="utf-8") as f:
         f.write(generate_pixel_quote_svg(quote, author))
 
+    buttons = [
+        ("btn-leetcode.svg", "LEETCODE", "#FFA116", "leetcode"),
+        ("btn-portfolio.svg", "PORTFOLIO", "#58a6ff", "portfolio"),
+        ("btn-linkedin.svg", "LINKEDIN", "#a371f7", "linkedin"),
+        ("btn-email.svg", "EMAIL", "#f778ba", "email"),
+    ]
+    for fname, lbl, clr, ikey in buttons:
+        with open(os.path.join(ASSETS_DIR, fname), "w", encoding="utf-8") as f:
+            f.write(generate_pixel_button_svg(lbl, clr, ikey))
+
     update_readme_pins(pins[:6])
-    print(f"Generated pixel-greeting.svg, {len(pins[:6])} pin SVGs, pixel-heatmap.svg, pixel-stats-extra.svg, and pixel-quote.svg ({cal.get('totalContributions', 0)} contributions)")
+    print(f"Generated pixel-greeting.svg, {len(pins[:6])} pin SVGs, pixel-heatmap.svg, pixel-stats-extra.svg, pixel-quote.svg, and 4 pixel buttons ({cal.get('totalContributions', 0)} contributions)")
 
 
 if __name__ == "__main__":
