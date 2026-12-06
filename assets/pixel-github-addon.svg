@@ -6,38 +6,38 @@
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="4" y="0" width="392" height="196" fill="#2b3642"/>
-  <rect x="0" y="4" width="400" height="188" fill="#2b3642"/>
-  <rect x="4" y="4" width="392" height="188" fill="#121820"/>
+  <rect x="4" y="0" width="392" height="196" fill="#2a363b"/>
+  <rect x="0" y="4" width="400" height="188" fill="#2a363b"/>
+  <rect x="4" y="4" width="392" height="188" fill="#0e1418"/>
 
   <!-- Header -->
-  <rect x="4" y="4" width="392" height="26" fill="#182029"/>
-  <rect x="4" y="30" width="392" height="2" fill="#2b3642"/>
-  <rect x="14" y="12" width="10" height="10" fill="#8cc4a2"/>
+  <rect x="4" y="4" width="392" height="26" fill="#141c21"/>
+  <rect x="4" y="30" width="392" height="2" fill="#2a363b"/>
+  <rect x="14" y="12" width="10" height="10" fill="#6fa8a6"/>
   <text x="32" y="21" class="hdr">GITHUB ACTIVITY SUMMARY</text>
-  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #afa2d4; font-size: 11px;">ALL-TIME</text>
+  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #9b8eb8; font-size: 11px;">ALL-TIME</text>
 
   <!-- Key-Value Stat Rows -->
   <text x="18" y="54" class="lbl">All-Time Contributions</text>
-  <text x="382" y="54" text-anchor="end" class="val" style="fill: #8cc4a2;">591</text>
-  <rect x="18" y="62" width="364" height="1" fill="#1c2530"/>
+  <text x="382" y="54" text-anchor="end" class="val" style="fill: #7cb599;">591</text>
+  <rect x="18" y="62" width="364" height="1" fill="#212c32"/>
 
   <text x="18" y="80" class="lbl">Public Repositories</text>
-  <text x="382" y="80" text-anchor="end" class="val" style="fill: #84b6cf;">23</text>
-  <rect x="18" y="88" width="364" height="1" fill="#1c2530"/>
+  <text x="382" y="80" text-anchor="end" class="val" style="fill: #7cb5b2;">24</text>
+  <rect x="18" y="88" width="364" height="1" fill="#212c32"/>
 
   <text x="18" y="106" class="lbl">Active Coding Days</text>
-  <text x="382" y="106" text-anchor="end" class="val" style="fill: #afa2d4;">154</text>
-  <rect x="18" y="114" width="364" height="1" fill="#1c2530"/>
+  <text x="382" y="106" text-anchor="end" class="val" style="fill: #9b8eb8;">154</text>
+  <rect x="18" y="114" width="364" height="1" fill="#212c32"/>
 
   <text x="18" y="132" class="lbl">Longest Streak / Peak Day</text>
-  <text x="382" y="132" text-anchor="end" class="val" style="fill: #d4a07d;">9d / 50 commits</text>
-  <rect x="18" y="140" width="364" height="1" fill="#1c2530"/>
+  <text x="382" y="132" text-anchor="end" class="val" style="fill: #c48874;">9d / 50 commits</text>
+  <rect x="18" y="140" width="364" height="1" fill="#212c32"/>
 
   <text x="18" y="158" class="lbl">Total Forks / Followers</text>
-  <text x="382" y="158" text-anchor="end" class="val" style="fill: #d4ba82;">5 / 3</text>
-  <rect x="18" y="166" width="364" height="1" fill="#1c2530"/>
+  <text x="382" y="158" text-anchor="end" class="val" style="fill: #c9ab78;">5 / 3</text>
+  <rect x="18" y="166" width="364" height="1" fill="#212c32"/>
 
   <text x="18" y="182" class="lbl">Primary Stack</text>
-  <text x="382" y="182" text-anchor="end" class="val" style="fill: #a9c4d4; font-size: 11px;">Python · TypeScript · C · Jupyter</text>
+  <text x="382" y="182" text-anchor="end" class="val" style="fill: #9cb3ba; font-size: 11px;">Python · TypeScript · HTML · C</text>
 </svg>
