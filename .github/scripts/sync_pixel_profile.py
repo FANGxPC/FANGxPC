@@ -9,6 +9,7 @@ import re
 import textwrap
 import time
 import urllib.request
+from typing import Callable
 from xml.sax.saxutils import escape
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "FANGxPC")
@@ -130,38 +131,29 @@ def http_json(url: str, data: bytes | None = None, headers: dict | None = None) 
         return json.loads(resp.read().decode("utf-8"))
 
 
+def _attach_all_time_contri(extra: dict) -> None:
+    """Populate all-time contribution totals and daily list onto extra when available."""
+    try:
+        all_hist = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}")
+        extra["all_time_contri"] = sum(all_hist.get("total", {}).values())
+        extra["all_time_days"] = sorted(all_hist.get("contributions", []), key=lambda x: x["date"])
+    except Exception:
+        pass
+
+
 def fetch_github_data() -> tuple[list[dict], dict, dict]:
+    """Fetch pinned repositories, 12-month calendar, and all-time stats via GraphQL or REST fallback."""
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if token:
         query = """
         query($login: String!) {
           user(login: $login) {
             followers { totalCount }
-            following { totalCount }
             repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
               totalCount
               nodes {
-                name
-                url
-                pushedAt
-                stargazerCount
                 forkCount
                 primaryLanguage { name }
-                languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
-                  edges {
-                    size
-                    node { name color }
-                  }
-                }
-                defaultBranchRef {
-                  target {
-                    ... on Commit {
-                      history(first: 1) {
-                        nodes { messageHeadline committedDate }
-                      }
-                    }
-                  }
-                }
               }
             }
             pinnedItems(first: 6, types: REPOSITORY) {
@@ -172,12 +164,11 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
                   url
                   stargazerCount
                   forkCount
-                  primaryLanguage { name color }
+                  primaryLanguage { name }
                 }
               }
             }
             contributionsCollection {
-              totalPullRequestReviewContributions
               contributionCalendar {
                 totalContributions
                 weeks {
@@ -203,52 +194,31 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
             },
         )
         user = res["data"]["user"]
-        pins = []
-        for node in user["pinnedItems"]["nodes"]:
-            lang = (node.get("primaryLanguage") or {}).get("name") or "Code"
-            pins.append(
-                {
-                    "name": node["name"],
-                    "description": node.get("description") or "No description provided.",
-                    "url": node["url"],
-                    "stars": node.get("stargazerCount", 0),
-                    "forks": node.get("forkCount", 0),
-                    "language": lang,
-                }
-            )
+        pins = [
+            {
+                "name": node["name"],
+                "description": node.get("description") or "No description provided.",
+                "url": node["url"],
+                "stars": node.get("stargazerCount", 0),
+                "forks": node.get("forkCount", 0),
+                "language": (node.get("primaryLanguage") or {}).get("name") or "Code",
+            }
+            for node in user["pinnedItems"]["nodes"]
+        ]
         cal = user["contributionsCollection"]["contributionCalendar"]
         repo_nodes = user["repositories"]["nodes"]
-        lang_counts = {}
-        lang_bytes = {}
-        latest_push = None
+        lang_counts: dict[str, int] = {}
         for r in repo_nodes:
-            l = (r.get("primaryLanguage") or {}).get("name")
-            if l:
-                lang_counts[l] = lang_counts.get(l, 0) + 1
-            for edge in (r.get("languages") or {}).get("edges", []):
-                lname = edge["node"]["name"]
-                lang_bytes[lname] = lang_bytes.get(lname, 0) + edge["size"]
-            if latest_push is None and r["name"] != USERNAME:
-                hist = (((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}).get("nodes", [])
-                msg = hist[0]["messageHeadline"] if hist else "Updated repository"
-                dt = (hist[0]["committedDate"] if hist else r.get("pushedAt", ""))[:10]
-                latest_push = {"repo": r["name"], "url": r["url"], "message": msg, "date": dt}
-        extra = {
+            lang_name = (r.get("primaryLanguage") or {}).get("name")
+            if lang_name:
+                lang_counts[lang_name] = lang_counts.get(lang_name, 0) + 1
+        extra: dict = {
             "repos": user["repositories"]["totalCount"],
             "followers": user["followers"]["totalCount"],
             "forks": sum(r.get("forkCount", 0) for r in repo_nodes),
-            "reviews": user["contributionsCollection"].get("totalPullRequestReviewContributions", 0),
             "top_langs": sorted(lang_counts.items(), key=lambda x: -x[1])[:4],
-            "lang_bytes": sorted(lang_bytes.items(), key=lambda x: -x[1]),
-            "latest_push": latest_push or {"repo": USERNAME, "url": f"https://github.com/{USERNAME}", "message": "Active", "date": ""},
         }
-        try:
-            all_hist = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}")
-            all_days = sorted(all_hist.get("contributions", []), key=lambda x: x["date"])
-            extra["all_time_contri"] = sum(all_hist.get("total", {}).values())
-            extra["all_time_days"] = all_days
-        except Exception:
-            pass
+        _attach_all_time_contri(extra)
         return pins, cal, extra
 
     # Public REST fallback (for local runs without GITHUB_TOKEN)
@@ -273,87 +243,38 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
     if not pins_ok:
         pins = list(DEFAULT_PIN_FALLBACK)
 
-    lang_counts = {}
-    lang_bytes = []
+    lang_counts: dict[str, int] = {}
     repos_cnt, followers_cnt, forks_sum = 23, 3, 5
-    latest_push = {
-        "repo": "lecture-summarizer",
-        "url": f"https://github.com/{USERNAME}/lecture-summarizer",
-        "message": "Update ai_pipeline.py",
-        "date": "2026-12-04",
-    }
     try:
         u_info = http_json(f"https://api.github.com/users/{USERNAME}")
         repos_cnt = u_info.get("public_repos", 23)
         followers_cnt = u_info.get("followers", 3)
         all_repos = http_json(f"https://api.github.com/users/{USERNAME}/repos?sort=pushed&per_page=100")
         forks_sum = 0
-        found_push = False
         for r in all_repos:
             if not r.get("fork"):
                 forks_sum += r.get("forks_count", 0)
-                l = r.get("language")
-                if l:
-                    lang_counts[l] = lang_counts.get(l, 0) + 1
-                if not found_push and r["name"] != USERNAME:
-                    found_push = True
-                    try:
-                        commits = http_json(f"https://api.github.com/repos/{USERNAME}/{r['name']}/commits?per_page=1")
-                        msg = commits[0]["commit"]["message"].splitlines()[0] if commits else "Updated repository"
-                    except Exception:
-                        msg = "Updated repository"
-                    latest_push = {
-                        "repo": r["name"],
-                        "url": r["html_url"],
-                        "message": msg,
-                        "date": (r.get("pushed_at") or "")[:10],
-                    }
+                lang_name = r.get("language")
+                if lang_name:
+                    lang_counts[lang_name] = lang_counts.get(lang_name, 0) + 1
     except Exception:
         lang_counts = {"Python": 11, "TypeScript": 3, "C": 2, "Jupyter Notebook": 2}
 
-    try:
-        req = urllib.request.Request(
-            f"https://github-stats-extended.vercel.app/api/top-langs/?username={USERNAME}&layout=compact&langs_count=8",
-            headers={"User-Agent": "FANGxPC-PixelSync"},
-        )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            lsvg = resp.read().decode("utf-8", "ignore")
-        for m in re.finditer(r"([A-Za-z+# ]+)\s+([0-9.]+)%", lsvg):
-            lang_bytes.append((m.group(1).strip(), int(float(m.group(2)) * 100)))
-    except Exception:
-        pass
-    if not lang_bytes:
-        lang_bytes = [
-            ("Python", 7854),
-            ("HTML", 984),
-            ("JavaScript", 436),
-            ("TypeScript", 370),
-            ("CSS", 232),
-            ("Jupyter Notebook", 58),
-            ("C", 40),
-            ("C++", 26),
-        ]
-
-    extra = {
+    extra: dict = {
         "repos": repos_cnt,
         "followers": followers_cnt,
         "forks": forks_sum,
-        "reviews": 0,
         "top_langs": sorted(lang_counts.items(), key=lambda x: -x[1])[:4],
-        "lang_bytes": sorted(lang_bytes, key=lambda x: -x[1]),
-        "latest_push": latest_push,
     }
-    try:
-        all_hist = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}")
-        all_days = sorted(all_hist.get("contributions", []), key=lambda x: x["date"])
-        extra["all_time_contri"] = sum(all_hist.get("total", {}).values())
-        extra["all_time_days"] = all_days
-    except Exception:
-        pass
+    _attach_all_time_contri(extra)
 
-    raw_cal = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}?y=last")
-    days = raw_cal.get("contributions", [])
-    total = raw_cal.get("total", {}).get("lastYear", sum(d.get("count", 0) for d in days))
+    try:
+        raw_cal = http_json(f"https://github-contributions-api.jogruber.de/v4/{USERNAME}?y=last")
+        days = raw_cal.get("contributions", [])
+        total = raw_cal.get("total", {}).get("lastYear", sum(d.get("count", 0) for d in days))
+    except Exception:
+        days = extra.get("all_time_days", [])[-371:]
+        total = sum(d.get("count", 0) for d in days)
     level_map = {
         0: "NONE",
         1: "FIRST_QUARTILE",
@@ -380,33 +301,44 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
     return pins, cal, extra
 
 
-def generate_pixel_greeting() -> str:
-    text = "HEY! I'M MD SADIQUE IMAM"
-    px = 4
-    x_cursor = 14
-    y_top = 10
-    rects = []
-    # Kirokaze Moonlit Desk vivid palette: "HEY! " aqua, "I'M " coral red, "MD SADIQUE IMAM" ice mint
+def render_pixel_text(
+    text: str,
+    start_x: int,
+    y: int,
+    px: int,
+    color: str | Callable[[int], str],
+    char_gap: int = 1,
+) -> tuple[list[str], int]:
+    """Render pixel text using FONT_5X7 into SVG rects and return (rects, next_x)."""
+    rects: list[str] = []
+    cx = start_x
     for idx, ch in enumerate(text):
-        if ch == " ":
-            x_cursor += 3 * px
-            continue
         glyph = FONT_5X7.get(ch)
-        if not glyph:
+        if ch == " " or not glyph:
+            cx += 3 * px
             continue
-        if idx < 4:
-            color = "#3ee0cc"
-        elif idx < 8:
-            color = "#f05662"
-        else:
-            color = "#e6f5f4"
+        fill = color(idx) if callable(color) else color
         for r, row in enumerate(glyph):
             for c, bit in enumerate(row):
                 if bit == "1":
                     rects.append(
-                        f'<rect x="{x_cursor + c * px}" y="{y_top + r * px}" width="{px}" height="{px}" fill="{color}"/>'
+                        f'<rect x="{cx + c * px}" y="{y + r * px}" width="{px}" height="{px}" fill="{fill}"/>'
                     )
-        x_cursor += 6 * px
+        cx += 5 * px + char_gap
+    return rects, cx
+
+
+def generate_pixel_greeting() -> str:
+    px = 4
+    y_top = 10
+    rects, x_cursor = render_pixel_text(
+        "HEY! I'M MD SADIQUE IMAM",
+        start_x=14,
+        y=y_top,
+        px=px,
+        color=lambda i: "#3ee0cc" if i < 4 else ("#f05662" if i < 8 else "#e6f5f4"),
+        char_gap=px,
+    )
 
     cursor_x = x_cursor + 2
     width = cursor_x + 28
@@ -563,100 +495,6 @@ def generate_heatmap_svg(cal: dict) -> str:
   <rect x="726" y="163" width="10" height="10" fill="#26a641"/>
   <rect x="740" y="163" width="10" height="10" fill="#39d353"/>
   <text x="756" y="172" class="lbl">MORE</text>
-</svg>
-'''
-
-
-def generate_extra_stats_svg(cal: dict, extra: dict) -> str:
-    all_days = extra.get("all_time_days")
-    if all_days:
-        total_contri = extra.get("all_time_contri", sum(d.get("count", 0) for d in all_days))
-        active_days = sum(1 for d in all_days if d.get("count", 0) > 0)
-        peak_day = max((d.get("count", 0) for d in all_days), default=0)
-        counts = [d.get("count", 0) for d in all_days]
-    else:
-        flat_days = [d for w in cal.get("weeks", []) for d in w.get("contributionDays", [])]
-        total_contri = cal.get("totalContributions", 0)
-        active_days = sum(1 for d in flat_days if d.get("contributionCount", 0) > 0)
-        peak_day = max((d.get("contributionCount", 0) for d in flat_days), default=0)
-        counts = [d.get("contributionCount", 0) for d in flat_days]
-
-    longest_streak = 0
-    cur = 0
-    for c in counts:
-        if c > 0:
-            cur += 1
-            longest_streak = max(longest_streak, cur)
-        else:
-            cur = 0
-
-    top_langs = extra.get("top_langs", [])
-    short_names = {"Jupyter Notebook": "Jupyter"}
-    parts = [f"{short_names.get(name, name)} ({cnt})" for name, cnt in top_langs[:4]]
-    lang_str = ""
-    for p in parts:
-        candidate = f"{lang_str} · {p}" if lang_str else p
-        if len(candidate) <= 50:
-            lang_str = candidate
-    lang_str = lang_str or "Python"
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 208" width="100%" shape-rendering="crispEdges">
-  <style>
-    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #58a6ff; }}
-    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
-    .val {{ font-family: 'Courier New', Courier, monospace; font-size: 15px; font-weight: 700; fill: #e6edf3; }}
-    .sub {{ font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #c9d1d9; }}
-    .dot {{ animation: glow 2s steps(2, end) infinite; }}
-    @keyframes glow {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
-  </style>
-
-  <!-- Stepped Pixel Frame -->
-  <rect x="4" y="0" width="392" height="208" fill="#30363d"/>
-  <rect x="0" y="4" width="400" height="200" fill="#30363d"/>
-  <rect x="4" y="4" width="392" height="200" fill="#0d1117"/>
-
-  <!-- Top Bar -->
-  <rect x="4" y="4" width="392" height="26" fill="#161b22"/>
-  <rect x="4" y="30" width="392" height="2" fill="#30363d"/>
-  <rect x="14" y="12" width="10" height="10" fill="#3fb950" class="dot"/>
-  <text x="32" y="21" class="hdr">TELEMETRY_EXTRA.DAT</text>
-  <text x="384" y="21" text-anchor="end" class="lbl" style="fill: #a371f7;">ALL-TIME</text>
-
-  <!-- 2x3 Pixel Stat Tiles -->
-  <rect x="14" y="42" width="118" height="48" fill="#161b22"/>
-  <rect x="14" y="42" width="3" height="48" fill="#3fb950"/>
-  <text x="24" y="59" class="lbl">TOTAL CONTRI</text>
-  <text x="24" y="80" class="val" style="fill: #3fb950;">{total_contri}</text>
-
-  <rect x="141" y="42" width="118" height="48" fill="#161b22"/>
-  <rect x="141" y="42" width="3" height="48" fill="#a371f7"/>
-  <text x="151" y="59" class="lbl">ACTIVE DAYS</text>
-  <text x="151" y="80" class="val" style="fill: #a371f7;">{active_days}</text>
-
-  <rect x="268" y="42" width="118" height="48" fill="#161b22"/>
-  <rect x="268" y="42" width="3" height="48" fill="#f778ba"/>
-  <text x="278" y="59" class="lbl">PEAK DAY</text>
-  <text x="278" y="80" class="val" style="fill: #f778ba;">{peak_day} commits</text>
-
-  <rect x="14" y="100" width="118" height="48" fill="#161b22"/>
-  <rect x="14" y="100" width="3" height="48" fill="#58a6ff"/>
-  <text x="24" y="117" class="lbl">LONGEST STREAK</text>
-  <text x="24" y="138" class="val" style="fill: #58a6ff;">{longest_streak} days</text>
-
-  <rect x="141" y="100" width="118" height="48" fill="#161b22"/>
-  <rect x="141" y="100" width="3" height="48" fill="#f2cc60"/>
-  <text x="151" y="117" class="lbl">REPOSITORIES</text>
-  <text x="151" y="138" class="val" style="fill: #f2cc60;">{extra.get("repos", 0)}</text>
-
-  <rect x="268" y="100" width="118" height="48" fill="#161b22"/>
-  <rect x="268" y="100" width="3" height="48" fill="#79c0ff"/>
-  <text x="278" y="117" class="lbl">TOTAL FORKS</text>
-  <text x="278" y="138" class="val" style="fill: #79c0ff;">{extra.get("forks", 0)}</text>
-
-  <!-- Bottom Top Languages Bar -->
-  <rect x="14" y="160" width="372" height="32" fill="#161b22"/>
-  <rect x="14" y="160" width="3" height="32" fill="#58a6ff"/>
-  <text x="24" y="180" class="sub">TOP: {escape(lang_str)}</text>
 </svg>
 '''
 
@@ -899,23 +737,7 @@ def generate_pixel_heading_svg(title: str, accent: str, icon_key: str) -> str:
                     f'<rect x="{2 + c * 2}" y="{6 + r * 2}" width="2" height="2" fill="{clr}"/>'
                 )
 
-    cx = 28
-    ty = 7
-    text_rects = []
-    for ch in title.upper():
-        if ch == " ":
-            cx += 3 * px
-            continue
-        glyph = FONT_5X7.get(ch)
-        if not glyph:
-            continue
-        for r, row in enumerate(glyph):
-            for c, bit in enumerate(row):
-                if bit == "1":
-                    text_rects.append(
-                        f'<rect x="{cx + c * px}" y="{ty + r * px}" width="{px}" height="{px}" fill="{accent}"/>'
-                    )
-        cx += 5 * px + 1
+    text_rects, cx = render_pixel_text(title.upper(), start_x=28, y=7, px=px, color=accent)
 
     bar_w = min(cx + 4, 420)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 32" width="100%" shape-rendering="crispEdges">
@@ -945,39 +767,15 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
 
     text_x = icon_box_w + 7
     text_y = (28 - 7 * px) // 2
-    text_rects = []
-    cx = text_x
-    for ch in label.upper():
-        glyph = FONT_5X7.get(ch)
-        if not glyph:
-            cx += 3 * px
-            continue
-        for r, row in enumerate(glyph):
-            for c, bit in enumerate(row):
-                if bit == "1":
-                    text_rects.append(
-                        f'<rect x="{cx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#dceceb"/>'
-                    )
-        cx += 5 * px + 1
+    text_rects, cx = render_pixel_text(label.upper(), start_x=text_x, y=text_y, px=px, color="#dceceb")
 
     extra_bg = ""
     shadow_w = 0
     if right_text:
         cx += 4
         rbox_x = cx
-        rx = cx + 6
-        for ch in right_text.upper():
-            glyph = FONT_5X7.get(ch)
-            if not glyph:
-                rx += 3 * px
-                continue
-            for r, row in enumerate(glyph):
-                for c, bit in enumerate(row):
-                    if bit == "1":
-                        text_rects.append(
-                            f'<rect x="{rx + c * px}" y="{text_y + r * px}" width="{px}" height="{px}" fill="#f0f7f6"/>'
-                        )
-            rx += 5 * px + 1
+        right_rects, rx = render_pixel_text(right_text.upper(), start_x=cx + 6, y=text_y, px=px, color="#f0f7f6")
+        text_rects.extend(right_rects)
         total_w = rx + 6
         shadow_w = rbox_x - icon_box_w
         extra_bg = f'<rect x="{rbox_x}" y="2" width="{total_w - rbox_x - 2}" height="24" fill="{accent}"/>'
@@ -995,106 +793,6 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
   {extra_bg}
   {"".join(icon_rects)}
   {"".join(text_rects)}
-</svg>
-'''
-
-
-def generate_pixel_pulse_svg(latest_push: dict) -> str:
-    repo = latest_push.get("repo", USERNAME)
-    msg = " ".join((latest_push.get("message") or "Updated repository").split())
-    dt = latest_push.get("date", "")
-    summary = f"{USERNAME}/{repo}  •  {msg}"
-    if len(summary) > 68:
-        summary = summary[:65].rstrip() + "..."
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 44" width="100%" shape-rendering="crispEdges">
-  <style>
-    .tag {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #3fb950; letter-spacing: 0.5px; }}
-    .txt {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #e6edf3; }}
-    .dt {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
-    .led {{ animation: pulse 1.4s steps(2, end) infinite; }}
-    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-  </style>
-  <rect x="6" y="0" width="808" height="44" fill="#30363d"/>
-  <rect x="0" y="6" width="820" height="32" fill="#30363d"/>
-  <rect x="4" y="4" width="812" height="36" fill="#0d1117"/>
-  <rect x="4" y="4" width="6" height="36" fill="#3fb950"/>
-
-  <rect x="20" y="17" width="10" height="10" fill="#3fb950" class="led"/>
-  <text x="38" y="26" class="tag">LATEST PUSH:</text>
-  <text x="136" y="26" class="txt">{escape(summary)}</text>
-  <text x="802" y="26" text-anchor="end" class="dt">{escape(dt)}</text>
-</svg>
-'''
-
-
-def generate_pixel_langs_svg(lang_bytes: list[tuple[str, int]]) -> str:
-    total_bytes = sum(sz for _, sz in lang_bytes) or 1
-    top = lang_bytes[:5]
-    other_bytes = sum(sz for _, sz in lang_bytes[5:])
-    items = list(top)
-    if other_bytes > 0:
-        items.append(("Other", other_bytes))
-
-    palette = {
-        "Python": "#58a6ff",
-        "HTML": "#f778ba",
-        "JavaScript": "#f2cc60",
-        "TypeScript": "#a371f7",
-        "CSS": "#d2a8ff",
-        "Jupyter Notebook": "#ff7b72",
-        "C": "#3fb950",
-        "C++": "#f34b7d",
-        "Other": "#8b949e",
-    }
-    short = {"Jupyter Notebook": "Jupyter"}
-
-    total_blocks = 97
-    block_langs = []
-    for idx, (lname, sz) in enumerate(items):
-        cnt = max(1, round((sz / total_bytes) * total_blocks))
-        block_langs.extend([lname] * cnt)
-    while len(block_langs) < total_blocks and items:
-        block_langs.append(items[0][0])
-    block_langs = block_langs[:total_blocks]
-
-    bar_rects = []
-    for bi, lname in enumerate(block_langs):
-        bx = 20 + bi * 8
-        clr = palette.get(lname, "#58a6ff")
-        bar_rects.append(f'<rect x="{bx}" y="44" width="6" height="14" fill="{clr}"/>')
-
-    legend_svg = []
-    lx = 20
-    for lname, sz in items:
-        pct = (sz / total_bytes) * 100
-        disp = short.get(lname, lname)
-        clr = palette.get(lname, "#58a6ff")
-        label = f"{disp} {pct:.1f}%"
-        legend_svg.append(f'<rect x="{lx}" y="70" width="8" height="8" fill="{clr}"/>')
-        legend_svg.append(f'<text x="{lx + 12}" y="78" class="lgd">{escape(label)}</text>')
-        lx += 18 + len(label) * 6.8 + 10
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 96" width="100%" shape-rendering="crispEdges">
-  <style>
-    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #58a6ff; }}
-    .sub {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #8b949e; }}
-    .lgd {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; fill: #c9d1d9; }}
-  </style>
-  <rect x="8" y="0" width="804" height="96" fill="#30363d"/>
-  <rect x="0" y="8" width="820" height="80" fill="#30363d"/>
-  <rect x="8" y="4" width="804" height="88" fill="#161b22"/>
-  <rect x="4" y="8" width="812" height="80" fill="#161b22"/>
-  <rect x="12" y="12" width="796" height="72" fill="#0d1117"/>
-
-  <rect x="12" y="12" width="796" height="24" fill="#161b22"/>
-  <rect x="12" y="36" width="796" height="2" fill="#30363d"/>
-  <rect x="20" y="19" width="10" height="10" fill="#58a6ff"/>
-  <text x="38" y="28" class="hdr">LANGUAGE_MATRIX.BIN</text>
-  <text x="798" y="28" text-anchor="end" class="sub">CODEBASE COMPOSITION</text>
-
-  {"".join(bar_rects)}
-  {"".join(legend_svg)}
 </svg>
 '''
 
@@ -1212,32 +910,6 @@ def update_readme_asset_versions(cache_tag: str) -> None:
         rf'(?:\./assets/|https://raw\.githubusercontent\.com/{re.escape(USERNAME)}/{re.escape(USERNAME)}/main/assets/)([A-Za-z0-9_.-]+\.svg)(?:\?v=[A-Za-z0-9_.-]+)?'
     )
     updated = pattern.sub(rf"{base}\1?v={cache_tag}", content)
-    if updated != content:
-        with open(README_PATH, "w", encoding="utf-8") as f:
-            f.write(updated)
-
-
-def update_readme_pulse(latest_push: dict) -> None:
-    if not os.path.exists(README_PATH):
-        return
-    with open(README_PATH, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    block = (
-        f'<!-- PULSE:START -->\n'
-        f'<p align="center">\n'
-        f'  <a href="{escape(latest_push["url"])}">\n'
-        f'    <img src="./assets/pixel-pulse.svg" alt="Latest Push Pulse" width="100%" />\n'
-        f'  </a>\n'
-        f'</p>\n'
-        f'<!-- PULSE:END -->'
-    )
-    updated = re.sub(
-        r"<!-- PULSE:START -->.*?<!-- PULSE:END -->",
-        block,
-        content,
-        flags=re.DOTALL,
-    )
     if updated != content:
         with open(README_PATH, "w", encoding="utf-8") as f:
             f.write(updated)
