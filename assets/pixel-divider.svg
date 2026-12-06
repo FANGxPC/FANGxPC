@@ -1,56 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 20" width="100%" height="20" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 24" width="100%" height="24" shape-rendering="crispEdges">
   <style>
-    .pulse-center {
-      animation: centerGlow 2s steps(3, end) infinite;
+    .sig-l { animation: flowL 2.8s linear infinite; }
+    .sig-r { animation: flowR 2.8s linear infinite; }
+    .core { animation: corePulse 1.8s steps(2, end) infinite; }
+    @keyframes flowL {
+      0% { transform: translateX(0px); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(220px); opacity: 0; }
     }
-    .runner-left {
-      animation: slideLeft 3.2s linear infinite;
+    @keyframes flowR {
+      0% { transform: translateX(0px); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(-220px); opacity: 0; }
     }
-    .runner-right {
-      animation: slideRight 3.2s linear infinite;
-    }
-    @keyframes centerGlow {
+    @keyframes corePulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
-    @keyframes slideLeft {
-      0% { transform: translateX(0px); opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translateX(-280px); opacity: 0; }
-    }
-    @keyframes slideRight {
-      0% { transform: translateX(0px); opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translateX(280px); opacity: 0; }
+      50% { opacity: 0.4; }
     }
   </style>
 
-  <!-- Base pixel track -->
-  <rect x="0" y="9" width="320" height="2" fill="#30363d"/>
-  <rect x="480" y="9" width="320" height="2" fill="#30363d"/>
+  <!-- Stepped Pixel Circuit Trace Track -->
+  <rect x="0" y="11" width="240" height="2" fill="#21262d"/>
+  <rect x="240" y="7" width="2" height="6" fill="#30363d"/>
+  <rect x="240" y="7" width="90" height="2" fill="#30363d"/>
+  <rect x="330" y="7" width="2" height="6" fill="#58a6ff"/>
+  <rect x="330" y="11" width="48" height="2" fill="#58a6ff"/>
 
-  <!-- Animated pixel energy pulses -->
-  <rect x="308" y="8" width="10" height="4" fill="#58a6ff" class="runner-left"/>
-  <rect x="482" y="8" width="10" height="4" fill="#f778ba" class="runner-right"/>
+  <rect x="422" y="11" width="48" height="2" fill="#58a6ff"/>
+  <rect x="468" y="7" width="2" height="6" fill="#58a6ff"/>
+  <rect x="470" y="7" width="90" height="2" fill="#30363d"/>
+  <rect x="558" y="7" width="2" height="6" fill="#30363d"/>
+  <rect x="560" y="11" width="240" height="2" fill="#21262d"/>
 
-  <!-- Center pixel arcade gem -->
-  <g class="pulse-center">
-    <rect x="328" y="8" width="16" height="4" fill="#58a6ff"/>
-    <rect x="348" y="6" width="8" height="8" fill="#a371f7"/>
-    <rect x="360" y="4" width="12" height="12" fill="#f778ba"/>
-    <rect x="376" y="6" width="8" height="8" fill="#a371f7"/>
-    <rect x="388" y="8" width="24" height="4" fill="#3fb950"/>
-    <rect x="416" y="6" width="8" height="8" fill="#a371f7"/>
-    <rect x="428" y="4" width="12" height="12" fill="#f778ba"/>
-    <rect x="444" y="6" width="8" height="8" fill="#a371f7"/>
-    <rect x="456" y="8" width="16" height="4" fill="#58a6ff"/>
+  <!-- End Solder Pads -->
+  <rect x="236" y="9" width="6" height="6" fill="#58a6ff"/>
+  <rect x="558" y="9" width="6" height="6" fill="#f778ba"/>
+
+  <!-- Traveling Data Packets -->
+  <rect x="16" y="10" width="12" height="4" fill="#58a6ff" class="sig-l"/>
+  <rect x="772" y="10" width="12" height="4" fill="#a371f7" class="sig-r"/>
+
+  <!-- Center Pixel Code Brackets & Neural Core < ◆ > -->
+  <g transform="translate(382, 4)">
+    <!-- Left < -->
+    <rect x="0" y="7" width="3" height="2" fill="#8b949e"/>
+    <rect x="3" y="5" width="3" height="2" fill="#8b949e"/>
+    <rect x="3" y="9" width="3" height="2" fill="#8b949e"/>
+    <rect x="6" y="3" width="3" height="2" fill="#8b949e"/>
+    <rect x="6" y="11" width="3" height="2" fill="#8b949e"/>
+
+    <!-- Center Glowing Pixel Node -->
+    <g class="core">
+      <rect x="16" y="2" width="4" height="12" fill="#a371f7"/>
+      <rect x="14" y="4" width="8" height="8" fill="#58a6ff"/>
+      <rect x="12" y="6" width="12" height="4" fill="#3fb950"/>
+      <rect x="16" y="6" width="4" height="4" fill="#e6edf3"/>
+    </g>
+
+    <!-- Right > -->
+    <rect x="27" y="3" width="3" height="2" fill="#8b949e"/>
+    <rect x="27" y="11" width="3" height="2" fill="#8b949e"/>
+    <rect x="30" y="5" width="3" height="2" fill="#8b949e"/>
+    <rect x="30" y="9" width="3" height="2" fill="#8b949e"/>
+    <rect x="33" y="7" width="3" height="2" fill="#8b949e"/>
   </g>
-
-  <!-- Corner pixel sparks -->
-  <rect x="296" y="4" width="4" height="4" fill="#58a6ff"/>
-  <rect x="308" y="13" width="4" height="4" fill="#a371f7"/>
-  <rect x="488" y="13" width="4" height="4" fill="#a371f7"/>
-  <rect x="500" y="4" width="4" height="4" fill="#58a6ff"/>
 </svg>
