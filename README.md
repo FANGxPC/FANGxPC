@@ -115,7 +115,3 @@
 <p align="center">
   <img src="./assets/pixel-quote.svg" alt="Dynamic Pixel Art Dev Quote" width="100%" />
 </p>
-
-<p align="center">
-  <img src="./assets/pixel-footer.svg" alt="Press Start Pixel Footer" width="100%" />
-</p>
