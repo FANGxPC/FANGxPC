@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 28" width="102" height="28" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 28" width="102" height="28">
   <!-- Stepped 8-bit Pixel Button Frame -->
   <rect x="2" y="0" width="98" height="28" fill="#e65560"/>
   <rect x="0" y="2" width="102" height="24" fill="#e65560"/>

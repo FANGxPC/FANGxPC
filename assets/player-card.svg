@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 206" width="100%" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 190" width="100%">
   <style>
     .bg-screen { fill: #0e141b; }
     .frame-outer { fill: #2c3a44; }
     .frame-inner { fill: #141d24; }
-    .title { font-family: 'Courier New', Courier, monospace; font-size: 16px; font-weight: 700; fill: #d8dee9; letter-spacing: 1px; }
-    .subtitle { font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #8b949e; letter-spacing: 1px; }
-    .label { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #8b949e; }
-    .val { font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #d8dee9; }
+    .title { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 15px; font-weight: 700; fill: #d8dee9; letter-spacing: 0.5px; }
+    .subtitle { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12px; font-weight: 700; fill: #8b949e; letter-spacing: 0.5px; }
+    .label { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #8b949e; }
+    .val { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #d8dee9; }
 
     .cursor { animation: breathe 2.4s ease-in-out infinite; }
     .steam-1 { animation: steam 3.2s ease-in-out infinite; }
@@ -17,14 +17,14 @@
   </style>
 
   <!-- Stepped Pixel Window Frame (Kirokaze Moonlit Blinds Left & Cool Slate-Grey Right) -->
-  <rect x="8" y="0" width="804" height="206" class="frame-outer"/>
-  <rect x="0" y="8" width="820" height="190" class="frame-outer"/>
+  <rect x="8" y="0" width="644" height="190" class="frame-outer"/>
+  <rect x="0" y="8" width="660" height="174" class="frame-outer"/>
   <!-- Top edge stepped moonlight-to-grey gradient -->
-  <rect x="8" y="0" width="210" height="6" fill="#3c5e61"/>
-  <rect x="14" y="0" width="96" height="6" fill="#4d787a"/>
-  <rect x="218" y="0" width="90" height="6" fill="#334d52"/>
-  <rect x="590" y="0" width="110" height="6" fill="#2f363d"/>
-  <rect x="700" y="0" width="112" height="6" fill="#384148"/>
+  <rect x="8" y="0" width="170" height="6" fill="#3c5e61"/>
+  <rect x="14" y="0" width="86" height="6" fill="#4d787a"/>
+  <rect x="178" y="0" width="80" height="6" fill="#334d52"/>
+  <rect x="460" y="0" width="90" height="6" fill="#2f363d"/>
+  <rect x="550" y="0" width="102" height="6" fill="#384148"/>
   <!-- Left edge subtle window-blinds light bars -->
   <rect x="0" y="14" width="6" height="10" fill="#4d787a"/>
   <rect x="0" y="32" width="6" height="10" fill="#446b6d"/>
@@ -32,122 +32,124 @@
   <rect x="0" y="68" width="6" height="10" fill="#334d52"/>
   <rect x="0" y="86" width="6" height="10" fill="#2f4448"/>
   <!-- Right & bottom-right edge cool slate-grey rim -->
-  <rect x="814" y="96" width="6" height="102" fill="#384148"/>
-  <rect x="814" y="138" width="6" height="44" fill="#454f57"/>
-  <rect x="580" y="200" width="232" height="6" fill="#384148"/>
-  <rect x="690" y="200" width="110" height="6" fill="#454f57"/>
+  <rect x="654" y="88" width="6" height="94" fill="#384148"/>
+  <rect x="654" y="126" width="6" height="42" fill="#454f57"/>
+  <rect x="450" y="184" width="202" height="6" fill="#384148"/>
+  <rect x="540" y="184" width="100" height="6" fill="#454f57"/>
   <!-- Bottom-left subtle warm crimson-slate accent (hoodie/soda echo) -->
-  <rect x="8" y="200" width="96" height="6" fill="#4a3940"/>
-  <rect x="104" y="200" width="68" height="6" fill="#2f363d"/>
+  <rect x="8" y="184" width="88" height="6" fill="#4a3940"/>
+  <rect x="96" y="184" width="64" height="6" fill="#2f363d"/>
   <!-- Inner frame inset trough -->
-  <rect x="8" y="6" width="804" height="194" class="frame-inner"/>
-  <rect x="6" y="8" width="808" height="190" class="frame-inner"/>
+  <rect x="8" y="6" width="644" height="178" class="frame-inner"/>
+  <rect x="6" y="8" width="648" height="174" class="frame-inner"/>
   <!-- Corner step blocks -->
   <rect x="4" y="4" width="6" height="6" fill="#4d787a"/>
-  <rect x="810" y="4" width="6" height="6" fill="#384148"/>
-  <rect x="4" y="196" width="6" height="6" fill="#4a3940"/>
-  <rect x="810" y="196" width="6" height="6" fill="#454f57"/>
-  <rect x="12" y="12" width="796" height="182" class="bg-screen"/>
+  <rect x="650" y="4" width="6" height="6" fill="#384148"/>
+  <rect x="4" y="180" width="6" height="6" fill="#4a3940"/>
+  <rect x="650" y="180" width="6" height="6" fill="#454f57"/>
+  <rect x="12" y="12" width="636" height="166" class="bg-screen"/>
 
   <!-- Top Terminal Bar -->
-  <rect x="12" y="12" width="796" height="26" fill="#141d24"/>
-  <rect x="12" y="38" width="796" height="2" fill="#2c3a44"/>
-  <rect x="12" y="38" width="172" height="2" fill="#3c5e61"/>
-  <rect x="636" y="38" width="172" height="2" fill="#384148"/>
+  <rect x="12" y="12" width="636" height="26" fill="#141d24"/>
+  <rect x="12" y="38" width="636" height="2" fill="#2c3a44"/>
+  <rect x="12" y="38" width="150" height="2" fill="#3c5e61"/>
+  <rect x="498" y="38" width="150" height="2" fill="#384148"/>
   <rect x="24" y="20" width="10" height="10" fill="#e06c75"/>
   <rect x="40" y="20" width="10" height="10" fill="#e0b468"/>
   <rect x="56" y="20" width="10" height="10" fill="#5cc4b8"/>
   <text x="80" y="29" class="subtitle">fangxpc@genai: ~/profile.sh</text>
 
   <!-- Left Cozy Moonlit Room Stage -->
-  <rect x="24" y="50" width="176" height="134" fill="#141d24"/>
-  <rect x="24" y="50" width="176" height="4" fill="#2c3a44"/>
-  <rect x="24" y="50" width="76" height="4" fill="#3c5e61"/>
-  <rect x="24" y="180" width="176" height="4" fill="#2c3a44"/>
-  <rect x="24" y="50" width="4" height="134" fill="#2c3a44"/>
-  <rect x="24" y="50" width="4" height="56" fill="#3c5e61"/>
-  <rect x="196" y="50" width="4" height="134" fill="#2c3a44"/>
-  <rect x="196" y="128" width="4" height="56" fill="#384148"/>
-  <rect x="28" y="54" width="168" height="126" fill="#0d131a"/>
+  <g shape-rendering="crispEdges">
+    <rect x="22" y="46" width="170" height="126" fill="#141d24"/>
+    <rect x="22" y="46" width="170" height="4" fill="#2c3a44"/>
+    <rect x="22" y="46" width="72" height="4" fill="#3c5e61"/>
+    <rect x="22" y="168" width="170" height="4" fill="#2c3a44"/>
+    <rect x="22" y="46" width="4" height="126" fill="#2c3a44"/>
+    <rect x="22" y="46" width="4" height="52" fill="#3c5e61"/>
+    <rect x="188" y="46" width="4" height="126" fill="#2c3a44"/>
+    <rect x="188" y="120" width="4" height="52" fill="#384148"/>
+    <rect x="26" y="50" width="162" height="118" fill="#0d131a"/>
 
-  <!-- Soft Seafoam Window Blinds Beams -->
-  <rect x="30" y="57" width="60" height="5" fill="#28585b"/>
-  <rect x="30" y="65" width="64" height="5" fill="#3b8888"/>
-  <rect x="30" y="73" width="68" height="5" fill="#5cc4b8"/>
-  <rect x="30" y="81" width="62" height="5" fill="#3b8888"/>
-  <rect x="30" y="89" width="52" height="5" fill="#28585b"/>
-  <!-- Small Corkboard Sticky Notes on Wall -->
-  <rect x="150" y="58" width="40" height="24" fill="#21262d"/>
-  <rect x="154" y="62" width="12" height="14" fill="#e0b468"/>
-  <rect x="170" y="62" width="14" height="14" fill="#d8dee9"/>
-  <rect x="156" y="65" width="8" height="2" fill="#856834"/>
-  <rect x="172" y="66" width="10" height="2" fill="#6c78d4"/>
+    <!-- Soft Seafoam Window Blinds Beams -->
+    <rect x="28" y="53" width="58" height="5" fill="#28585b"/>
+    <rect x="28" y="61" width="62" height="5" fill="#3b8888"/>
+    <rect x="28" y="69" width="66" height="5" fill="#5cc4b8"/>
+    <rect x="28" y="77" width="60" height="5" fill="#3b8888"/>
+    <rect x="28" y="85" width="50" height="5" fill="#28585b"/>
+    <!-- Small Corkboard Sticky Notes on Wall -->
+    <rect x="144" y="54" width="38" height="22" fill="#21262d"/>
+    <rect x="148" y="57" width="12" height="14" fill="#e0b468"/>
+    <rect x="163" y="57" width="14" height="14" fill="#d8dee9"/>
+    <rect x="150" y="60" width="8" height="2" fill="#856834"/>
+    <rect x="165" y="61" width="10" height="2" fill="#6c78d4"/>
 
-  <!-- Cozy Pixel Desk & CRT Workstation -->
-  <g transform="translate(38, 48)">
-    <!-- Desk Surface -->
-    <rect x="0" y="114" width="148" height="8" fill="#3c4652"/>
-    <rect x="4" y="114" width="76" height="3" fill="#4f5f6b"/>
-    <rect x="4" y="122" width="140" height="4" fill="#212830"/>
+    <!-- Cozy Pixel Desk & CRT Workstation -->
+    <g transform="translate(34, 42)">
+      <!-- Desk Surface -->
+      <rect x="0" y="114" width="148" height="8" fill="#3c4652"/>
+      <rect x="4" y="114" width="76" height="3" fill="#4f5f6b"/>
+      <rect x="4" y="122" width="140" height="4" fill="#212830"/>
 
-    <!-- CRT Monitor with Soft Indigo Screen -->
-    <rect x="14" y="18" width="96" height="72" fill="#525f6b"/>
-    <rect x="18" y="22" width="88" height="64" fill="#242b35"/>
-    <rect x="24" y="28" width="76" height="50" fill="#4854ad"/>
-    <!-- Subtle Desk Indigo Spill -->
-    <rect x="44" y="114" width="52" height="4" fill="#4854ad"/>
+      <!-- CRT Monitor with Soft Indigo Screen -->
+      <rect x="14" y="18" width="96" height="72" fill="#525f6b"/>
+      <rect x="18" y="22" width="88" height="64" fill="#242b35"/>
+      <rect x="24" y="28" width="76" height="50" fill="#4854ad"/>
+      <!-- Subtle Desk Indigo Spill -->
+      <rect x="44" y="114" width="52" height="4" fill="#4854ad"/>
 
-    <!-- Monitor Stand -->
-    <rect x="52" y="90" width="18" height="10" fill="#39434f"/>
-    <rect x="40" y="100" width="42" height="6" fill="#28303b"/>
-    <!-- Keyboard -->
-    <rect x="16" y="108" width="76" height="6" fill="#343f4a"/>
-    <rect x="20" y="108" width="12" height="3" fill="#7ecfc4"/>
-    <rect x="36" y="108" width="24" height="3" fill="#5cc4b8"/>
-    <rect x="64" y="108" width="14" height="3" fill="#929de0"/>
+      <!-- Monitor Stand -->
+      <rect x="52" y="90" width="18" height="10" fill="#39434f"/>
+      <rect x="40" y="100" width="42" height="6" fill="#28303b"/>
+      <!-- Keyboard -->
+      <rect x="16" y="108" width="76" height="6" fill="#343f4a"/>
+      <rect x="20" y="108" width="12" height="3" fill="#7ecfc4"/>
+      <rect x="36" y="108" width="24" height="3" fill="#5cc4b8"/>
+      <rect x="64" y="108" width="14" height="3" fill="#929de0"/>
 
-    <!-- Soft Code Inside CRT Screen -->
-    <rect x="28" y="34" width="26" height="4" fill="#82dfd3"/>
-    <rect x="28" y="43" width="38" height="4" fill="#eef2f6"/>
-    <rect x="34" y="52" width="30" height="4" fill="#e0b468"/>
-    <rect x="28" y="61" width="20" height="4" fill="#e06c75"/>
-    <rect x="52" y="61" width="6" height="4" fill="#82dfd3" class="cursor"/>
+      <!-- Soft Code Inside CRT Screen -->
+      <rect x="28" y="34" width="26" height="4" fill="#82dfd3"/>
+      <rect x="28" y="43" width="38" height="4" fill="#eef2f6"/>
+      <rect x="34" y="52" width="30" height="4" fill="#e0b468"/>
+      <rect x="28" y="61" width="20" height="4" fill="#e06c75"/>
+      <rect x="52" y="61" width="6" height="4" fill="#82dfd3" class="cursor"/>
 
-    <!-- Status Nodes on Screen Right -->
-    <rect x="74" y="34" width="6" height="6" fill="#e06c75"/>
-    <rect x="88" y="44" width="6" height="6" fill="#5cc4b8"/>
-    <rect x="74" y="56" width="6" height="6" fill="#e0b468"/>
+      <!-- Status Nodes on Screen Right -->
+      <rect x="74" y="34" width="6" height="6" fill="#e06c75"/>
+      <rect x="88" y="44" width="6" height="6" fill="#5cc4b8"/>
+      <rect x="74" y="56" width="6" height="6" fill="#e0b468"/>
 
-    <!-- Coral & Silver Pixel Soda Can -->
-    <rect x="102" y="96" width="12" height="18" fill="#d95b66"/>
-    <rect x="102" y="96" width="12" height="3" fill="#c3cfd9"/>
-    <rect x="105" y="102" width="6" height="4" fill="#eef2f6"/>
-    <rect x="102" y="111" width="12" height="3" fill="#a13d46"/>
+      <!-- Coral & Silver Pixel Soda Can -->
+      <rect x="102" y="96" width="12" height="18" fill="#d95b66"/>
+      <rect x="102" y="96" width="12" height="3" fill="#c3cfd9"/>
+      <rect x="105" y="102" width="6" height="4" fill="#eef2f6"/>
+      <rect x="102" y="111" width="12" height="3" fill="#a13d46"/>
 
-    <!-- Warm Golden Coffee Mug -->
-    <rect x="122" y="94" width="18" height="20" fill="#e0b468"/>
-    <rect x="124" y="96" width="14" height="4" fill="#6e4e37"/>
-    <rect x="140" y="98" width="5" height="10" fill="#be934c"/>
-    <rect x="122" y="110" width="18" height="4" fill="#be934c"/>
-    <!-- Gentle Pixel Steam -->
-    <g class="steam-1">
-      <rect x="126" y="82" width="3" height="6" fill="#7ecfc4"/>
-      <rect x="128" y="76" width="3" height="4" fill="#5cc4b8"/>
-    </g>
-    <g class="steam-2">
-      <rect x="133" y="84" width="3" height="5" fill="#929de0"/>
-      <rect x="135" y="78" width="3" height="4" fill="#929de0"/>
+      <!-- Warm Golden Coffee Mug -->
+      <rect x="122" y="94" width="18" height="20" fill="#e0b468"/>
+      <rect x="124" y="96" width="14" height="4" fill="#6e4e37"/>
+      <rect x="140" y="98" width="5" height="10" fill="#be934c"/>
+      <rect x="122" y="110" width="18" height="4" fill="#be934c"/>
+      <!-- Gentle Pixel Steam -->
+      <g class="steam-1">
+        <rect x="126" y="82" width="3" height="6" fill="#7ecfc4"/>
+        <rect x="128" y="76" width="3" height="4" fill="#5cc4b8"/>
+      </g>
+      <g class="steam-2">
+        <rect x="133" y="84" width="3" height="5" fill="#929de0"/>
+        <rect x="135" y="78" width="3" height="4" fill="#929de0"/>
+      </g>
     </g>
   </g>
 
   <!-- Right Panel: Relaxed Colorful Profile Info -->
-  <text x="224" y="80" class="title"><tspan fill="#68c9bd">MD SADIQUE IMAM</tspan>  <tspan fill="#6e7681">//</tspan>  <tspan fill="#e06c75">@FANGxPC</tspan></text>
-  <rect x="530" y="68" width="10" height="14" fill="#7b86d6" class="cursor"/>
-  <rect x="224" y="94" width="564" height="2" fill="#21262d"/>
+  <text x="210" y="76" class="title"><tspan fill="#68c9bd">MD SADIQUE IMAM</tspan>  <tspan fill="#6e7681">//</tspan>  <tspan fill="#e06c75">@FANGxPC</tspan></text>
+  <rect x="494" y="64" width="10" height="14" fill="#7b86d6" class="cursor"/>
+  <rect x="210" y="90" width="424" height="2" fill="#21262d"/>
 
-  <text x="224" y="124" class="label">ROLE :</text>
-  <text x="290" y="124" class="val" style="fill: #98a2eb;">Generative AI &amp; <tspan fill="#7ecfc4">Multi-Agent Systems</tspan> Engineer</text>
+  <text x="210" y="119" class="label">ROLE :</text>
+  <text x="268" y="119" class="val" style="fill: #98a2eb;">Generative AI &amp; <tspan fill="#7ecfc4">Multi-Agent Systems</tspan> Engineer</text>
 
-  <text x="224" y="152" class="label">EDU  :</text>
-  <text x="290" y="152" class="val">Int. M.Tech CSE @ <tspan fill="#e0b468">VIT Vellore</tspan></text>
+  <text x="210" y="147" class="label">EDU  :</text>
+  <text x="268" y="147" class="val">Int. M.Tech CSE @ <tspan fill="#e0b468">VIT Vellore</tspan></text>
 </svg>

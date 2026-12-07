@@ -301,17 +301,20 @@ def fetch_github_data() -> tuple[list[dict], dict, dict]:
     return pins, cal, extra
 
 
+MONO_FONT = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+
+
 def render_pixel_text(
     text: str,
-    start_x: int,
-    y: int,
-    px: int,
+    start_x: float,
+    y: float,
+    px: float,
     color: str | Callable[[int], str],
-    char_gap: int = 1,
-) -> tuple[list[str], int]:
+    char_gap: float = 1,
+) -> tuple[list[str], float]:
     """Render pixel text using FONT_5X7 into SVG rects and return (rects, next_x)."""
     rects: list[str] = []
-    cx = start_x
+    cx = float(start_x)
     for idx, ch in enumerate(text):
         glyph = FONT_5X7.get(ch)
         if ch == " " or not glyph:
@@ -322,7 +325,7 @@ def render_pixel_text(
             for c, bit in enumerate(row):
                 if bit == "1":
                     rects.append(
-                        f'<rect x="{cx + c * px}" y="{y + r * px}" width="{px}" height="{px}" fill="{fill}"/>'
+                        f'<rect x="{cx + c * px:g}" y="{y + r * px:g}" width="{px:g}" height="{px:g}" fill="{fill}"/>'
                     )
         cx += 5 * px + char_gap
     return rects, cx
@@ -340,9 +343,9 @@ def generate_pixel_greeting() -> str:
         char_gap=px,
     )
 
-    cursor_x = x_cursor + 2
+    cursor_x = int(x_cursor + 2)
     width = cursor_x + 28
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 48" width="{width}" height="48" shape-rendering="crispEdges">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 48" width="100%">
   <style>
     .cur {{ animation: breathe 2.4s ease-in-out infinite; }}
     @keyframes breathe {{ 0%, 100% {{ opacity: 0.95; }} 50% {{ opacity: 0.3; }} }}
@@ -361,65 +364,70 @@ def generate_pin_svg(repo: dict, idx: int = 0) -> str:
     desc = " ".join((repo.get("description") or "").split())
 
     disp_name = name if len(name) <= 50 else name[:47] + "..."
-    desc_lines = textwrap.wrap(desc, width=92)
-    if len(desc_lines) > 2:
-        desc_lines = desc_lines[:2]
-        desc_lines[-1] = desc_lines[-1][:89].rstrip() + "..."
+    desc_lines = textwrap.wrap(desc, width=60)
+    if len(desc_lines) > 3:
+        desc_lines = desc_lines[:3]
+        desc_lines[-1] = desc_lines[-1][:57].rstrip() + "..."
 
-    dy = 58 if len(desc_lines) == 2 else 66
+    dy = 56
     desc_svg = []
     for dl in desc_lines:
-        desc_svg.append(f'<text x="48" y="{dy}" class="desc">{escape(dl)}</text>')
-        dy += 19
+        desc_svg.append(f'<text x="44" y="{dy}" class="desc">{escape(dl)}</text>')
+        dy += 18
 
-    h = 96
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {h}" width="100%" shape-rendering="crispEdges">
+    meta_y = dy + 4
+    h = meta_y + 22
+    w = 560
+    lang_x = 44
+    lang_text_x = lang_x + 15
+    stars_x = lang_text_x + max(len(lang), 4) * 8 + 26
+    forks_x = stars_x + len(str(repo["stars"])) * 8 + 38
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   <style>
-    .repo-name {{ font-family: 'Courier New', Courier, monospace; font-size: 16px; font-weight: 700; }}
-    .desc {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 600; fill: #b8d1d0; }}
-    .meta {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #7ca7aa; }}
+    .repo-name {{ font-family: {MONO_FONT}; font-size: 14.5px; font-weight: 700; }}
+    .desc {{ font-family: {MONO_FONT}; font-size: 12.5px; font-weight: 600; fill: #b8d1d0; }}
+    .meta {{ font-family: {MONO_FONT}; font-size: 12px; font-weight: 700; fill: #7ca7aa; }}
   </style>
 
   <!-- Stepped Pixel Horizontal Tile -->
-  <rect x="6" y="0" width="808" height="{h}" fill="#30363d"/>
-  <rect x="0" y="6" width="820" height="{h - 12}" fill="#30363d"/>
-  <rect x="4" y="4" width="812" height="{h - 8}" fill="#0d1117"/>
+  <rect x="6" y="0" width="{w - 12}" height="{h}" fill="#30363d"/>
+  <rect x="0" y="6" width="{w}" height="{h - 12}" fill="#30363d"/>
+  <rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="#0d1117"/>
   <rect x="4" y="4" width="6" height="{h - 8}" fill="{accent}"/>
 
   <!-- Pixel Cartridge / Repo Icon -->
-  <g transform="translate(18, 17)">
+  <g transform="translate(18, 15)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="18" height="18" fill="#161b22"/>
     <rect x="2" y="2" width="14" height="10" fill="{accent}"/>
     <rect x="6" y="5" width="6" height="5" fill="#0d1117"/>
     <rect x="3" y="14" width="12" height="2" fill="#8b949e"/>
   </g>
 
-  <!-- Repo Title -->
-  <text x="48" y="31" class="repo-name" fill="{accent}">{escape(disp_name)}</text>
-
-  <!-- Right-Aligned Pixel Telemetry -->
-  <rect x="574" y="21" width="9" height="9" fill="{lang_clr}"/>
-  <text x="590" y="30" class="meta" style="fill: #e6f5f4;">{escape(lang)}</text>
-
-  <rect x="692" y="21" width="9" height="9" fill="#f5c256"/>
-  <rect x="694" y="23" width="5" height="5" fill="#fff0b8"/>
-  <text x="708" y="30" class="meta">{repo["stars"]}</text>
-
-  <rect x="742" y="21" width="3" height="9" fill="#7c8cff"/>
-  <rect x="748" y="21" width="3" height="6" fill="#7c8cff"/>
-  <rect x="745" y="24" width="3" height="2" fill="#7c8cff"/>
-  <text x="756" y="30" class="meta">{repo["forks"]}</text>
-
-  <!-- Pixel Open Arrow -->
-  <g transform="translate(792, 20)">
+  <!-- Repo Title & Open Arrow -->
+  <text x="44" y="29" class="repo-name" fill="{accent}">{escape(disp_name)}</text>
+  <g transform="translate({w - 26}, 19)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="3" height="10" fill="{accent}"/>
     <rect x="3" y="2" width="3" height="6" fill="{accent}"/>
     <rect x="6" y="4" width="3" height="2" fill="{accent}"/>
   </g>
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
-  <rect x="48" y="39" width="756" height="1" fill="#21262d"/>
+  <rect x="44" y="38" width="{w - 60}" height="1" fill="#21262d"/>
   {"".join(desc_svg)}
+
+  <!-- Bottom Pixel Telemetry Row -->
+  <rect x="{lang_x}" y="{meta_y}" width="9" height="9" fill="{lang_clr}"/>
+  <text x="{lang_text_x}" y="{meta_y + 9}" class="meta" style="fill: #e6f5f4;">{escape(lang)}</text>
+
+  <rect x="{stars_x}" y="{meta_y}" width="9" height="9" fill="#f5c256"/>
+  <rect x="{stars_x + 2}" y="{meta_y + 2}" width="5" height="5" fill="#fff0b8"/>
+  <text x="{stars_x + 15}" y="{meta_y + 9}" class="meta">{repo["stars"]}</text>
+
+  <rect x="{forks_x}" y="{meta_y}" width="3" height="9" fill="#7c8cff"/>
+  <rect x="{forks_x + 6}" y="{meta_y}" width="3" height="6" fill="#7c8cff"/>
+  <rect x="{forks_x + 3}" y="{meta_y + 3}" width="3" height="2" fill="#7c8cff"/>
+  <text x="{forks_x + 14}" y="{meta_y + 9}" class="meta">{repo["forks"]}</text>
 </svg>
 '''
 
@@ -435,9 +443,9 @@ def generate_heatmap_svg(cal: dict) -> str:
         "FOURTH_QUARTILE": "#39d353",
     }
     months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-    cell = 11
-    gap = 3
-    start_x = 38
+    cell = 10
+    gap = 2
+    start_x = 46
     start_y = 60
 
     cells_svg = []
@@ -457,44 +465,44 @@ def generate_heatmap_svg(cal: dict) -> str:
             color = palette.get(lvl, "#161b22")
             cells_svg.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{color}"/>')
 
-    width = 820
-    height = 192
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" shape-rendering="crispEdges">
+    width = 700
+    height = 180
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">
   <style>
-    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; }}
-    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 700; fill: #7ca7aa; }}
+    .hdr {{ font-family: {MONO_FONT}; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }}
+    .lbl {{ font-family: {MONO_FONT}; font-size: 11px; font-weight: 700; fill: #7ca7aa; }}
   </style>
 
   <!-- Stepped Pixel Frame -->
-  <rect x="8" y="0" width="804" height="{height}" fill="#30363d"/>
+  <rect x="8" y="0" width="{width - 16}" height="{height}" fill="#30363d"/>
   <rect x="0" y="8" width="{width}" height="{height - 16}" fill="#30363d"/>
-  <rect x="8" y="4" width="804" height="{height - 8}" fill="#161b22"/>
+  <rect x="8" y="4" width="{width - 16}" height="{height - 8}" fill="#161b22"/>
   <rect x="4" y="8" width="{width - 8}" height="{height - 16}" fill="#161b22"/>
-  <rect x="12" y="12" width="796" height="{height - 24}" fill="#0d1117"/>
+  <rect x="12" y="12" width="{width - 24}" height="{height - 24}" fill="#0d1117"/>
 
   <!-- Title Strip -->
-  <rect x="12" y="12" width="796" height="24" fill="#161b22"/>
-  <rect x="12" y="36" width="796" height="2" fill="#30363d"/>
+  <rect x="12" y="12" width="{width - 24}" height="24" fill="#161b22"/>
+  <rect x="12" y="36" width="{width - 24}" height="2" fill="#30363d"/>
   <rect x="24" y="19" width="10" height="10" fill="#39d353"/>
-  <text x="44" y="28" class="hdr" fill="#3ee0cc">CONTRIBUTION_MATRIX.DAT</text>
-  <text x="794" y="28" text-anchor="end" class="hdr" fill="#f5c256">{total} CONTRIBUTIONS (LAST 12M)</text>
+  <text x="42" y="29" class="hdr" fill="#3ee0cc">CONTRIBUTION_MATRIX.DAT</text>
+  <text x="{width - 24}" y="29" text-anchor="end" class="hdr" fill="#f5c256">{total} CONTRIBUTIONS (LAST 12M)</text>
 
   <!-- Day Labels -->
-  <text x="18" y="81" class="lbl">MON</text>
-  <text x="18" y="109" class="lbl">WED</text>
-  <text x="18" y="137" class="lbl">FRI</text>
+  <text x="18" y="80" class="lbl">MON</text>
+  <text x="18" y="104" class="lbl">WED</text>
+  <text x="18" y="128" class="lbl">FRI</text>
 
   {"".join(month_labels)}
-  {"".join(cells_svg)}
+  <g shape-rendering="crispEdges">{"".join(cells_svg)}</g>
 
   <!-- Legend -->
-  <text x="652" y="172" class="lbl">LESS</text>
-  <rect x="684" y="163" width="10" height="10" fill="#161b22"/>
-  <rect x="698" y="163" width="10" height="10" fill="#0e4429"/>
-  <rect x="712" y="163" width="10" height="10" fill="#006d32"/>
-  <rect x="726" y="163" width="10" height="10" fill="#26a641"/>
-  <rect x="740" y="163" width="10" height="10" fill="#39d353"/>
-  <text x="756" y="172" class="lbl">MORE</text>
+  <text x="{width - 168}" y="160" class="lbl">LESS</text>
+  <rect x="{width - 134}" y="151" width="10" height="10" fill="#161b22"/>
+  <rect x="{width - 120}" y="151" width="10" height="10" fill="#0e4429"/>
+  <rect x="{width - 106}" y="151" width="10" height="10" fill="#006d32"/>
+  <rect x="{width - 92}" y="151" width="10" height="10" fill="#26a641"/>
+  <rect x="{width - 78}" y="151" width="10" height="10" fill="#39d353"/>
+  <text x="{width - 62}" y="160" class="lbl">MORE</text>
 </svg>
 '''
 
@@ -529,41 +537,42 @@ def fetch_quote() -> tuple[str, str]:
 
 
 def generate_pixel_quote_svg(quote: str, author: str) -> str:
-    lines = textwrap.wrap(quote, width=82)[:3]
-    if len(textwrap.wrap(quote, width=82)) > 3:
-        lines[-1] = lines[-1][:78].rstrip() + "..."
+    lines = textwrap.wrap(quote, width=55)[:3]
+    if len(textwrap.wrap(quote, width=55)) > 3:
+        lines[-1] = lines[-1][:51].rstrip() + "..."
 
     line_svgs = []
     y = 54
     for ln in lines:
-        line_svgs.append(f'<text x="128" y="{y}" class="q-text">{escape(ln)}</text>')
-        y += 17
+        line_svgs.append(f'<text x="126" y="{y}" class="q-text">{escape(ln)}</text>')
+        y += 18
 
+    width = 620
     height = 122
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {height}" width="100%" shape-rendering="crispEdges">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">
   <style>
-    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; fill: #afa2d4; }}
-    .q-text {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #d8dee9; }}
-    .author {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #84b6cf; }}
+    .hdr {{ font-family: {MONO_FONT}; font-size: 11.5px; font-weight: 700; letter-spacing: 0.8px; fill: #afa2d4; }}
+    .q-text {{ font-family: {MONO_FONT}; font-size: 13px; font-weight: 700; fill: #d8dee9; }}
+    .author {{ font-family: {MONO_FONT}; font-size: 12px; font-weight: 700; fill: #84b6cf; }}
   </style>
 
   <!-- Stepped Pixel RPG Dialogue Frame -->
-  <rect x="8" y="0" width="804" height="{height}" fill="#2b3642"/>
-  <rect x="0" y="8" width="820" height="{height - 16}" fill="#2b3642"/>
-  <rect x="8" y="4" width="804" height="{height - 8}" fill="#182029"/>
-  <rect x="4" y="8" width="812" height="{height - 16}" fill="#182029"/>
-  <rect x="12" y="12" width="796" height="{height - 24}" fill="#121820"/>
+  <rect x="8" y="0" width="{width - 16}" height="{height}" fill="#2b3642"/>
+  <rect x="0" y="8" width="{width}" height="{height - 16}" fill="#2b3642"/>
+  <rect x="8" y="4" width="{width - 16}" height="{height - 8}" fill="#182029"/>
+  <rect x="4" y="8" width="{width - 8}" height="{height - 16}" fill="#182029"/>
+  <rect x="12" y="12" width="{width - 24}" height="{height - 24}" fill="#121820"/>
 
   <!-- Corner Pixel Rivets -->
   <rect x="16" y="16" width="6" height="6" fill="#d4a07d"/>
-  <rect x="798" y="16" width="6" height="6" fill="#afa2d4"/>
+  <rect x="{width - 22}" y="16" width="6" height="6" fill="#afa2d4"/>
   <rect x="16" y="{height - 22}" width="6" height="6" fill="#84b6cf"/>
-  <rect x="798" y="{height - 22}" width="6" height="6" fill="#8cc4a2"/>
+  <rect x="{width - 22}" y="{height - 22}" width="6" height="6" fill="#8cc4a2"/>
 
   <!-- Left Pixel Open Tome / Journal Portrait -->
   <rect x="26" y="24" width="74" height="74" fill="#2b3642"/>
   <rect x="28" y="26" width="70" height="70" fill="#182029"/>
-  <g transform="translate(37, 37)">
+  <g transform="translate(37, 37)" shape-rendering="crispEdges">
     <!-- Book Cover -->
     <rect x="2" y="10" width="48" height="32" fill="#5c688a"/>
     <rect x="4" y="6" width="21" height="32" fill="#dde5ed"/>
@@ -581,18 +590,18 @@ def generate_pixel_quote_svg(quote: str, author: str) -> str:
   </g>
 
   <!-- Dialogue Header -->
-  <text x="116" y="30" class="hdr">WISDOM_LOG.MD // DAILY BYTE</text>
-  <rect x="116" y="35" width="676" height="1" fill="#222c38"/>
+  <text x="114" y="30" class="hdr">WISDOM_LOG.MD // DAILY BYTE</text>
+  <rect x="114" y="35" width="{width - 140}" height="1" fill="#222c38"/>
 
   <!-- Pixel Open Quote Sprite -->
-  <rect x="114" y="46" width="4" height="8" fill="#d4a07d"/>
-  <rect x="120" y="46" width="4" height="8" fill="#d4a07d"/>
+  <rect x="112" y="46" width="4" height="8" fill="#d4a07d"/>
+  <rect x="118" y="46" width="4" height="8" fill="#d4a07d"/>
 
   {"".join(line_svgs)}
 
   <!-- Author & Marker -->
-  <text x="768" y="102" text-anchor="end" class="author">- {escape(author)}</text>
-  <g transform="translate(778, 92)">
+  <text x="{width - 52}" y="103" text-anchor="end" class="author">- {escape(author)}</text>
+  <g transform="translate({width - 42}, 93)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="10" height="3" fill="#8cc4a2"/>
     <rect x="2" y="3" width="6" height="3" fill="#8cc4a2"/>
     <rect x="4" y="6" width="2" height="2" fill="#8cc4a2"/>
@@ -726,7 +735,8 @@ HEADING_ICONS = {
 
 
 def generate_pixel_heading_svg(title: str, accent: str, icon_key: str) -> str:
-    px = 2
+    icon_px = 2.5
+    text_px = 3
     icon_rows = HEADING_ICONS[icon_key]
     icon_rects = []
     for r, row in enumerate(icon_rows):
@@ -734,17 +744,18 @@ def generate_pixel_heading_svg(title: str, accent: str, icon_key: str) -> str:
             if bit == "1":
                 clr = "#79c0ff" if (icon_key == "pins" and r >= 5 and c <= 3) else accent
                 icon_rects.append(
-                    f'<rect x="{2 + c * 2}" y="{6 + r * 2}" width="2" height="2" fill="{clr}"/>'
+                    f'<rect x="{2 + c * icon_px:g}" y="{6 + r * icon_px:g}" width="{icon_px:g}" height="{icon_px:g}" fill="{clr}"/>'
                 )
 
-    text_rects, cx = render_pixel_text(title.upper(), start_x=28, y=7, px=px, color=accent)
+    text_rects, cx = render_pixel_text(title.upper(), start_x=34, y=6, px=text_px, color=accent, char_gap=2)
 
-    bar_w = min(cx + 4, 420)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 32" width="100%" shape-rendering="crispEdges">
+    width = 640
+    bar_w = int(min(cx + 6, 420))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 36" width="100%">
   {"".join(icon_rects)}
   {"".join(text_rects)}
-  <rect x="0" y="27" width="820" height="2" fill="#30363d"/>
-  <rect x="0" y="27" width="{bar_w}" height="2" fill="{accent}"/>
+  <rect x="0" y="31" width="{width}" height="2" fill="#30363d"/>
+  <rect x="0" y="31" width="{bar_w}" height="2" fill="{accent}"/>
 </svg>
 '''
 
@@ -773,17 +784,17 @@ def generate_pixel_button_svg(label: str, accent: str, icon_key: str, icon_fg: s
     shadow_w = 0
     if right_text:
         cx += 4
-        rbox_x = cx
-        right_rects, rx = render_pixel_text(right_text.upper(), start_x=cx + 6, y=text_y, px=px, color="#f0f7f6")
+        rbox_x = int(cx)
+        right_rects, rx = render_pixel_text(right_text.upper(), start_x=rbox_x + 6, y=text_y, px=px, color="#f0f7f6")
         text_rects.extend(right_rects)
-        total_w = rx + 6
+        total_w = int(rx + 6)
         shadow_w = rbox_x - icon_box_w
         extra_bg = f'<rect x="{rbox_x}" y="2" width="{total_w - rbox_x - 2}" height="24" fill="{accent}"/>'
     else:
-        total_w = cx + 6
+        total_w = int(cx + 6)
         shadow_w = total_w - icon_box_w - 2
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} 28" width="{total_w}" height="28" shape-rendering="crispEdges">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} 28" width="{total_w}" height="28">
   <!-- Stepped 8-bit Pixel Button Frame -->
   <rect x="2" y="0" width="{total_w - 4}" height="28" fill="{accent}"/>
   <rect x="0" y="2" width="{total_w}" height="24" fill="{accent}"/>
@@ -825,11 +836,11 @@ def generate_github_addon_svg(cal: dict, extra: dict) -> str:
     parts = [short_names.get(name, name) for name, _ in top_langs[:4]]
     lang_str = " · ".join(parts) or "Python"
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 196" width="100%" shape-rendering="crispEdges">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 196" width="100%">
   <style>
-    .hdr {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #84b6cf; }}
-    .lbl {{ font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 700; fill: #8c98a6; }}
-    .val {{ font-family: 'Courier New', Courier, monospace; font-size: 13px; font-weight: 700; fill: #d8dee9; }}
+    .hdr {{ font-family: {MONO_FONT}; font-size: 11.5px; font-weight: 700; fill: #84b6cf; }}
+    .lbl {{ font-family: {MONO_FONT}; font-size: 12px; font-weight: 700; fill: #8c98a6; }}
+    .val {{ font-family: {MONO_FONT}; font-size: 13px; font-weight: 700; fill: #d8dee9; }}
   </style>
 
   <!-- Stepped Pixel Frame -->
