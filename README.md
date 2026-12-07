@@ -109,14 +109,20 @@
   <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/heading-stats.svg?v=1796633792" alt="GitHub &amp; LeetCode Stats" width="100%" />
 </p>
 
-<p align="center">
-  <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true&include_all_commits=true&hide=rank,contributions" alt="FANGxPC Pixel Stats" width="395" />
-  <a href="https://leetcode.com/u/FANGxPC/"><img src="https://leetcard.jacoblin.cool/FANGxPC?colors=1f1b16,785016,f4ede4,cfc0ae,ffa116,58c48c,f4b942,e06c75&font=Silkscreen&ext=activity" alt="FANGxPC LeetCode Stats" width="395" /></a>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-github-addon.svg?v=1796633792" alt="FANGxPC GitHub Activity Summary" width="460" />
-</p>
+<table>
+  <tr>
+    <td width="50%" align="center" valign="middle">
+      <img src="https://pixel-profile.vercel.app/api/github-stats?username=FANGxPC&pixelate_avatar=true&include_all_commits=true&hide=rank,contributions" alt="FANGxPC Pixel Stats" width="100%" />
+      <br/><br/>
+      <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-github-addon.svg?v=1796633792" alt="FANGxPC GitHub Activity Summary" width="100%" />
+    </td>
+    <td width="50%" align="center" valign="middle">
+      <a href="https://leetcode.com/u/FANGxPC/">
+        <img src="https://leetcard.jacoblin.cool/FANGxPC?colors=1f1b16,785016,f4ede4,cfc0ae,ffa116,58c48c,f4b942,e06c75&font=Silkscreen&ext=activity" alt="FANGxPC LeetCode Stats" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/FANGxPC/FANGxPC/main/assets/pixel-quote.svg?v=1796633792" alt="Dynamic Pixel Art Dev Quote" width="100%" />
