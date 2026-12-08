@@ -46,10 +46,10 @@
   <rect x="112" y="46" width="4" height="8" fill="#d4a07d"/>
   <rect x="118" y="46" width="4" height="8" fill="#d4a07d"/>
 
-  <text x="126" y="54" class="q-text">We need to be super careful with AI. Potentially more</text><text x="126" y="72" class="q-text">dangerous than nukes.</text>
+  <text x="126" y="54" class="q-text">Perhaps the central problem we face in all of computer</text><text x="126" y="72" class="q-text">science is how we are to get to the situation where we</text><text x="126" y="90" class="q-text">build on top of the work of others rather than redo...</text>
 
   <!-- Author & Marker -->
-  <text x="568" y="103" text-anchor="end" class="author">- Elon Musk</text>
+  <text x="568" y="103" text-anchor="end" class="author">- Richard Hamming</text>
   <g transform="translate(578, 93)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="10" height="3" fill="#8cc4a2"/>
     <rect x="2" y="3" width="6" height="3" fill="#8cc4a2"/>
