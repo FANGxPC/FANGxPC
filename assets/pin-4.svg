@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 136" width="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 118" width="100%">
   <style>
     .repo-name { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 14.5px; font-weight: 700; }
     .desc { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #b8d1d0; }
@@ -6,10 +6,10 @@
   </style>
 
   <!-- Stepped Pixel Horizontal Tile -->
-  <rect x="6" y="0" width="548" height="136" fill="#30363d"/>
-  <rect x="0" y="6" width="560" height="124" fill="#30363d"/>
-  <rect x="4" y="4" width="552" height="128" fill="#0d1117"/>
-  <rect x="4" y="4" width="6" height="128" fill="#f5c256"/>
+  <rect x="6" y="0" width="548" height="118" fill="#30363d"/>
+  <rect x="0" y="6" width="560" height="106" fill="#30363d"/>
+  <rect x="4" y="4" width="552" height="110" fill="#0d1117"/>
+  <rect x="4" y="4" width="6" height="110" fill="#f5c256"/>
 
   <!-- Pixel Cartridge / Repo Icon -->
   <g transform="translate(18, 15)" shape-rendering="crispEdges">
@@ -20,7 +20,7 @@
   </g>
 
   <!-- Repo Title & Open Arrow -->
-  <text x="44" y="29" class="repo-name" fill="#f5c256">paripari</text>
+  <text x="44" y="29" class="repo-name" fill="#f5c256">edge-hand-sign</text>
   <g transform="translate(534, 19)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="3" height="10" fill="#f5c256"/>
     <rect x="3" y="2" width="3" height="6" fill="#f5c256"/>
@@ -29,18 +29,18 @@
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
   <rect x="44" y="38" width="500" height="1" fill="#21262d"/>
-  <text x="44" y="56" class="desc">An AI-powered, repository-aware coding copilot that</text><text x="44" y="74" class="desc">leverages Paritok Compression to understand entire</text><text x="44" y="92" class="desc">codebases, navigate large repositories intelligently, and...</text>
+  <text x="44" y="56" class="desc">Real-time conversational sign language translation pipeline</text><text x="44" y="74" class="desc">running fully on-device for absolute privacy.</text>
 
   <!-- Bottom Pixel Telemetry Row -->
-  <rect x="44" y="114" width="9" height="9" fill="#7c8cff"/>
-  <text x="59" y="123" class="meta" style="fill: #e6f5f4;">TypeScript</text>
+  <rect x="44" y="96" width="9" height="9" fill="#3ee0cc"/>
+  <text x="59" y="105" class="meta" style="fill: #e6f5f4;">Python</text>
 
-  <rect x="165" y="114" width="9" height="9" fill="#f5c256"/>
-  <rect x="167" y="116" width="5" height="5" fill="#fff0b8"/>
-  <text x="180" y="123" class="meta">0</text>
+  <rect x="133" y="96" width="9" height="9" fill="#f5c256"/>
+  <rect x="135" y="98" width="5" height="5" fill="#fff0b8"/>
+  <text x="148" y="105" class="meta">0</text>
 
-  <rect x="211" y="114" width="3" height="9" fill="#7c8cff"/>
-  <rect x="217" y="114" width="3" height="6" fill="#7c8cff"/>
-  <rect x="214" y="117" width="3" height="2" fill="#7c8cff"/>
-  <text x="225" y="123" class="meta">0</text>
+  <rect x="179" y="96" width="3" height="9" fill="#7c8cff"/>
+  <rect x="185" y="96" width="3" height="6" fill="#7c8cff"/>
+  <rect x="182" y="99" width="3" height="2" fill="#7c8cff"/>
+  <text x="193" y="105" class="meta">0</text>
 </svg>

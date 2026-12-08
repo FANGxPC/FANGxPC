@@ -20,7 +20,7 @@
   </g>
 
   <!-- Repo Title & Open Arrow -->
-  <text x="44" y="29" class="repo-name" fill="#64b5f6">munzir-early-warning-system</text>
+  <text x="44" y="29" class="repo-name" fill="#64b5f6">BioLoop-AI_Vision_Waste_To_Energy_Decision_System</text>
   <g transform="translate(534, 19)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="3" height="10" fill="#64b5f6"/>
     <rect x="3" y="2" width="3" height="6" fill="#64b5f6"/>
@@ -29,7 +29,7 @@
 
   <!-- Subtle Horizontal Rule & Full Brief Description -->
   <rect x="44" y="38" width="500" height="1" fill="#21262d"/>
-  <text x="44" y="56" class="desc">An exposure-aware, privacy-preserving early warning system</text><text x="44" y="74" class="desc">fusing environmental telemetry and syndromic data for</text><text x="44" y="92" class="desc">automated public health and workforce safety decisions.</text>
+  <text x="44" y="56" class="desc">AI-powered waste-to-energy decision support: analyze waste</text><text x="44" y="74" class="desc">images, estimate energy potential using waste composition</text><text x="44" y="92" class="desc">and local weather, and recommend the best processing path.</text>
 
   <!-- Bottom Pixel Telemetry Row -->
   <rect x="44" y="114" width="9" height="9" fill="#3ee0cc"/>

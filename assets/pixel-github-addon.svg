@@ -19,7 +19,7 @@
 
   <!-- Key-Value Stat Rows -->
   <text x="18" y="54" class="lbl">All-Time Contributions</text>
-  <text x="382" y="54" text-anchor="end" class="val" style="fill: #8cc4a2;">624</text>
+  <text x="382" y="54" text-anchor="end" class="val" style="fill: #8cc4a2;">632</text>
   <rect x="18" y="62" width="364" height="1" fill="#212c32"/>
 
   <text x="18" y="80" class="lbl">Public Repositories</text>
@@ -31,7 +31,7 @@
   <rect x="18" y="114" width="364" height="1" fill="#212c32"/>
 
   <text x="18" y="132" class="lbl">Longest Streak / Peak Day</text>
-  <text x="382" y="132" text-anchor="end" class="val" style="fill: #d4a07d;">9d / 52 commits</text>
+  <text x="382" y="132" text-anchor="end" class="val" style="fill: #d4a07d;">9d / 60 commits</text>
   <rect x="18" y="140" width="364" height="1" fill="#212c32"/>
 
   <text x="18" y="158" class="lbl">Total Forks / Followers</text>
