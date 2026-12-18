@@ -46,10 +46,10 @@
   <rect x="112" y="46" width="4" height="8" fill="#d4a07d"/>
   <rect x="118" y="46" width="4" height="8" fill="#d4a07d"/>
 
-  <text x="126" y="54" class="q-text">Thus it is observable that the buildings which a single</text><text x="126" y="72" class="q-text">architect has planned and executed, are generally more</text><text x="126" y="90" class="q-text">elegant and commodious than those which several hav...</text>
+  <text x="126" y="54" class="q-text">Software is usually expected to be modified over the</text><text x="126" y="72" class="q-text">course of its productive life. The process of</text><text x="126" y="90" class="q-text">converting one correct program into a different cor...</text>
 
   <!-- Author & Marker -->
-  <text x="568" y="103" text-anchor="end" class="author">- René Descartes</text>
+  <text x="568" y="103" text-anchor="end" class="author">- Douglas Crockford</text>
   <g transform="translate(578, 93)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="10" height="3" fill="#8cc4a2"/>
     <rect x="2" y="3" width="6" height="3" fill="#8cc4a2"/>
