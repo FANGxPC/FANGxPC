@@ -46,10 +46,10 @@
   <rect x="112" y="46" width="4" height="8" fill="#d4a07d"/>
   <rect x="118" y="46" width="4" height="8" fill="#d4a07d"/>
 
-  <text x="126" y="54" class="q-text">With the right programming, a computer can become a</text><text x="126" y="72" class="q-text">theater, a musical instrument, a reference book, a</text><text x="126" y="90" class="q-text">chess opponent. No other entity in the world except...</text>
+  <text x="126" y="54" class="q-text">I don't comment on the code itself because I feel that</text><text x="126" y="72" class="q-text">properly written code is very much self-documented.</text>
 
   <!-- Author & Marker -->
-  <text x="568" y="103" text-anchor="end" class="author">- Danny Hillis</text>
+  <text x="568" y="103" text-anchor="end" class="author">- Gary Kildall</text>
   <g transform="translate(578, 93)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="10" height="3" fill="#8cc4a2"/>
     <rect x="2" y="3" width="6" height="3" fill="#8cc4a2"/>
