@@ -46,10 +46,10 @@
   <rect x="112" y="46" width="4" height="8" fill="#d4a07d"/>
   <rect x="118" y="46" width="4" height="8" fill="#d4a07d"/>
 
-  <text x="126" y="54" class="q-text">Educators, generals, dieticians, psychologists, and</text><text x="126" y="72" class="q-text">parents program. Armies, students, and some societies</text><text x="126" y="90" class="q-text">are programmed.</text>
+  <text x="126" y="54" class="q-text">The complexity of software is an essential property,</text><text x="126" y="72" class="q-text">not an accidental one. Hence descriptions of a software</text><text x="126" y="90" class="q-text">entity that abstract away its complexity often abst...</text>
 
   <!-- Author & Marker -->
-  <text x="568" y="103" text-anchor="end" class="author">- Alan Perlis</text>
+  <text x="568" y="103" text-anchor="end" class="author">- Fred Brooks</text>
   <g transform="translate(578, 93)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="10" height="3" fill="#8cc4a2"/>
     <rect x="2" y="3" width="6" height="3" fill="#8cc4a2"/>
