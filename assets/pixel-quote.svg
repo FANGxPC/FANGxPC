@@ -46,10 +46,10 @@
   <rect x="112" y="46" width="4" height="8" fill="#d4a07d"/>
   <rect x="118" y="46" width="4" height="8" fill="#d4a07d"/>
 
-  <text x="126" y="54" class="q-text">Programming is the ultimate field for someone who likes</text><text x="126" y="72" class="q-text">to tinker.</text>
+  <text x="126" y="54" class="q-text">To iterate is human, to recurse divine.</text>
 
   <!-- Author & Marker -->
-  <text x="568" y="103" text-anchor="end" class="author">- Ray Ozzie</text>
+  <text x="568" y="103" text-anchor="end" class="author">- L. Peter Deutsch</text>
   <g transform="translate(578, 93)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="10" height="3" fill="#8cc4a2"/>
     <rect x="2" y="3" width="6" height="3" fill="#8cc4a2"/>
